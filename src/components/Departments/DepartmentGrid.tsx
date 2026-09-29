@@ -34,12 +34,12 @@ export default function DepartmentGrid() {
         <style>{`
           .popup-card {
             opacity: 0;
-            transform: translateY(40px) scale(0.95);
-            transition: all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transform: translateY(60px);
+            transition: opacity 1s cubic-bezier(0.2, 0.8, 0.2, 1), transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
           }
           .popup-card.visible {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
           }
         `}</style>
         
@@ -57,16 +57,16 @@ export default function DepartmentGrid() {
           gap: "1.5rem" 
         }}>
           {depts.map((d: Department, idx: number) => {
-            const isYellow = idx % 2 === 1;
-            const borderLeftStyle = isYellow ? "4px solid var(--accent-gold) !important" : "4px solid var(--accent-royal) !important";
-            const iconBg = isYellow ? "#fef3c7" : "#fee2e2";
-            const iconColor = isYellow ? "var(--accent-gold-dark)" : "var(--accent-royal)";
-            const badgeColor = isYellow ? "var(--accent-gold-dark)" : "var(--accent-royal)";
-            const badgeBg = isYellow ? "#fef9c3" : "#fdf2f4";
-            const badgeBorder = isYellow ? "#fde68a" : "#fecdd3";
-            const titleColor = isYellow ? "var(--accent-gold-dark)" : "var(--accent-royal)";
-            const exploreColor = isYellow ? "var(--accent-gold-dark)" : "var(--accent-royal)";
-            const cardClass = isYellow ? "department-card dept-card-gold" : "department-card dept-card-red";
+            const isYellow = false;
+            const borderLeftStyle = "4px solid var(--accent-royal) !important";
+            const iconBg = "#fee2e2";
+            const iconColor = "var(--accent-royal)";
+            const badgeColor = "var(--accent-royal)";
+            const badgeBg = "#fdf2f4";
+            const badgeBorder = "#fecdd3";
+            const titleColor = "var(--accent-royal)";
+            const exploreColor = "var(--accent-royal)";
+            const cardClass = "department-card dept-card-red";
 
             return (
               <div
@@ -127,59 +127,14 @@ export default function DepartmentGrid() {
             );
           })}
         </div>
-
-        <div style={{ display: "flex", justifyContent: "center", marginTop: "3.5rem" }}>
-          <div 
-            className={`department-card dept-card-red popup-card ${isVisible ? "visible" : ""}`}
-            style={{ 
-              borderLeft: "4px solid var(--primary-maroon)",
-              maxWidth: "450px",
-              width: "100%",
-              transitionDelay: "0.4s"
-            }}
-          >
-            <div className="dept-header">
-              <div 
-                className="dept-icon-box"
-                style={{ background: "#fdf2f4", color: "var(--primary-maroon)" }}
-              >
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M12 2l9 4.9V17L12 22l-9-4.9V7z"/>
-                </svg>
-              </div>
-              <span 
-                className="dept-code-badge"
-                style={{ color: "var(--primary-maroon)", background: "#fdf2f4", borderColor: "#fecdd3" }}
-              >
-                H&S
-              </span>
-            </div>
-            <h4 className="dept-title" style={{ color: "var(--primary-maroon)" }}>
-              Humanities & Sciences
-            </h4>
-            <p className="dept-overview">
-              Encompassing essential disciplines including Mathematics, Physics, Chemistry, Biology, Telugu, English, and Management to build a strong foundation.
-            </p>
-            <div className="dept-meta-pills">
-              <span><strong>7</strong> Departments</span>
-            </div>
-            <div className="dept-action-row" style={{ justifyContent: "flex-start", marginTop: "1.5rem" }}>
-              <Link 
-                href="/academics/departments"
-                className="btn"
-                style={{ 
-                  background: "var(--primary-maroon)", 
-                  color: "#ffffff", 
-                  padding: "0.6rem 1.5rem",
-                  borderRadius: "var(--radius-md)",
-                  fontWeight: 600,
-                  fontSize: "0.95rem"
-                }}
-              >
-                View All Departments &rarr;
-              </Link>
-            </div>
-          </div>
+        <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "3rem" }}>
+          <Link href="/departments" className="view-all-deps-btn">
+            View All Departments
+            <svg className="view-all-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform 0.2s ease-in-out" }}>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </Link>
         </div>
       </div>
     </section>

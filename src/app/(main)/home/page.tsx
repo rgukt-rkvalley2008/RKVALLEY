@@ -25,6 +25,27 @@ export default function HomePage() {
       .then(setTendersData)
       .catch(console.error)
       .finally(() => setIsLoadingTenders(false));
+
+    // Global Section Scroll Animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("reveal-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+
+    const sections = document.querySelectorAll("section");
+    sections.forEach((sec) => {
+      // Don't apply to hero to avoid double animations
+      if (!sec.classList.contains("hero") && !sec.classList.contains("hero-section")) {
+        sec.classList.add("reveal-on-scroll");
+        observer.observe(sec);
+      }
+    });
+
+    return () => observer.disconnect();
   }, []);
 
   return (

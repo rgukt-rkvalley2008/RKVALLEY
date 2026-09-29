@@ -8,6 +8,7 @@ import UniversityFooter from "@/components/Footer/UniversityFooter";
 import DocumentModal from "@/components/Modals/DocumentModal";
 import GpaCalculatorModal from "@/components/Modals/GpaCalculatorModal";
 import BackToTop from "@/components/Common/BackToTop";
+import SmoothScroll from "@/components/Common/SmoothScroll";
 import Script from "next/script";
 import type { Viewport } from "next";
 
@@ -81,6 +82,7 @@ export default function RootLayout({
         <SplashScreen />
         <OfflineDetector />
         <AppProvider>
+          <SmoothScroll />
           <GlobalPdfViewer />
           <GlobalToast />
           {children}

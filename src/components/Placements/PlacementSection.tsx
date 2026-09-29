@@ -94,6 +94,30 @@ export default function PlacementSection() {
           </div>
         </div>
 
+        {/* Hero Live Stats */}
+        <div className="hero-stats-ticker" style={{ marginTop: "2rem", background: "rgba(0,0,0,0.2)", borderRadius: "8px", padding: "1rem" }}>
+          <div className="stat-item">
+            <span className="stat-number">{counts.students.toLocaleString()}+</span>
+            <span className="stat-label">Students Enrolled</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">{counts.alumni.toLocaleString()}+</span>
+            <span className="stat-label">Alumni</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">{counts.acres}+</span>
+            <span className="stat-label">Acres Green Campus</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">{counts.placement}.4%</span>
+            <span className="stat-label">Placement Record</span>
+          </div>
+          <div className="stat-item">
+            <span className="stat-number">{counts.faculty}+</span>
+            <span className="stat-label">Faculty & Researchers</span>
+          </div>
+        </div>
+
         {/* Recruiter Showcase */}
         <div className="recruiters-showcase">
           <h4 className="recruiters-title">Our Prime Recruiting Partners</h4>

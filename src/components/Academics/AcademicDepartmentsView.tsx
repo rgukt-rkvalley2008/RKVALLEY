@@ -280,12 +280,12 @@ export default function AcademicDepartmentsView() {
           >
             {filteredDepts.map((d, idx) => {
               const isEngineering = d.category === "Engineering";
-              const isYellow = idx % 2 === 1;
-              const accentColor = isYellow ? "var(--accent-gold-dark)" : "var(--accent-royal)";
-              const badgeBg = isYellow ? "#fef3c7" : "#fdf2f4";
-              const badgeColor = isYellow ? "var(--accent-gold-dark)" : "var(--accent-royal)";
-              const cardBorderLeft = isYellow ? "4px solid var(--accent-gold)" : "4px solid var(--accent-royal)";
-              const btnClass = isYellow ? "btn btn-gold" : "btn btn-primary";
+              const isYellow = false;
+              const accentColor = "var(--accent-royal)";
+              const badgeBg = "#fdf2f4";
+              const badgeColor = "var(--accent-royal)";
+              const cardBorderLeft = "4px solid var(--accent-royal)";
+              const btnClass = "btn btn-primary";
 
               return (
                 <div
@@ -355,114 +355,30 @@ export default function AcademicDepartmentsView() {
                       {d.overview}
                     </p>
 
-                    {/* HOD Box */}
-                    <div
-                      style={{
-                        background: "#f8fafc",
-                        border: "1px solid #e2e8f0",
-                        borderRadius: "6px",
-                        padding: "0.65rem 0.85rem",
-                        marginBottom: "1rem",
-                        display: "flex",
-                        justifyContent: "space-between",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                        gap: "0.4rem"
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-                        <span style={{ fontSize: "1rem" }}>👤</span>
+                    {/* Compact Metrics */}
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", fontSize: "0.8rem", color: "#64748b", marginBottom: "1.2rem", marginTop: "0.5rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <strong>{d.facultyCount}</strong> Faculty
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                        <strong>{d.labsCount}</strong> Labs
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+                        <strong>{d.studentCount}</strong> Students
+                      </div>
+                    </div>
+                    
+                    {/* HOD Block (Compact) */}
+                    <div style={{ background: "#f8fafc", border: "1px solid #e2e8f0", borderRadius: "6px", padding: "0.6rem 0.85rem", marginBottom: "1.5rem", display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-dark)" strokeWidth="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
                         <div>
-                          <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--primary-dark)" }}>
-                            HOD: {d.hod}
-                          </div>
-                          <div style={{ fontSize: "0.74rem", color: "#64748b" }}>
-                            Head of the Department
-                          </div>
+                          <div style={{ fontSize: "0.78rem", fontWeight: 700, color: "var(--primary-dark)" }}>HOD: {d.hod}</div>
+                          {d.hodEmail && <a href={`mailto:${d.hodEmail}`} style={{ fontSize: "0.72rem", color: "var(--accent-royal)", textDecoration: "none" }}>{d.hodEmail}</a>}
                         </div>
-                      </div>
-                      {d.hodEmail && (
-                        <a
-                          href={`mailto:${d.hodEmail}`}
-                          style={{ fontSize: "0.74rem", color: "var(--accent-royal)", fontWeight: 600, textDecoration: "none" }}
-                        >
-                          {d.hodEmail}
-                        </a>
-                      )}
                     </div>
-
-                    {/* Key Metrics Strip */}
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "1rem",
-                        fontSize: "0.8rem",
-                        color: "#64748b",
-                        marginBottom: "1rem",
-                        paddingBottom: "0.75rem",
-                        borderBottom: "1px dashed #e2e8f0",
-                        flexWrap: "wrap"
-                      }}
-                    >
-                      <span>👥 <strong>{d.facultyCount}</strong> Faculty</span>
-                      <span>🔬 <strong>{d.labsCount}</strong> Labs</span>
-                      <span>🎓 <strong>{d.studentCount}</strong> Students</span>
-                      <span>📜 <strong>{isEngineering ? "B.Tech, M.Tech, Ph.D." : "PUC & Foundational Core"}</strong></span>
-                    </div>
-
-                    {/* Specialized Labs Tags */}
-                    {d.labs && d.labs.length > 0 && (
-                      <div style={{ marginBottom: "1rem" }}>
-                        <div style={{ fontSize: "0.76rem", fontWeight: 700, color: "#334155", marginBottom: "0.4rem", textTransform: "uppercase", letterSpacing: "0.03em" }}>
-                          Specialized Facilities &amp; Labs:
-                        </div>
-                        <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-                          {d.labs.slice(0, 3).map((lab, lIdx) => (
-                            <span
-                              key={lIdx}
-                              style={{
-                                fontSize: "0.73rem",
-                                background: "#f1f5f9",
-                                color: "#334155",
-                                padding: "0.2rem 0.5rem",
-                                borderRadius: "4px",
-                                border: "1px solid #e2e8f0"
-                              }}
-                            >
-                              {lab}
-                            </span>
-                          ))}
-                          {d.labs.length > 3 && (
-                            <span
-                              style={{
-                                fontSize: "0.73rem",
-                                background: "#eff6ff",
-                                color: "#1d4ed8",
-                                padding: "0.2rem 0.5rem",
-                                borderRadius: "4px",
-                                fontWeight: 600
-                              }}
-                            >
-                              +{d.labs.length - 3} more labs
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Academic Highlights */}
-                    {d.highlights && d.highlights.length > 0 && (
-                      <div style={{ marginBottom: "1.25rem" }}>
-                        <div style={{ fontSize: "0.76rem", fontWeight: 700, color: "#334155", marginBottom: "0.35rem", textTransform: "uppercase", letterSpacing: "0.03em" }}>
-                          Key Highlights:
-                        </div>
-                        <ul style={{ margin: 0, paddingLeft: "1.1rem", fontSize: "0.8rem", color: "#64748b", lineHeight: 1.5 }}>
-                          {d.highlights.slice(0, 2).map((high, hIdx) => (
-                            <li key={hIdx}>{high}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
                   </div>
 
                   {/* Actions Row */}
@@ -479,7 +395,7 @@ export default function AcademicDepartmentsView() {
                   >
                     <Link
                       href={`/departments/${d.id}`}
-                      className={btnClass}
+                      className={`dept-profile-link ${btnClass}`}
                       style={{
                         textDecoration: "none",
                         fontSize: "0.8rem",
@@ -487,11 +403,14 @@ export default function AcademicDepartmentsView() {
                         borderRadius: "5px",
                         display: "inline-flex",
                         alignItems: "center",
-                        gap: "0.35rem"
+                        gap: "0.4rem"
                       }}
                     >
                       <span>View Department Profile</span>
-                      <span>→</span>
+                      <svg className="animated-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform 0.2s ease-in-out" }}>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                      </svg>
                     </Link>
 
                     <div style={{ display: "flex", gap: "0.6rem", fontSize: "0.78rem" }}>

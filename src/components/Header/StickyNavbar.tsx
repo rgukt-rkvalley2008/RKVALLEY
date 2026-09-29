@@ -167,14 +167,56 @@ export default function StickyNavbar() {
                 <Link href="/curriculum" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Curricula
                 </Link>
-                <Link href="/academics/departments" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
-                  Departments
-                </Link>
+                <div className="nested-dropdown-wrapper" style={{ marginRight: "-0.8rem", paddingRight: "0.8rem" }} onMouseEnter={(e) => {
+                  const menu = e.currentTarget.querySelector('.nested-menu-content') as HTMLElement;
+                  if (menu) menu.style.display = 'block';
+                }} onMouseLeave={(e) => {
+                  const menu = e.currentTarget.querySelector('.nested-menu-content') as HTMLElement;
+                  if (menu) menu.style.display = 'none';
+                }}>
+                  <Link href="/departments" className="dropdown-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }} onClick={(e) => e.preventDefault()}>
+                    Departments
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </Link>
+                  <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, display: "none", paddingLeft: "10px", zIndex: 100 }}>
+                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0" }}>
+                      <div>
+                      <div className="mega-column-title">Engineering Disciplines</div>
+                      <ul className="mega-menu-list">
+                        <li><Link href="/departments/aiml" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Artificial Intelligence & Machine Learning (AI&ML)</Link></li>
+                        <li><Link href="/departments/che" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chemical Engineering (CHE)</Link></li>
+                        <li><Link href="/departments/ce" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Civil Engineering (CE)</Link></li>
+                        <li><Link href="/departments/cse" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Computer Science & Engineering (CSE)</Link></li>
+                        <li><Link href="/departments/eee" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Electrical & Electronics Engineering (EEE)</Link></li>
+                        <li><Link href="/departments/ece" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Electronics & Communication Engineering (ECE)</Link></li>
+                        <li><Link href="/departments/me" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Mechanical Engineering (ME)</Link></li>
+                        <li><Link href="/departments/mme" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Metallurgical & Materials Engineering (MME)</Link></li>
+                      </ul>
+                    </div>
+                    <div style={{ borderLeft: "1px solid #e2e8f0", paddingLeft: "1.5rem" }}>
+                      <div className="mega-column-title">Sciences & Humanities</div>
+                      <ul className="mega-menu-list">
+                        <li><Link href="/departments/maths" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Mathematics</Link></li>
+                        <li><Link href="/departments/physics" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Physics</Link></li>
+                        <li><Link href="/departments/chem" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chemistry</Link></li>
+                        <li><Link href="/departments/bio" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Bio-Sciences</Link></li>
+                        <li><Link href="/departments/humanities" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Humanities & Management</Link></li>
+                        <li>
+                          <Link href="/departments" className="dropdown-link all-deps-link" onClick={() => setPinnedDropdown(null)} style={{ fontWeight: 700, color: "var(--accent-royal)", marginTop: "0.5rem", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                            All 13 Departments
+                            <svg className="animated-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ transition: "transform 0.2s ease-in-out" }}>
+                              <line x1="5" y1="12" x2="19" y2="12"></line>
+                              <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                          </Link>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
                 <Link href="/academics/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Examinations
-                </Link>
-                <Link href="/erp" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
-                  ERP
                 </Link>
               </div>
             </li>
@@ -199,44 +241,7 @@ export default function StickyNavbar() {
               </div>
             </li>
 
-            {/* Departments Mega Menu */}
-            <li 
-              className={`nav-item ${isActive("/departments") ? "active" : ""} ${pinnedDropdown === "departments" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
-            >
-              <Link href="/departments" className="nav-link" onClick={(e) => handleDropdownClick(e, "departments")}>
-                Departments
-                <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </Link>
-              <div className="dropdown-menu mega-menu">
-                <div>
-                  <div className="mega-column-title">Engineering Disciplines</div>
-                  <ul className="mega-menu-list">
-                    <li><Link href="/departments/aiml" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Artificial Intelligence & Machine Learning (AI&ML)</Link></li>
-                    <li><Link href="/departments/che" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chemical Engineering (CHE)</Link></li>
-                    <li><Link href="/departments/ce" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Civil Engineering (CE)</Link></li>
-                    <li><Link href="/departments/cse" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Computer Science & Engineering (CSE)</Link></li>
-                    <li><Link href="/departments/eee" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Electrical & Electronics Engineering (EEE)</Link></li>
-                    <li><Link href="/departments/ece" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Electronics & Communication Engineering (ECE)</Link></li>
-                    <li><Link href="/departments/me" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Mechanical Engineering (ME)</Link></li>
-                    <li><Link href="/departments/mme" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Metallurgical & Materials Engineering (MME)</Link></li>
-                  </ul>
-                </div>
-                <div>
-                  <div className="mega-column-title">Sciences & Humanities</div>
-                  <ul className="mega-menu-list">
-                    <li><Link href="/departments/maths" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Mathematics</Link></li>
-                    <li><Link href="/departments/physics" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Physics</Link></li>
-                    <li><Link href="/departments/chem" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chemistry</Link></li>
-                    <li><Link href="/departments/bio" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Bio-Sciences</Link></li>
-                    <li><Link href="/departments/humanities" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Humanities & Management</Link></li>
-                    <li><Link href="/departments" className="dropdown-link" onClick={() => setPinnedDropdown(null)} style={{ fontWeight: 700, color: "var(--accent-royal)" }}>All 13 Departments →</Link></li>
-                  </ul>
-                </div>
-              </div>
-            </li>
+
 
             {/* Admissions */}
             <li className={`nav-item ${isActive("/admissions") ? "active" : ""}`}>

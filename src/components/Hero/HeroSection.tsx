@@ -12,8 +12,8 @@ export default function HeroSection() {
     {
       image: "slide-1",
       badge: "Premier Technological University of Andhra Pradesh",
-      title: <>Nurturing <span>Rural Intellect</span> Into World-Class Engineers & Innovators</>,
-      subtitle: "Rajiv Gandhi University of Knowledge Technologies (RGUKT) RK Valley provides an immersive 6-year integrated B.Tech residential education empowering gifted rural youth with cutting-edge ICT and technological mastery.",
+      title: <>Nurturing <span>Rural Intellect</span> into Global Innovators</>,
+      subtitle: "An immersive 6-year B.Tech program empowering rural youth through cutting-edge technological mastery.",
       action: "Explore RK Valley Campus",
       link: "/about",
       align: "left"
@@ -21,8 +21,8 @@ export default function HeroSection() {
     {
       image: "slide-2",
       badge: "A Tradition of Academic Excellence",
-      title: <>About the <span>Ceremony</span></>,
-      subtitle: "The RGUKT Convocation is more than a ceremony; it is a celebration of the relentless pursuit of knowledge and the transformation of rural talent into global professionals. Each year, we honor the resilience of our students who have excelled in a unique educational ecosystem.\n\nJoin us as we confer degrees upon the graduating batch, marking the culmination of years of hard work, innovation, and dedication to the vision of Rajiv Gandhi University of Knowledge Technologies.",
+      title: <>Celebrating <span>Academic Excellence</span></>,
+      subtitle: "Honoring the resilience and dedication of our graduates as they step into the global professional arena.",
       action: "Read More",
       link: "/about",
       align: "left"
@@ -31,22 +31,31 @@ export default function HeroSection() {
       image: "slide-3",
       badge: "Founding Chancellor",
       title: <>Prof. <span>D. Raj Reddy</span></>,
-      subtitle: "Prof. D. Raj Reddy as its founding Chancellor. He is a Pioneer in Artificial Intelligence and an esteemed academician who laid the foundation for RGUKT's vision of rural empowerment through world-class technological education.",
+      subtitle: "Our Founding Chancellor and AI pioneer who laid the foundation for rural empowerment through technology.",
       action: "Learn More",
       link: "/about",
-      align: "right"
+      align: "left"
     }
   ];
 
+  const nextSlide = () => setActiveSlide((prev) => (prev + 1) % slides.length);
+  const prevSlide = () => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
+
+  const [isHovered, setIsHovered] = useState(false);
+
   useEffect(() => {
-    const slideTimer = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 6000);
+    const slideTimer = setInterval(nextSlide, 6000);
     return () => clearInterval(slideTimer);
   }, [slides.length]);
 
   return (
-    <section className="hero-section" aria-label="University Hero Overview">
+    <section 
+      className="hero-section" 
+      aria-label="University Hero Overview" 
+      style={{ alignItems: "flex-end", paddingBottom: "6rem" }}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
       <div className="hero-bg-slider">
         {slides.map((slide, idx) => (
           <div 
@@ -61,22 +70,77 @@ export default function HeroSection() {
           ></div>
         ))}
       </div>
-      <div className="hero-overlay"></div>
+      <div className="hero-overlay" style={{ backgroundImage: "linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.5) 100%)" }}></div>
+
+      {/* Navigation Arrows */}
+      <button 
+        onClick={prevSlide}
+        style={{ 
+          position: "absolute", left: "2rem", top: "50%", transform: "translateY(-50%)", zIndex: 20, 
+          background: "rgba(0,0,0,0.4)", color: "#fff", border: "1px solid rgba(255,255,255,0.2)", 
+          borderRadius: "50%", width: "48px", height: "48px", display: "flex", alignItems: "center", justifyContent: "center", 
+          cursor: "pointer", transition: "all 0.3s ease",
+          opacity: isHovered ? 1 : 0,
+          visibility: isHovered ? "visible" : "hidden"
+        }}
+        aria-label="Previous Slide"
+        onMouseOver={(e) => e.currentTarget.style.background = "rgba(0,0,0,0.7)"}
+        onMouseOut={(e) => e.currentTarget.style.background = "rgba(0,0,0,0.4)"}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <button 
+        onClick={nextSlide}
+        style={{ 
+          position: "absolute", right: "2rem", top: "50%", transform: "translateY(-50%)", zIndex: 20, 
+          background: "rgba(0,0,0,0.4)", color: "#fff", border: "1px solid rgba(255,255,255,0.2)", 
+          borderRadius: "50%", width: "48px", height: "48px", display: "flex", alignItems: "center", justifyContent: "center", 
+          cursor: "pointer", transition: "all 0.3s ease",
+          opacity: isHovered ? 1 : 0,
+          visibility: isHovered ? "visible" : "hidden"
+        }}
+        aria-label="Next Slide"
+        onMouseOver={(e) => e.currentTarget.style.background = "rgba(0,0,0,0.7)"}
+        onMouseOut={(e) => e.currentTarget.style.background = "rgba(0,0,0,0.4)"}
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </button>
       
-      <div className="container" style={{ position: "relative", zIndex: 10 }}>
+      {/* Dots Indicator */}
+      <div style={{ position: "absolute", bottom: "3rem", right: "3rem", zIndex: 20, display: "flex", gap: "0.5rem" }}>
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setActiveSlide(idx)}
+            style={{ 
+              width: activeSlide === idx ? "24px" : "8px", 
+              height: "8px", 
+              borderRadius: "4px", 
+              background: activeSlide === idx ? "#ef4444" : "rgba(255,255,255,0.5)", 
+              border: "none", 
+              cursor: "pointer",
+              transition: "all 0.3s ease"
+            }}
+            aria-label={`Go to slide ${idx + 1}`}
+          />
+        ))}
+      </div>
+      
+      <div className="container" style={{ position: "absolute", zIndex: 10, bottom: "1rem", left: 0, right: 0 }}>
         <div className="hero-content">
-          <div style={{ display: 'grid', alignItems: 'start' }}>
+          <div style={{ display: 'grid', width: "100%" }}>
             {slides.map((slide, idx) => (
               <div 
                 key={idx}
                 style={{
                   gridArea: '1 / 1',
                   maxWidth: '820px',
-                  marginLeft: slide.align === 'right' ? 'auto' : '0',
-                  textAlign: slide.align === 'right' ? 'right' : 'left',
+                  marginLeft: '0',
+                  textAlign: 'left',
                   display: 'flex',
                   flexDirection: 'column',
-                  alignItems: slide.align === 'right' ? 'flex-end' : 'flex-start',
+                  alignItems: 'flex-start',
                   opacity: activeSlide === idx ? 1 : 0,
                   transform: activeSlide === idx ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.97)',
                   filter: activeSlide === idx ? 'blur(0px)' : 'blur(10px)',
@@ -85,27 +149,22 @@ export default function HeroSection() {
                   pointerEvents: activeSlide === idx ? 'auto' : 'none'
                 }}
               >
-                <div className="hero-badge">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                  </svg>
-                  {slide.badge}
-                </div>
 
-                <h2 className="hero-title">
+
+                <h2 className="hero-title" style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)", marginBottom: "0.25rem", lineHeight: "1.1" }}>
                   {slide.title}
                 </h2>
 
-                <p className="hero-subtitle" style={{ whiteSpace: 'pre-line' }}>
+                <p className="hero-subtitle" style={{ whiteSpace: 'pre-line', fontSize: "0.95rem", marginBottom: "0", maxWidth: "600px" }}>
                   {slide.subtitle}
                 </p>
               </div>
             ))}
           </div>
 
-
         </div>
       </div>
+      
     </section>
   );
 }

@@ -22,7 +22,7 @@ export default function NoticeBoard() {
       .finally(() => setIsLoading(false));
   }, []);
 
-  const categories = ["All", "Admissions", "Academic", "Examinations", "Recruitment", "Tenders"];
+  const categories = ["All", "Admissions", "Academic", "Examinations", "Recruitment", "Tenders", "Achievements"];
 
   let filtered = noticesData.filter(n => n.category !== "News");
 
