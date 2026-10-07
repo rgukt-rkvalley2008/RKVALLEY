@@ -5,6 +5,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { RGUKT_DATA } from "@/data/rguktData";
 import { useApp } from "@/context/AppContext";
+import { ArrowRight } from "lucide-react";
 
 export type TabKey =
   | "overview"
@@ -197,7 +198,7 @@ export default function AcademicExaminationsView() {
                   textDecoration: "none"
                 }}
               >
-                Academic Calendar →
+                Academic Calendar <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
               </Link>
             </div>
           </div>

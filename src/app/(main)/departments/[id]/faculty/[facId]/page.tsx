@@ -5,6 +5,7 @@ import { RGUKT_DATA } from "@/data/rguktData";
 import { getDepartmentFaculty } from "@/data/facultyData";
 import { DEPARTMENT_SECTIONS } from "@/data/departmentSections";
 import FacultyProfileClient from "./FacultyProfileClient";
+import { ArrowRight } from "lucide-react";
 interface FacultyProfilePageProps {
   params: Promise<{ id: string; facId: string }>;
 }
@@ -181,7 +182,7 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
                 className="btn btn-primary"
                 style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
               >
-                Send Email to Faculty →
+                Send Email to Faculty <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
               </a>
             </div>
           </div>

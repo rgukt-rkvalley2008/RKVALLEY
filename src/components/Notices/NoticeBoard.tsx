@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import { Notice } from "@/data/rguktData";
 import { fetchNotices } from "@/lib/db/notices";
+import { ArrowRight } from "lucide-react";
 
 export default function NoticeBoard() {
   const { openDocModal } = useApp();
@@ -67,7 +68,7 @@ export default function NoticeBoard() {
             </p>
           </div>
           <Link href="/tenders" className="btn btn-primary" style={{ fontSize: "0.85rem", padding: "0.55rem 1.25rem" }}>
-            View All Notices & Circulars &rarr;
+            View All Notices & Circulars <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
           </Link>
         </div>
 
@@ -191,11 +192,11 @@ export default function NoticeBoard() {
               Key Institutional Portals
             </h4>
             <ul className="side-widget-list">
-              <li><Link href="/admissions" className="side-widget-link"><span>Admissions 2026-27</span> <span>&rarr;</span></Link></li>
-              <li><Link href="/examinations" className="side-widget-link"><span>Examination Cell</span> <span>&rarr;</span></Link></li>
-              <li><Link href="/placements" className="side-widget-link"><span>Training & Placements</span> <span>&rarr;</span></Link></li>
-              <li><Link href="/departments" className="side-widget-link"><span>Academic Departments</span> <span>&rarr;</span></Link></li>
-              <li><Link href="/about" className="side-widget-link"><span>Institute Profile</span> <span>&rarr;</span></Link></li>
+              <li><Link href="/admissions" className="side-widget-link"><span>Admissions 2026-27</span> <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span></Link></li>
+              <li><Link href="/examinations" className="side-widget-link"><span>Examination Cell</span> <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span></Link></li>
+              <li><Link href="/placements" className="side-widget-link"><span>Training & Placements</span> <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span></Link></li>
+              <li><Link href="/departments" className="side-widget-link"><span>Academic Departments</span> <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span></Link></li>
+              <li><Link href="/about" className="side-widget-link"><span>Institute Profile</span> <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span></Link></li>
             </ul>
           </div>
         </div>

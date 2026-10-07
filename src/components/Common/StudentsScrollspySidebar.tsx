@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { ArrowRight } from "lucide-react";
 
 export interface SidebarIndexItem {
   id: string;
@@ -210,7 +211,7 @@ export default function StudentsScrollspySidebar({
               <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
               <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
             </svg>
-            Academic Curricula →
+            Academic Curricula <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
           </Link>
           <Link
             href="/academics#regulations"
@@ -229,7 +230,7 @@ export default function StudentsScrollspySidebar({
               <line x1="16" y1="13" x2="8" y2="13"></line>
               <line x1="16" y1="17" x2="8" y2="17"></line>
             </svg>
-            Academic Regulations →
+            Academic Regulations <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
           </Link>
           <Link
             href="/placements"
@@ -246,7 +247,7 @@ export default function StudentsScrollspySidebar({
               <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
               <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
             </svg>
-            Career &amp; Placements →
+            Career &amp; Placements <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
           </Link>
         </div>
       </div>

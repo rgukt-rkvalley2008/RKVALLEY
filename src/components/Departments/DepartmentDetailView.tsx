@@ -10,6 +10,7 @@ import { DEPARTMENT_SECTIONS } from "@/data/departmentSections";
 import { FacultyProfile, getDepartmentFaculty } from "@/data/facultyData";
 import { db } from "@/lib/firebase";
 import { doc, getDoc } from "firebase/firestore";
+import { ArrowRight } from "lucide-react";
 
 
 interface DepartmentDetailViewProps {
@@ -269,7 +270,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
                           href={`/departments/${dept.id}/${item.id}`}
                           style={{ fontSize: "0.7rem", fontWeight: 700, color: "var(--accent-royal)", textDecoration: "none" }}
                         >
-                          View Section →
+                          View Section <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                         </Link>
                       </div>
 
@@ -653,7 +654,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
                             cursor: "pointer"
                           }}
                         >
-                          View Profile →
+                          View Profile <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                         </button>
                       </div>
                     </div>
@@ -875,7 +876,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
                             cursor: "pointer"
                           }}
                         >
-                          View Profile →
+                          View Profile <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                         </button>
                       </div>
                     </div>

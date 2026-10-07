@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { RGUKT_DATA } from "@/data/rguktData";
+import { ArrowRight } from "lucide-react";
 
 export default function AcademicDepartmentsView() {
   const [filter, setFilter] = useState<"All" | "Engineering" | "Sciences">("All");
@@ -87,7 +88,7 @@ export default function AcademicDepartmentsView() {
                 style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
               >
                 <span>Curricula &amp; Syllabi</span>
-                <span>→</span>
+                <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
               </Link>
               <Link
                 href="/academics/academic-programmes"
@@ -95,7 +96,7 @@ export default function AcademicDepartmentsView() {
                 style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
               >
                 <span>Degree Programmes</span>
-                <span>→</span>
+                <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
               </Link>
             </div>
           </div>
@@ -456,7 +457,7 @@ export default function AcademicDepartmentsView() {
               className="btn btn-primary"
               style={{ textDecoration: "none", fontSize: "0.85rem", padding: "0.5rem 1rem", borderRadius: "6px" }}
             >
-              Explore Course Curricula &amp; Syllabi Portal →
+              Explore Course Curricula &amp; Syllabi Portal <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
             </Link>
             <Link
               href="/academics/academic-regulations"

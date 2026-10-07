@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import { ArrowRight } from "lucide-react";
 
 export default function TopUtilityBar() {
   const { setFontSize, toggleHighContrast, lang, toggleLang, openDocModal } = useApp();
@@ -53,7 +54,7 @@ export default function TopUtilityBar() {
             className="utility-item"
             style={{ color: "var(--accent-gold)", fontWeight: 700 }}
           >
-            SMS Login →
+            SMS Login <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
           </button>
         </div>
       </div>

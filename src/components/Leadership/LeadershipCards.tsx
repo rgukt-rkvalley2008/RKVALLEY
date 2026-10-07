@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import { RGUKT_DATA, LeadershipMember } from "@/data/rguktData";
+import { ArrowRight } from "lucide-react";
 
 export default function LeadershipCards() {
   const { openDocModal } = useApp();
@@ -54,7 +55,7 @@ export default function LeadershipCards() {
                   onMouseOver={(e) => e.currentTarget.style.borderBottom = "2px solid var(--primary-maroon)"}
                   onMouseOut={(e) => e.currentTarget.style.borderBottom = "2px solid transparent"}
                 >
-                  View Profile & Message →
+                  View Profile & Message <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                 </Link>
               </div>
               <div style={{ width: "350px", position: "relative", flexShrink: 0 }}>

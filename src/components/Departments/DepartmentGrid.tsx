@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { RGUKT_DATA, Department } from "@/data/rguktData";
+import { ArrowRight } from "lucide-react";
 
 export default function DepartmentGrid() {
   const depts = RGUKT_DATA.departments.filter(d => d.category === "Engineering").slice(0, 8);
@@ -120,7 +121,7 @@ export default function DepartmentGrid() {
                     className="btn-dept-explore"
                     style={{ color: exploreColor }}
                   >
-                    Explore &rarr;
+                    Explore <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                   </Link>
                 </div>
               </div>

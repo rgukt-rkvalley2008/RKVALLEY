@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Student Affairs & Services | RGUKT RK Valley",
@@ -68,7 +69,7 @@ export default function StudentsPage() {
               </div>
               <div style={{ marginTop: "1rem" }}>
                 <Link href="/students/education" className="btn btn-primary" style={{ fontSize: "0.88rem" }}>
-                  Explore Complete 6-Year Education Model, Curricula &amp; Regulations →
+                  Explore Complete 6-Year Education Model, Curricula &amp; Regulations <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                 </Link>
               </div>
             </section>
@@ -84,7 +85,7 @@ export default function StudentsPage() {
                   </p>
                 </div>
                 <Link href="/placements" className="btn btn-primary" style={{ whiteSpace: "nowrap" }}>
-                  Explore CDPC &amp; Placements →
+                  Explore CDPC &amp; Placements <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                 </Link>
               </div>
             </section>
@@ -165,7 +166,7 @@ export default function StudentsPage() {
                     Zero-tolerance campus policy with 24x7 flying squads and active anti-ragging committees.
                   </p>
                   <Link href="/students/antiragging" style={{ color: "var(--status-crimson)", fontSize: "0.85rem", fontWeight: 700, textDecoration: "underline" }}>
-                    View Committees &amp; Helplines →
+                    View Committees &amp; Helplines <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                   </Link>
                 </div>
                 <div style={{ background: "#fdf2f8", borderLeft: "4px solid #db2777", padding: "1.25rem", borderRadius: "8px" }}>
@@ -174,7 +175,7 @@ export default function StudentsPage() {
                     Internal Complaints Committee (ICC) dedicated to gender safety, equity, and female empowerment.
                   </p>
                   <Link href="/grievance#womens-cell" style={{ color: "#9d174d", fontSize: "0.85rem", fontWeight: 700, textDecoration: "underline" }}>
-                    View Women&apos;s Cell Details →
+                    View Women&apos;s Cell Details <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                   </Link>
                 </div>
               </div>

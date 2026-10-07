@@ -5,6 +5,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { RGUKT_DATA } from "@/data/rguktData";
 import { useApp } from "@/context/AppContext";
+import { ArrowRight } from "lucide-react";
 
 export default function AcademicsPage() {
   const { openDocModal } = useApp();
@@ -74,7 +75,7 @@ export default function AcademicsPage() {
                 className="btn btn-primary"
                 style={{ fontSize: "0.85rem", padding: "0.6rem 1.1rem" }}
               >
-                Academic Programmes →
+                Academic Programmes <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
               </Link>
               <button
                 type="button"
@@ -271,7 +272,7 @@ export default function AcademicsPage() {
               style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
             >
               <span>Explore Detailed Curriculum &amp; Syllabus Portal</span>
-              <span>→</span>
+              <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
             </Link>
             <button
               type="button"
@@ -429,7 +430,7 @@ export default function AcademicsPage() {
 
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "0.75rem", paddingTop: "0.55rem", borderTop: "1px solid #f1f5f9" }}>
                     <span style={{ fontSize: "0.8rem", fontWeight: 700, color: titleColor }}>
-                      Explore Department &amp; Labs →
+                      Explore Department &amp; Labs <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                     </span>
                     <span style={{ fontSize: "0.75rem", color: "#94a3b8" }}>
                       HOD: {d.hod.split(",")[0]}
@@ -447,7 +448,7 @@ export default function AcademicsPage() {
               style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
             >
               <span>View All 13 Departments Directory</span>
-              <span>→</span>
+              <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
             </Link>
           </div>
         </section>

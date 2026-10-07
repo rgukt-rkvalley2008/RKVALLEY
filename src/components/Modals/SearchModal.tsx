@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import { RGUKT_DATA } from "@/data/rguktData";
+import { ArrowRight } from "lucide-react";
 
 export default function SearchModal() {
   const { isSearchOpen, closeSearch, openDocModal } = useApp();
@@ -102,7 +103,7 @@ export default function SearchModal() {
                     <h5 style={{ fontSize: "0.92rem", color: "var(--primary-dark)" }}>{m.title}</h5>
                     <p style={{ fontSize: "0.78rem", color: "#64748b" }}>{m.info}</p>
                   </div>
-                  <span style={{ fontSize: "0.8rem", color: "var(--accent-royal)" }}>→</span>
+                  <span style={{ fontSize: "0.8rem", color: "var(--accent-royal)" }}><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
                 </li>
               ))
             )}

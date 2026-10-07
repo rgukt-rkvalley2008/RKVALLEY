@@ -70,7 +70,7 @@ export default function HeroSection() {
           ></div>
         ))}
       </div>
-      <div className="hero-overlay" style={{ backgroundImage: "linear-gradient(180deg, rgba(15, 23, 42, 0.2) 0%, rgba(15, 23, 42, 0.5) 100%)" }}></div>
+      <div className="hero-overlay" style={{ backgroundImage: "linear-gradient(180deg, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.65) 100%)" }}></div>
 
       {/* Navigation Arrows */}
       <button 

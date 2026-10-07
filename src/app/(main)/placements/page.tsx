@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/Common/Breadcrumb";
 import ImagePopup from "@/components/Common/ImagePopup";
 import { RGUKT_DATA } from "@/data/rguktData";
 import { useApp } from "@/context/AppContext";
+import { ArrowRight } from "lucide-react";
 
 export default function PlacementsPage() {
   const { openDocModal } = useApp();
@@ -1569,7 +1570,7 @@ export default function PlacementsPage() {
                         rel="noopener noreferrer"
                         style={{ color: "var(--primary-maroon)", textDecoration: "none" }}
                       >
-                        Directions to Reach Us &rarr;
+                        Directions to Reach Us <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                       </a>
                     </h4>
 

@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { ACADEMIC_PROGRAMMES_SECTIONS, AcademicSectionItem, AcademicContentBlock } from "@/data/academicCouncilData";
+import { ArrowRight } from "lucide-react";
 
 export interface AcademicProgrammesViewProps {
   id?: string;
@@ -377,7 +378,7 @@ export default function AcademicProgrammesView({
                 }}
               >
                 <span>Academic Regulations</span>
-                <span>→</span>
+                <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
               </Link>
               <Link
                 href="/curriculum"
@@ -395,7 +396,7 @@ export default function AcademicProgrammesView({
                 }}
               >
                 <span>Curricula & Syllabi</span>
-                <span>→</span>
+                <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
               </Link>
             </div>
           </div>

@@ -92,9 +92,10 @@ export interface Career {
 export interface Facility {
   id: string;
   title: string;
-  category: "Campus" | "Academic" | "Labs" | "Sports";
+  category: "Campus" | "Academic" | "Labs" | "Sports" | "SAC" | "Academics";
   image: string;
   description: string;
+  galleryImages?: string[];
 }
 
 export interface GradeItem {
@@ -1046,29 +1047,81 @@ export const RGUKT_DATA = {
       id: "library",
       title: "Central Digital Library",
       category: "Academic",
-      image: "/images/central_library.jpg",
+      image: "/images/library.jpeg",
       description: "A three-story digital library housing over 75,000 physical volumes, 10,000+ national and international e-journals via IEEE Xplore, ScienceDirect, ACM Digital Library, and a 200-seat 24x7 digital reading wing."
     },
     {
       id: "computing",
-      title: "Central Computing Center & AI Lab",
+      title: "Computer Center",
       category: "Labs",
-      image: "/images/computing_lab.jpg",
-      description: "State-of-the-art data center with 10 Gbps National Knowledge Network (NKN) optical fiber backbone, dual-redundant server clusters, and GPU workstations powering computer vision and AI research."
+      image: "/images/cc_cover.png",
+      description: "State-of-the-art data center with 10 Gbps National Knowledge Network (NKN) optical fiber backbone, dual-redundant server clusters, and GPU workstations powering computer vision and AI research.",
+      galleryImages: [
+        "/images/cc/file_000000008a7081f4852c6c7d8238d01a.png",
+        "/images/cc/IMG_20261005_173556.jpg",
+        "/images/cc/IMG_20261005_173712.jpg",
+        "/images/cc/IMG_20261005_173726.jpg",
+        "/images/cc/IMG_20261007_155707.jpg",
+        "/images/cc/IMG_20261005_174010.jpg",
+        "/images/cc/IMG_20261005_174137.jpg",
+        "/images/cc/IMG_20261005_174117.jpg",
+        "/images/cc/IMG_20261005_174150.jpg",
+        "/images/cc/IMG_20261005_174312.jpg",
+        "/images/cc/IMG_20261005_174711.jpg",
+        "/images/cc/IMG_20261005_174723.jpg",
+        "/images/cc/IMG_20261005_174741.jpg",
+        "/images/cc/IMG_20261005_174927.jpg",
+        "/images/cc/IMG_20261005_174936.jpg",
+        "/images/cc/IMG_20261005_174939.jpg"
+      ]
     },
     {
       id: "sports",
-      title: "University Sports Stadium & SAC",
-      category: "Sports",
-      image: "/images/sports_complex.jpg",
-      description: "Floodlit athletic track, international standard synthetic tennis & basketball courts, volleyball courts, modern multi-gymnasium, cricket ground, and indoor badminton stadium."
+      title: "STUDENT ACTIVITY CENTRE (SAC)",
+      category: "SAC",
+      image: "/images/sac.png",
+      description: "Floodlit athletic track, international standard synthetic tennis & basketball courts, volleyball courts, modern multi-gymnasium, cricket ground, and indoor badminton stadium.",
+      galleryImages: [
+        "/images/sac/IMG_20261005_163046.jpg",
+        "/images/sac/IMG_20261005_163016.jpg",
+        "/images/sac/IMG_20261005_163007.jpg",
+        "/images/sac/IMG_20261007_152601.jpg",
+        "/images/sac/IMG_20261005_164305.jpg",
+        "/images/sac/IMG_20261005_164301.jpg",
+        "/images/sac/IMG_20261005_163212.jpg",
+        "/images/sac/IMG_20261005_163158.jpg",
+        "/images/sac/IMG_20261007_152317.jpg",
+        "/images/sac/IMG_20261005_164443.jpg",
+        "/images/sac/IMG_20261005_163935.jpg",
+        "/images/sac/IMG_20261005_163931.jpg",
+        "/images/sac/IMG_20261005_163858.jpg",
+        "/images/sac/IMG_20261005_163852.jpg",
+        "/images/sac/IMG_20261005_163839.jpg",
+        "/images/sac/IMG_20261005_163812.jpg",
+        "/images/sac/IMG_20261005_163751.jpg"
+      ]
     },
     {
       id: "aerial",
-      title: "330-Acre Green Sanctuary",
+      title: "330+ Acres Green Sanctuary",
       category: "Campus",
-      image: "/images/campus_aerial.jpg",
-      description: "Eco-friendly scenic residential campus nestled amidst the rolling hills of Idupulapaya, featuring 1MW solar rooftops, 1000 KLD wastewater recycling, and serene walking avenues."
+      image: "/images/full_1.png",
+      description: "Eco-friendly scenic residential campus nestled amidst the rolling hills of Idupulapaya, featuring 1MW solar rooftops, 1000 KLD wastewater recycling, and serene walking avenues.",
+      galleryImages: [
+        "/images/full_1.png", 
+        "/images/img_full_2.png", 
+        "/images/full_3.png",
+        "/images/snapgram.io_0vw593ons17r.jpg",
+        "/images/snapgram.io_2pimmkz03q8p.jpg",
+        "/images/snapgram.io_5dec9y7bdpk2.jpg",
+        "/images/snapgram.io_97ci2tob2khy.jpg",
+        "/images/snapgram.io_fnjooo132kak.jpg",
+        "/images/snapgram.io_k8u1jlvmkpc5.jpg",
+        "/images/snapgram.io_lswb7wngzf0i.jpg",
+        "/images/snapgram.io_sys1c4q8qqvu.jpg",
+        "/images/snapgram.io_vkz4by3m8tl2.jpg",
+        "/images/snapgram.io_y06za44okt4j.jpg"
+      ]
     },
     {
       id: "academic-hub",
@@ -1076,6 +1129,13 @@ export const RGUKT_DATA = {
       category: "Campus",
       image: "/images/campus_hero.jpg",
       description: "The architectural landmark housing state-of-the-art smart lecture theatres, Senate Hall, Administrative Directorate, Deaneries, and Departmental Research Centers."
+    },
+    {
+      id: "branches",
+      title: "Engineering Branches",
+      category: "Academics",
+      image: "/images/campus_aerial.jpg",
+      description: "Offering 6-Year Integrated B.Tech programs across multiple engineering disciplines including CSE, ECE, Mechanical, Civil, Chemical, and Metallurgical & Materials Engineering."
     }
   ] as Facility[],
 

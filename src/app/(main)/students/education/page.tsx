@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import StudentsScrollspySidebar from "@/components/Common/StudentsScrollspySidebar";
+import { ArrowRight } from "lucide-react";
 
 export const metadata = {
   title: "Education at RGUKT | 6-Year Integrated B.Tech Program | RGUKT RK Valley",
@@ -252,7 +253,7 @@ export default function EducationAtRGUKTPage() {
               </p>
               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                 <Link href="/placements" className="btn btn-primary" style={{ fontSize: "0.88rem" }}>
-                  Explore Career Development &amp; Placements Cell (CDPC) →
+                  Explore Career Development &amp; Placements Cell (CDPC) <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                 </Link>
               </div>
             </section>

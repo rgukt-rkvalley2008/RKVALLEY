@@ -5,6 +5,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { ACADEMIC_CALENDAR_DATA, AcademicYearCalendar, CalendarDocument } from "@/data/academicCalendarData";
 import { useApp } from "@/context/AppContext";
+import { ArrowRight } from "lucide-react";
 
 export default function AcademicCalendarView() {
   const { openDocModal } = useApp();
@@ -187,7 +188,7 @@ export default function AcademicCalendarView() {
                 style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}
               >
                 <span>Academic Regulations</span>
-                <span>→</span>
+                <span><ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} /></span>
               </Link>
             </div>
           </div>
@@ -627,7 +628,7 @@ export default function AcademicCalendarView() {
               className="btn btn-primary"
               style={{ textDecoration: "none", fontSize: "0.85rem", padding: "0.5rem 1rem", borderRadius: "6px" }}
             >
-              Read Academic Regulations →
+              Read Academic Regulations <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
             </Link>
             <Link
               href="/curriculum"

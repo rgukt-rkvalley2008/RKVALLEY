@@ -5,6 +5,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import { RGUKT_DATA } from "@/data/rguktData";
 import { useApp } from "@/context/AppContext";
+import { ArrowRight } from "lucide-react";
 
 export default function CurriculumPage() {
   const { openDocModal, openGpaModal } = useApp();
@@ -233,7 +234,7 @@ export default function CurriculumPage() {
                         style={{ padding: "0.3rem 0.75rem", fontSize: "0.75rem", fontWeight: 600, borderRadius: "5px" }}
                         onClick={() => openDocModal("PUC-I Academic Syllabus & 6-Mid Regulations", "PUC_1_Detailed_Syllabus_2026.pdf", renderPucModalContent("PUC-I"))}
                       >
-                        View Syllabus →
+                        View Syllabus <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                       </button>
                     </div>
                   </div>
@@ -271,7 +272,7 @@ export default function CurriculumPage() {
                         style={{ padding: "0.3rem 0.75rem", fontSize: "0.75rem", fontWeight: 600, borderRadius: "5px" }}
                         onClick={() => openDocModal("PUC-II Academic Syllabus & 6-Mid Regulations", "PUC_2_Detailed_Syllabus_2026.pdf", renderPucModalContent("PUC-II"))}
                       >
-                        View Syllabus →
+                        View Syllabus <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                       </button>
                     </div>
                   </div>
@@ -365,7 +366,7 @@ export default function CurriculumPage() {
                               textDecoration: "none"
                             }}
                           >
-                            View Department Details →
+                            View Department Details <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                           </Link>
                         </div>
                       </div>
@@ -449,7 +450,7 @@ export default function CurriculumPage() {
                               textDecoration: "none"
                             }}
                           >
-                            Profile →
+                            Profile <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
                           </Link>
                         </div>
                       </div>
