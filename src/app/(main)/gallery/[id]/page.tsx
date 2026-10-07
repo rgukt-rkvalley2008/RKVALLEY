@@ -120,7 +120,7 @@ export default async function FacilityGalleryPage({ params }: Props) {
           `}} />
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(350px, 1fr))", gap: "1.5rem" }}>
-            {facility.galleryImages.map((img, idx) => {
+            {facility.galleryImages?.map((img, idx) => {
               // Custom text mapping for specific images
               let displayTitle = facility.id === 'aerial' ? "330+ Acres of RKV Campus" : facility.title;
               let displayCategory = facility.category.toUpperCase();
