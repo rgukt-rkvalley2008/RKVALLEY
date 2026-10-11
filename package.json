@@ -6,10 +6,12 @@
     "dev": "node ./node_modules/next/dist/bin/next dev -p 5000",
     "build": "node ./node_modules/next/dist/bin/next build",
     "start": "node ./node_modules/next/dist/bin/next start -p 5000",
-    "lint": "node ./node_modules/next/dist/bin/next lint"
+    "lint": "node ./node_modules/next/dist/bin/next lint",
+    "postinstall": "prisma skills sync || exit 0"
   },
   "dependencies": {
-    "firebase": "^12.19.0",
+    "@js-temporal/polyfill": "^0.5.1",
+    "@prisma/orm-postgres": "^8.0.0-rc.17",
     "lucide-react": "^1.48.0",
     "next": "^15.1.0",
     "react": "^19.0.0",
@@ -19,6 +21,7 @@
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "prisma": "^8.0.0-rc.22",
     "typescript": "^5.7.0"
   }
 }

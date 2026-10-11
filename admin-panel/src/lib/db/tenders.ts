@@ -1,27 +1,35 @@
-import { db } from "../firebase";
-import { collection, getDocs, addDoc, deleteDoc, doc, updateDoc, query, orderBy } from "firebase/firestore";
+﻿"use server";
+
+import { prisma } from "../../../../src/lib/prisma";
 import { Tender } from "../../types";
 
-const COLLECTION_NAME = "tenders";
-
 export async function fetchTenders(): Promise<Tender[]> {
-  const q = query(collection(db, COLLECTION_NAME), orderBy("publishDate", "desc"));
-  const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
-  })) as Tender[];
+  const tenders = await prisma.orm.public.Tender.orderBy((t) => t.publishDate.desc()).all();
+  return tenders.map((t: any) => ({
+    id: String(t.id ?? ""),
+    refNo: String(t.refNo ?? ""),
+    title: String(t.title ?? ""),
+    category: String(t.category ?? "Equipment"),
+    publishDate: t.publishDate ? String(t.publishDate).split("T")[0] : "",
+    closingDate: t.closingDate ? String(t.closingDate).split("T")[0] : "",
+    emd: String(t.emd ?? ""),
+    status: String(t.status ?? "Active"),
+    docUrl: String(t.docUrl ?? "")
+  }));
 }
 
 export async function createTender(tender: Omit<Tender, "id">): Promise<string> {
-  const docRef = await addDoc(collection(db, COLLECTION_NAME), tender);
-  return docRef.id;
+  const created = await prisma.orm.public.Tender.create({
+    ...tender,
+    status: tender.status || "Active"
+  });
+  return String(created.id);
 }
 
 export async function deleteTender(id: string): Promise<void> {
-  await deleteDoc(doc(db, COLLECTION_NAME, id));
+  await prisma.orm.public.Tender.where({ id }).delete();
 }
 
 export async function updateTender(id: string, data: Partial<Tender>): Promise<void> {
-  await updateDoc(doc(db, COLLECTION_NAME, id), data);
+  await prisma.orm.public.Tender.where({ id }).update(data as any);
 }

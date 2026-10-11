@@ -1,9 +1,8 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { doc, getDoc } from "firebase/firestore";
-import { db } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
+import { verifyUserLogin } from "../app/actions/auth";
 
 export type UserRole = "admin" | "faculty" | null;
 
@@ -15,7 +14,7 @@ interface AuthContextType {
   user: AuthUser | null;
   role: UserRole;
   loading: boolean;
-  login: (email: string) => Promise<void>;
+  login: (email: string, password?: string) => Promise<void>;
   logout: () => void;
 }
 
@@ -38,12 +37,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       const storedEmail = localStorage.getItem("rgukt_admin_email");
       if (storedEmail) {
         try {
-          const userDoc = await getDoc(doc(db, "facultyProfiles", storedEmail.toLowerCase()));
-          if (userDoc.exists()) {
+          const result = await verifyUserLogin(storedEmail);
+          if (result.success) {
             setUser({ email: storedEmail });
-            setRole(userDoc.data().role as UserRole || "faculty");
+            setRole((result.role?.toLowerCase() as UserRole) || "faculty");
           } else {
-            // Document doesn't exist anymore
             localStorage.removeItem("rgukt_admin_email");
           }
         } catch (error) {
@@ -56,16 +54,15 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     initAuth();
   }, []);
 
-  const login = async (email: string) => {
-    const emailId = email.trim().toLowerCase();
-    const userDoc = await getDoc(doc(db, "facultyProfiles", emailId));
+  const login = async (email: string, password?: string) => {
+    const result = await verifyUserLogin(email, password);
     
-    if (userDoc.exists()) {
-      localStorage.setItem("rgukt_admin_email", emailId);
-      setUser({ email: emailId });
-      setRole(userDoc.data().role as UserRole || "faculty");
+    if (result.success) {
+      localStorage.setItem("rgukt_admin_email", email.trim().toLowerCase());
+      setUser({ email: email.trim().toLowerCase() });
+      setRole((result.role?.toLowerCase() as UserRole) || "faculty");
     } else {
-      throw new Error("Email not found in the database. Please ensure your data was migrated.");
+      throw new Error(result.error);
     }
   };
 

@@ -8,8 +8,6 @@ import { useApp } from "@/context/AppContext";
 import { DEPARTMENT_SECTIONS } from "@/data/departmentSections";
 
 import { FacultyProfile, getDepartmentFaculty } from "@/data/facultyData";
-import { db } from "@/lib/firebase";
-import { doc, getDoc } from "firebase/firestore";
 import { ArrowRight } from "lucide-react";
 
 
@@ -53,28 +51,13 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
     }
   };
 
-    const [liveFacultyList, setLiveFacultyList] = useState<FacultyProfile[]>([]);
+  const [liveFacultyList, setLiveFacultyList] = useState<FacultyProfile[]>([]);
   const facultyList = getDepartmentFaculty(dept);
 
   useEffect(() => {
-    let isMounted = true;
-    const fetchLive = async () => {
-      const merged = [...facultyList];
-      for (let i = 0; i < merged.length; i++) {
-        if (merged[i].email) {
-          try {
-            const snap = await getDoc(doc(db, "facultyProfiles", merged[i].email.toLowerCase()));
-            if (snap.exists()) {
-              merged[i] = { ...merged[i], ...snap.data() } as FacultyProfile;
-            }
-          } catch (e) {}
-        }
-      }
-      if (isMounted) setLiveFacultyList(merged);
-    };
-    fetchLive();
-    return () => { isMounted = false; };
-  }, [dept.id]);
+    // Firebase removed. Using static data.
+    setLiveFacultyList([...facultyList]);
+  }, [dept.id, facultyList]);
 
   const hodFaculty = liveFacultyList.find((f) => f.isHod) || liveFacultyList[0] || facultyList[0];
   const filteredFaculty = liveFacultyList.length > 0 ? liveFacultyList
@@ -315,6 +298,11 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
 
         {/* Main Body with Tab Views */}
         <article className="page-main-body" style={{ minHeight: "550px" }}>
+          {dept.coverImage && (
+            <div style={{ marginBottom: "2rem", width: "100%", borderRadius: "12px", overflow: "hidden", boxShadow: "0 4px 15px rgba(0,0,0,0.1)" }}>
+              <img src={dept.coverImage} alt={`${dept.name} Cover`} style={{ width: "100%", height: "auto", maxHeight: "400px", objectFit: "cover", display: "block" }} />
+            </div>
+          )}
           {/* Header Banner */}
           <div
             style={{

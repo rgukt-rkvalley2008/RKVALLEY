@@ -51,6 +51,7 @@ export interface Department {
   overview: string;
   labs: string[];
   highlights: string[];
+  coverImage?: string;
 }
 
 export interface Notice {
@@ -92,7 +93,7 @@ export interface Career {
 export interface Facility {
   id: string;
   title: string;
-  category: "Campus" | "Academic" | "Labs" | "Sports" | "SAC" | "Academics";
+  category: "Campus" | "Academic" | "Labs" | "Sports" | "SAC" | "Academics" | "Departments" | "CSE";
   image: string;
   description: string;
   galleryImages?: string[];
@@ -645,6 +646,7 @@ export const RGUKT_DATA = {
       facultyCount: 38,
       studentCount: 960,
       labsCount: 8,
+      coverImage: "/images/cse_final.png",
       overview: "Imparting cutting-edge education in AI/ML, Cloud Computing, Cyber Security, and Software Systems.",
       labs: [
         "Advanced AI & Deep Learning Laboratory",

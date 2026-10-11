@@ -1,27 +1,32 @@
-import { db } from "../firebase";
-import { collection, getDocs, addDoc, deleteDoc, doc, updateDoc, query, orderBy } from "firebase/firestore";
+﻿"use server";
+
+import { prisma } from "../../../../src/lib/prisma";
 import { Notice } from "../../types";
 
-const COLLECTION_NAME = "notices";
-
 export async function fetchNotices(): Promise<Notice[]> {
-  const q = query(collection(db, COLLECTION_NAME), orderBy("date", "desc"));
-  const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
-  })) as Notice[];
+  const notices = await prisma.orm.public.Notice.orderBy((n) => n.date.desc()).all();
+  return notices.map((n: any) => ({
+    id: String(n.id ?? ""),
+    title: String(n.title ?? ""),
+    category: String(n.category ?? "Academic"),
+    date: n.date ? String(n.date).split("T")[0] : "",
+    urgent: Boolean(n.urgent),
+    tag: String(n.tag ?? ""),
+    summary: String(n.summary ?? ""),
+    pdfName: String(n.pdfName ?? ""),
+    size: String(n.size ?? "")
+  }));
 }
 
 export async function createNotice(notice: Omit<Notice, "id">): Promise<string> {
-  const docRef = await addDoc(collection(db, COLLECTION_NAME), notice);
-  return docRef.id;
+  const created = await prisma.orm.public.Notice.create(notice);
+  return String(created.id);
 }
 
 export async function deleteNotice(id: string): Promise<void> {
-  await deleteDoc(doc(db, COLLECTION_NAME, id));
+  await prisma.orm.public.Notice.where({ id }).delete();
 }
 
 export async function updateNotice(id: string, data: Partial<Notice>): Promise<void> {
-  await updateDoc(doc(db, COLLECTION_NAME, id), data);
+  await prisma.orm.public.Notice.where({ id }).update(data as any);
 }

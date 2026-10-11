@@ -1,14 +1,20 @@
-﻿import { db } from "../firebase";
-import { collection, getDocs, query, orderBy } from "firebase/firestore";
+﻿"use server";
+
+import { prisma } from "../prisma";
 import { Notice } from "../../data/rguktData";
 
-const COLLECTION_NAME = "notices";
-
 export async function fetchNotices(): Promise<Notice[]> {
-  const q = query(collection(db, COLLECTION_NAME), orderBy("date", "desc"));
-  const snapshot = await getDocs(q);
-  return snapshot.docs.map(doc => ({
-    id: doc.id,
-    ...doc.data()
-  })) as Notice[];
+  const notices = await prisma.orm.public.Notice.orderBy((n) => n.date.desc()).all();
+
+  return notices.map((n: any) => ({
+    id: String(n.id ?? ""),
+    title: String(n.title ?? ""),
+    category: n.category as "Admissions" | "Academic" | "Examinations" | "Recruitment" | "Tenders" | "Events" | "News",
+    date: n.date ? String(n.date).split("T")[0] : "",
+    urgent: Boolean(n.urgent),
+    tag: String(n.tag ?? ""),
+    summary: String(n.summary ?? ""),
+    pdfName: String(n.pdfName ?? ""),
+    size: String(n.size ?? "")
+  }));
 }

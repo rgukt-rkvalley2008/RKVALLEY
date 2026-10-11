@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Tender } from "../../types";
 import { fetchTenders, createTender, deleteTender } from "../../lib/db/tenders";
 import Modal from "../../components/Modal";
+import Toast from "../../components/Toast";
 
 export default function TendersPage() {
   const [tenders, setTenders] = useState<Tender[]>([]);
@@ -70,12 +71,7 @@ export default function TendersPage() {
 
   return (
     <div className="relative">
-      {successMessage && (
-        <div className="fixed bottom-6 right-6 bg-green-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 z-[100] animate-slide-up">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-          <span className="font-semibold text-lg">{successMessage}</span>
-        </div>
-      )}
+      <Toast message={successMessage} />
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-3xl font-bold text-slate-900">Manage Tenders</h1>
         <button 

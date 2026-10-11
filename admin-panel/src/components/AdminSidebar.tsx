@@ -1,26 +1,34 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
+import { 
+  LayoutDashboard, 
+  FileText, 
+  Newspaper, 
+  Briefcase, 
+  Users, 
+  Settings, 
+  LogOut 
+} from "lucide-react";
 
 export default function AdminSidebar() {
   const pathname = usePathname();
-  const router = useRouter();
   const { role, logout } = useAuth();
 
   const links = [];
   if (role === "admin") {
     links.push(
-      { name: "Dashboard", href: "/" },
-      { name: "Manage Notices", href: "/notices" },
-      { name: "Manage News", href: "/news" },
-      { name: "Manage Tenders", href: "/tenders" },
-      { name: "Faculty Profiles", href: "/faculty-profile" }, // Admin can see this too
-      { name: "Settings", href: "#" }
+      { name: "Dashboard", href: "/", icon: LayoutDashboard },
+      { name: "Manage Notices", href: "/notices", icon: FileText },
+      { name: "Manage News", href: "/news", icon: Newspaper },
+      { name: "Manage Tenders", href: "/tenders", icon: Briefcase },
+      { name: "Faculty Profiles", href: "/faculty-profile", icon: Users },
+      { name: "Settings", href: "#", icon: Settings }
     );
   } else if (role === "faculty") {
-    links.push({ name: "My Profile", href: "/faculty-profile" });
+    links.push({ name: "My Profile", href: "/faculty-profile", icon: Users });
   }
 
   const handleLogout = () => {
@@ -28,9 +36,9 @@ export default function AdminSidebar() {
   };
 
   return (
-    <aside className="w-64 fixed inset-y-0 left-0 bg-slate-900 border-r border-slate-800 z-50 flex flex-col">
-      <div className="p-6 border-b border-slate-800 flex items-center gap-3">
-        <div className="w-10 h-10 bg-red-600 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow-inner">
+    <aside className="w-64 fixed inset-y-0 left-0 bg-slate-800 border-r border-slate-700/70 z-50 flex flex-col shadow-xl">
+      <div className="p-6 border-b border-slate-700/70 flex items-center gap-3 bg-slate-800/80">
+        <div className="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-md shadow-red-950/30">
           R
         </div>
         <div>
@@ -39,34 +47,34 @@ export default function AdminSidebar() {
         </div>
       </div>
       
-      <nav className="p-4 flex-1 space-y-1 overflow-y-auto">
+      <nav className="p-4 flex-1 space-y-1.5 overflow-y-auto">
         {links.map((link) => {
           const isActive = pathname === link.href;
+          const Icon = link.icon;
           return (
             <Link 
               key={link.name} 
               href={link.href}
-              className={`flex items-center px-4 py-3 rounded-full text-sm font-semibold transition-all duration-200 ${
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 ${
                 isActive 
-                  ? "bg-red-500/10 text-red-500 shadow-sm" 
-                  : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                  ? "bg-red-600 text-white shadow-md shadow-red-950/30" 
+                  : "text-slate-300 hover:bg-slate-700/70 hover:text-white"
               }`}
             >
-              {link.name}
+              <Icon className={`w-4 h-4 ${isActive ? "text-white" : "text-slate-400"}`} />
+              <span>{link.name}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-slate-800">
+      <div className="p-4 border-t border-slate-700/70 bg-slate-800/80">
         <button 
           onClick={handleLogout}
-          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg w-full transition-colors"
+          className="flex items-center gap-3 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-700/70 rounded-xl w-full transition-colors"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
-          Logout
+          <LogOut className="w-4 h-4 text-slate-400" />
+          <span>Logout</span>
         </button>
       </div>
     </aside>

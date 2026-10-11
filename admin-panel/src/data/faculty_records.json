@@ -1,0 +1,41 @@
+[
+  {
+    "id": "fac-1",
+    "name": "Dr. A. Job Roger Binny",
+    "email": "rogerbinny@rguktrkv.ac.in",
+    "phone": "+91 8588-283687",
+    "designation": "Head of the Department, Mentor",
+    "department": "Biological Sciences",
+    "qualification": "M.Sc., B.Ed., Ph.D",
+    "cabin": "Biology Department Office, Room 102",
+    "experience": "17+ Years",
+    "specialization": "Botany-Biodiversity, Plant Systematics",
+    "bio": "Specializing in Angiosperm Taxonomy, Biodiversity conservation and medicinal plant analysis."
+  },
+  {
+    "id": "fac-2",
+    "name": "Dr. K. Srinivas Rao",
+    "email": "srinivas@rguktrkv.ac.in",
+    "phone": "+91 8588-283688",
+    "designation": "Associate Professor",
+    "department": "Computer Science & Engineering",
+    "qualification": "M.Tech., Ph.D",
+    "cabin": "CSE Department, Room 304",
+    "experience": "12+ Years",
+    "specialization": "Artificial Intelligence, Distributed Systems",
+    "bio": "Active researcher in deep learning architectures, cloud computing networks and data engineering."
+  },
+  {
+    "id": "fac-3",
+    "name": "Dr. P. Rajesh Kumar",
+    "email": "rajesh@rguktrkv.ac.in",
+    "phone": "+91 8588-283689",
+    "designation": "Assistant Professor & HoD",
+    "department": "Electronics & Communication Engineering",
+    "qualification": "M.Tech, Ph.D (IIT Madras)",
+    "cabin": "ECE Block, Room 201",
+    "experience": "10+ Years",
+    "specialization": "VLSI Design, Signal Processing",
+    "bio": "Focusing on low-power digital IC design, FPGA architectures, and embedded IoT systems."
+  }
+]
