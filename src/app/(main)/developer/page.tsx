@@ -9,25 +9,25 @@ export default function DeveloperPage() {
     <div className="page-view-container">
       <Breadcrumb title="CSC Developers" category="Developers" />
       
-      <div className="container" style={{ padding: "2rem 0 4rem 0", maxWidth: "1200px", margin: "0 auto" }}>
+      <div className="container" style={{ padding: "0.25rem 1.5rem 2.5rem", maxWidth: "1200px", margin: "0 auto" }}>
         
         {/* Page Header */}
-        <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-          <h2 style={{ fontSize: "2rem", color: "var(--primary-maroon)", marginBottom: "0.75rem", fontWeight: 700 }}>
+        <div style={{ textAlign: "center", marginBottom: "1.75rem" }}>
+          <h2 style={{ fontSize: "1.85rem", color: "var(--primary-maroon)", marginBottom: "0.5rem", fontWeight: 700 }}>
             Campus Software Cell (CSC)
           </h2>
-          <p style={{ fontSize: "1.05rem", color: "#475569", lineHeight: 1.6, maxWidth: "700px", margin: "0 auto" }}>
+          <p style={{ fontSize: "1rem", color: "#475569", lineHeight: 1.55, maxWidth: "700px", margin: "0 auto" }}>
             This portal was designed, developed, and is maintained by the Campus Software Cell (CSC), a team of dedicated student developers and faculty mentors at RGUKT RK Valley.
           </p>
         </div>
 
         {/* Faculty Mentor Section */}
-        <div style={{ marginBottom: "4rem" }}>
+        <div style={{ marginBottom: "2.25rem" }}>
           <h3 style={{ 
-            fontSize: "1.8rem", 
+            fontSize: "1.5rem", 
             color: "#1e293b", 
-            marginBottom: "2rem", 
-            paddingBottom: "0.75rem", 
+            marginBottom: "1.25rem", 
+            paddingBottom: "0.5rem", 
             borderBottom: "2px solid #e2e8f0",
             fontWeight: 700
           }}>

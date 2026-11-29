@@ -3,10 +3,11 @@
 import React from "react";
 import Link from "next/link";
 import { useApp } from "@/context/AppContext";
+import LanguageDropdown from "./LanguageDropdown";
 import { ArrowRight } from "lucide-react";
 
 export default function TopUtilityBar() {
-  const { setFontSize, toggleHighContrast, lang, toggleLang, openDocModal } = useApp();
+  const { setFontSize, toggleHighContrast, openDocModal } = useApp();
 
   return (
     <div className="top-utility-bar">
@@ -41,9 +42,7 @@ export default function TopUtilityBar() {
             <button onClick={toggleHighContrast} className="btn-a11y" title="Toggle High Contrast Mode">Contrast</button>
           </div>
 
-          <button onClick={toggleLang} className="lang-btn" title="Switch Language">
-            {lang === "en" ? "తెలుగు" : "English"}
-          </button>
+          <LanguageDropdown variant="topbar" />
           <div className="utility-divider"></div>
           <Link href="/grievance" className="utility-item">
             RTI / Grievance

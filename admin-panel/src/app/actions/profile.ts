@@ -1,6 +1,7 @@
-﻿"use server";
+"use server";
 
 import { prisma } from "../../../../src/lib/prisma";
+import { revalidatePath } from "next/cache";
 import fs from "fs/promises";
 import path from "path";
 
@@ -23,68 +24,82 @@ export interface AdminFacultyItem {
   phone: string;
   designation: string;
   department: string;
+  departmentId?: string;
   qualification: string;
+  almaMater?: string;
   cabin: string;
   experience: string;
   specialization: string;
   bio: string;
+  publicationsCount?: number;
+  patentsCount?: number;
+  researchAreas?: string[];
+  coursesTaught?: string[];
+  officeHours?: string;
+  gender?: "m" | "f";
+  isHod?: boolean;
+  image?: string;
+  educationDetails?: string;
+  teachingExperience?: string;
+  researchExperience?: string;
+  booksPublished?: string;
+  journalPapers?: string;
+  conferencePapers?: string;
+  workshopsAttended?: string;
+  refresherCourses?: string;
+  scholarshipsAwards?: string;
+  administrativePositions?: string;
+  committeeMemberships?: string;
+  originalId?: string;
 }
 
-const FACULTY_FILE_PATH = path.join(process.cwd(), "src", "data", "faculty_records.json");
+const DEPT_ID_MAP: Record<string, string> = {
+  "Artificial Intelligence and Machine Learning": "aiml",
+  "AI & ML": "aiml",
+  "Chemical Engineering": "che",
+  "Civil Engineering": "ce",
+  "Computer Science and Engineering": "cse",
+  "Computer Science & Engineering": "cse",
+  "Electrical and Electronics Engineering": "eee",
+  "Electrical & Electronics Engineering": "eee",
+  "Electronics and Communications Engineering": "ece",
+  "Electronics & Communication Engineering": "ece",
+  "Mechanical Engineering": "me",
+  "Metallurgical & Materials Engineering": "mme",
+  "Metallurgical and Materials Engineering": "mme",
+  "Mathematics": "maths",
+  "Mathematics & Sciences": "maths",
+  "Physics": "physics",
+  "Chemistry": "chem",
+  "Bio-Sciences": "bio",
+  "Biological Sciences": "bio",
+  "Humanities & Social Sciences": "humanities",
+  "Humanities and Social Sciences": "humanities"
+};
+
+function getTargetFilePaths(): string[] {
+  const cwd = process.cwd();
+  const root = cwd.includes("admin-panel") ? path.resolve(cwd, "..") : cwd;
+  return [
+    path.resolve(root, "src/data/faculty_records.json"),
+    path.resolve(root, "admin-panel/src/data/faculty_records.json")
+  ];
+}
 
 async function ensureFacultyFile(): Promise<AdminFacultyItem[]> {
-  try {
-    const data = await fs.readFile(FACULTY_FILE_PATH, "utf-8");
-    return JSON.parse(data);
-  } catch {
-    // Initial seeded faculty members
-    const initial: AdminFacultyItem[] = [
-      {
-        id: "fac-1",
-        name: "Dr. A. Job Roger Binny",
-        email: "rogerbinny@rguktrkv.ac.in",
-        phone: "+91 8588-283687",
-        designation: "Head of the Department, Mentor",
-        department: "Biological Sciences",
-        qualification: "M.Sc., B.Ed., Ph.D",
-        cabin: "Biology Department Office, Room 102",
-        experience: "17+ Years",
-        specialization: "Botany-Biodiversity, Plant Systematics",
-        bio: "Specializing in Angiosperm Taxonomy, Biodiversity conservation and medicinal plant analysis."
-      },
-      {
-        id: "fac-2",
-        name: "Dr. K. Srinivas Rao",
-        email: "srinivas@rguktrkv.ac.in",
-        phone: "+91 8588-283688",
-        designation: "Associate Professor",
-        department: "Computer Science & Engineering",
-        qualification: "M.Tech., Ph.D",
-        cabin: "CSE Department, Room 304",
-        experience: "12+ Years",
-        specialization: "Artificial Intelligence, Distributed Systems",
-        bio: "Active researcher in deep learning architectures, cloud computing networks and data engineering."
-      },
-      {
-        id: "fac-3",
-        name: "Dr. P. Rajesh Kumar",
-        email: "rajesh@rguktrkv.ac.in",
-        phone: "+91 8588-283689",
-        designation: "Assistant Professor & HoD",
-        department: "Electronics & Communication Engineering",
-        qualification: "M.Tech, Ph.D (IIT Madras)",
-        cabin: "ECE Block, Room 201",
-        experience: "10+ Years",
-        specialization: "VLSI Design, Signal Processing",
-        bio: "Focusing on low-power digital IC design, FPGA architectures, and embedded IoT systems."
-      }
-    ];
+  const targets = getTargetFilePaths();
+  for (const p of targets) {
     try {
-      await fs.mkdir(path.dirname(FACULTY_FILE_PATH), { recursive: true });
-      await fs.writeFile(FACULTY_FILE_PATH, JSON.stringify(initial, null, 2), "utf-8");
+      const data = await fs.readFile(p, "utf-8");
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
     } catch {}
-    return initial;
   }
+
+  // If no file yet, return empty list
+  return [];
 }
 
 export async function getUserProfile(email: string): Promise<UserProfileData | null> {
@@ -151,28 +166,70 @@ export async function saveFacultyRecord(record: Omit<AdminFacultyItem, "id"> & {
   const list = await ensureFacultyFile();
   let savedItem: AdminFacultyItem;
 
+  const deptId = record.departmentId || DEPT_ID_MAP[record.department] || "cse";
+
   if (record.id) {
-    const idx = list.findIndex(f => f.id === record.id);
+    const idx = list.findIndex(f => f.id === record.id || f.originalId === record.id);
     if (idx >= 0) {
-      savedItem = { ...list[idx], ...record, id: record.id };
+      savedItem = {
+        ...list[idx],
+        ...record,
+        id: list[idx].id,
+        departmentId: deptId
+      };
       list[idx] = savedItem;
     } else {
-      savedItem = { ...record, id: `fac-${Date.now()}` };
+      savedItem = {
+        ...record,
+        id: record.id || `${deptId}-fac-${Date.now()}`,
+        departmentId: deptId
+      };
       list.unshift(savedItem);
     }
   } else {
-    savedItem = { ...record, id: `fac-${Date.now()}` };
+    savedItem = {
+      ...record,
+      id: `${deptId}-fac-${Date.now()}`,
+      departmentId: deptId
+    };
     list.unshift(savedItem);
   }
 
-  await fs.mkdir(path.dirname(FACULTY_FILE_PATH), { recursive: true });
-  await fs.writeFile(FACULTY_FILE_PATH, JSON.stringify(list, null, 2), "utf-8");
+  // Write to both targets to sync with main website immediately
+  const targets = getTargetFilePaths();
+  const serialized = JSON.stringify(list, null, 2);
+  for (const t of targets) {
+    try {
+      await fs.mkdir(path.dirname(t), { recursive: true });
+      await fs.writeFile(t, serialized, "utf-8");
+    } catch (err) {
+      console.error(`Error saving to ${t}:`, err);
+    }
+  }
+
+  try {
+    revalidatePath("/faculty-profile");
+  } catch {}
+
   return { success: true, item: savedItem };
 }
 
 export async function deleteFacultyRecord(id: string): Promise<{ success: boolean }> {
   const list = await ensureFacultyFile();
-  const filtered = list.filter(f => f.id !== id);
-  await fs.writeFile(FACULTY_FILE_PATH, JSON.stringify(filtered, null, 2), "utf-8");
+  const filtered = list.filter(f => f.id !== id && f.originalId !== id);
+  const serialized = JSON.stringify(filtered, null, 2);
+  const targets = getTargetFilePaths();
+  for (const t of targets) {
+    try {
+      await fs.writeFile(t, serialized, "utf-8");
+    } catch (err) {
+      console.error(`Error deleting from ${t}:`, err);
+    }
+  }
+
+  try {
+    revalidatePath("/faculty-profile");
+  } catch {}
+
   return { success: true };
 }

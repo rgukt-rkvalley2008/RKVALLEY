@@ -14,9 +14,10 @@ import { ArrowRight } from "lucide-react";
 interface DepartmentDetailViewProps {
   dept: Department;
   activeSection?: string;
+  initialFacultyList?: FacultyProfile[];
 }
 
-export default function DepartmentDetailView({ dept, activeSection = "faculty" }: DepartmentDetailViewProps) {
+export default function DepartmentDetailView({ dept, activeSection = "faculty", initialFacultyList }: DepartmentDetailViewProps) {
   const router = useRouter();
   const { openDocModal } = useApp();
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -51,16 +52,28 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
     }
   };
 
-  const [liveFacultyList, setLiveFacultyList] = useState<FacultyProfile[]>([]);
-  const facultyList = getDepartmentFaculty(dept);
+  const facultyList = initialFacultyList && initialFacultyList.length > 0 ? initialFacultyList : getDepartmentFaculty(dept);
+  const [liveFacultyList, setLiveFacultyList] = useState<FacultyProfile[]>(facultyList);
 
   useEffect(() => {
-    // Firebase removed. Using static data.
-    setLiveFacultyList([...facultyList]);
-  }, [dept.id, facultyList]);
+    let isMounted = true;
+    fetch(`/api/faculty?dept=${dept.id}&_t=${Date.now()}`, { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setLiveFacultyList(data);
+        }
+      })
+      .catch(() => {});
 
-  const hodFaculty = liveFacultyList.find((f) => f.isHod) || liveFacultyList[0] || facultyList[0];
-  const filteredFaculty = liveFacultyList.length > 0 ? liveFacultyList
+    return () => {
+      isMounted = false;
+    };
+  }, [dept.id]);
+
+  const activeFacultyPool = liveFacultyList.length > 0 ? liveFacultyList : facultyList;
+  const hodFaculty = activeFacultyPool.find((f) => f.isHod) || activeFacultyPool[0];
+  const filteredFaculty = activeFacultyPool
     .filter((f) => !f.isHod)
     .filter((f) => {
       if (!searchQuery.trim()) return true;
@@ -71,7 +84,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
         f.specialization.toLowerCase().includes(q) ||
         f.qualification.toLowerCase().includes(q)
       );
-    }) : [];
+    });
 
 
   const staffMembers = [
@@ -434,7 +447,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
                       >
                         HEAD OF THE DEPARTMENT
                       </span>
-                      <span style={{ fontSize: "0.78rem", color: "#64748b" }}>• 16+ Years Experience</span>
+                      <span style={{ fontSize: "0.78rem", color: "#64748b" }}>• {hodFaculty.experience || "16+ Years Experience"}</span>
                     </div>
 
                     <h4 style={{ margin: "0.2rem 0", color: "var(--primary-dark)", fontSize: "1.35rem", fontWeight: 800 }}>
@@ -452,10 +465,10 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty" }
                         </a>
                       </span>
                       <span>
-                        <strong style={{ color: "#0f172a" }}>Cabin:</strong> Cabin HOD-01, Academic Block
+                        <strong style={{ color: "#0f172a" }}>Cabin:</strong> {hodFaculty.cabin || "Cabin HOD-01, Academic Block"}
                       </span>
                       <span>
-                        <strong style={{ color: "#0f172a" }}>Publications:</strong> 34+ Papers
+                        <strong style={{ color: "#0f172a" }}>Publications:</strong> {hodFaculty.publicationsCount !== undefined ? `${hodFaculty.publicationsCount}+ Papers` : "Research Papers"}
                       </span>
                     </div>
                   </div>

@@ -1,13 +1,18 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { ArrowRight, Eye } from "lucide-react";
 import { Notice } from "@/data/rguktData";
 import { fetchNotices } from "@/lib/db/notices";
 import { useApp } from "@/context/AppContext";
+import NoticeDetailModal from "./NoticeDetailModal";
 
 export default function ImportantNews() {
   const { openDocModal } = useApp();
   const [newsItems, setNewsItems] = useState<Notice[]>([]);
+  const [totalNewsCount, setTotalNewsCount] = useState(0);
+  const [selectedNews, setSelectedNews] = useState<Notice | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -32,7 +37,8 @@ export default function ImportantNews() {
           return 0;
         });
 
-        setNewsItems(urgentNotices.slice(0, 3));
+        setTotalNewsCount(urgentNotices.length);
+        setNewsItems(urgentNotices.slice(0, 5));
       })
       .catch(console.error)
       .finally(() => setIsLoading(false));
@@ -53,6 +59,21 @@ export default function ImportantNews() {
 
   if (newsItems.length === 0) return null;
 
+  const formatNewsDate = (dateStr: string): string => {
+    if (!dateStr) return "Important News";
+    try {
+      const d = new Date(dateStr);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+    } catch {}
+    return dateStr;
+  };
+
   return (
     <section aria-label="Important News" style={{ padding: "2rem 0", background: "var(--surface-bg, #f8fafc)" }}>
       <div className="container">
@@ -60,36 +81,45 @@ export default function ImportantNews() {
         <div style={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "space-between",
           gap: "1rem",
+          flexWrap: "wrap",
           marginBottom: "1rem"
         }}>
-          <span style={{ 
-            background: "var(--primary-maroon)", 
-            color: "white", 
-            padding: "0.25rem 0.75rem", 
-            borderRadius: "4px",
-            fontSize: "0.8rem",
-            fontWeight: 700,
-            letterSpacing: "0.05em",
-            textTransform: "uppercase"
-          }}>
-            Urgent
-          </span>
-          <h4 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 700, color: "var(--primary-maroon)" }}>Important News</h4>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            <span style={{ 
+              background: "var(--primary-maroon)", 
+              color: "white", 
+              padding: "0.25rem 0.75rem", 
+              borderRadius: "4px",
+              fontSize: "0.8rem",
+              fontWeight: 700,
+              letterSpacing: "0.05em",
+              textTransform: "uppercase"
+            }}>
+              Urgent
+            </span>
+            <h4 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 700, color: "var(--primary-maroon)" }}>Important News</h4>
+          </div>
+
+          {totalNewsCount > 5 && (
+            <Link
+              href="/news"
+              className="btn btn-primary"
+              style={{
+                fontSize: "0.82rem",
+                padding: "0.45rem 1rem",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem"
+              }}
+            >
+              View All <ArrowRight size={15} />
+            </Link>
+          )}
         </div>
 
-        <div style={{
-          display: "flex",
-          gap: "1rem",
-          overflowX: "auto",
-          paddingTop: "1.5rem",
-          paddingLeft: "1.5rem",
-          marginTop: "-1.5rem",
-          marginLeft: "-1.5rem",
-          paddingBottom: "1.5rem",
-          scrollSnapType: "x mandatory",
-          scrollbarWidth: "none"
-        }}>
+        <div className="important-news-grid">
           {newsItems.map((news) => {
             const newsDate = new Date(news.date).getTime();
             const isNew = !isNaN(newsDate) && newsDate > Date.now() - 3 * 24 * 60 * 60 * 1000;
@@ -97,8 +127,7 @@ export default function ImportantNews() {
             return (
               <div key={news.id} style={{
                 position: "relative",
-                flex: "0 0 300px",
-                scrollSnapAlign: "start",
+                minWidth: 0,
                 background: "#ffffff",
                 borderRadius: "8px",
                 padding: "1rem 1.25rem",
@@ -109,14 +138,50 @@ export default function ImportantNews() {
                 gap: "0.5rem"
               }}>
                 {isNew && <span className="badge-new">New</span>}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                     <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "#64748b" }}>{news.date}</span>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedNews(news)}
+                    aria-label={`View details for ${news.title}`}
+                    title="View full details"
+                    style={{
+                      background: "#fdf2f4",
+                      border: "1px solid rgba(122, 0, 25, 0.2)",
+                      color: "var(--primary-maroon)",
+                      width: "26px",
+                      height: "26px",
+                      borderRadius: "6px",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      flexShrink: 0,
+                      transition: "all 0.15s ease"
+                    }}
+                  >
+                    <Eye size={14} />
+                  </button>
                 </div>
               
               <h5 style={{ margin: 0, fontSize: "0.95rem", fontWeight: 600, lineHeight: 1.3, color: "#0f172a" }}>
-                {news.title}
+                <button
+                  type="button"
+                  onClick={() => setSelectedNews(news)}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    font: "inherit",
+                    color: "inherit",
+                    textAlign: "left",
+                    cursor: "pointer"
+                  }}
+                >
+                  {news.title}
+                </button>
               </h5>
 
               {news.pdfName && (
@@ -148,6 +213,13 @@ export default function ImportantNews() {
           })}
         </div>
       </div>
+
+      <NoticeDetailModal
+        notice={selectedNews}
+        onClose={() => setSelectedNews(null)}
+        onOpenPdf={openDocModal}
+        formatDate={formatNewsDate}
+      />
     </section>
   );
 }

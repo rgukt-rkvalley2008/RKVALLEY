@@ -6,15 +6,20 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useApp } from "@/context/AppContext";
 import InlineSearch from "./InlineSearch";
+import LanguageDropdown from "./LanguageDropdown";
 
 export default function StickyNavbar() {
   const pathname = usePathname();
-  const { openSearch, openMobileDrawer, openGpaModal, lang, toggleLang } = useApp();
+  const { openSearch, openMobileDrawer, openGpaModal } = useApp();
   const [pinnedDropdown, setPinnedDropdown] = useState<string | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isFixed, setIsFixed] = useState(false);
+  const [navHeight, setNavHeight] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const navRef = useRef<HTMLUListElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const navContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -31,11 +36,30 @@ export default function StickyNavbar() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 140);
+    const updateHeight = () => {
+      if (navContainerRef.current) {
+        setNavHeight(navContainerRef.current.offsetHeight);
+      }
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 140);
+      if (wrapperRef.current) {
+        const rect = wrapperRef.current.getBoundingClientRect();
+        setIsFixed(rect.top <= 0);
+      }
+    };
+
+    updateHeight();
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateHeight);
+    window.addEventListener("resize", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateHeight);
+      window.removeEventListener("resize", handleScroll);
+    };
   }, []);
 
   const isActive = (path: string) => {
@@ -50,7 +74,16 @@ export default function StickyNavbar() {
   };
 
   return (
-    <div className={`sticky-nav-container ${isScrolled ? "scrolled" : ""}`}>
+    <div ref={wrapperRef} style={{ height: isFixed && navHeight ? `${navHeight}px` : "auto" }}>
+      <div
+        ref={navContainerRef}
+        className={`sticky-nav-container ${isScrolled ? "scrolled" : ""}`}
+        style={
+          isFixed
+            ? { position: "fixed", top: 0, left: 0, right: 0, width: "100%", zIndex: 2000 }
+            : undefined
+        }
+      >
       <div className="container navbar">
         <nav aria-label="Main Navigation">
           <ul className="nav-links-desktop" ref={navRef}>
@@ -337,34 +370,7 @@ export default function StickyNavbar() {
         <div className="nav-actions-right">
           <InlineSearch />
 
-          <button 
-            onClick={toggleLang} 
-            className="lang-btn-global" 
-            aria-label="Toggle Language"
-            title="Switch Language"
-            style={{ 
-              background: 'transparent', 
-              border: '1px solid rgba(255, 255, 255, 0.4)', 
-              color: 'rgba(255, 255, 255, 0.9)', 
-              borderRadius: '99px', 
-              padding: '0.4rem 0.8rem', 
-              fontWeight: 600, 
-              fontSize: '0.85rem',
-              marginLeft: '0.5rem',
-              cursor: 'pointer',
-              transition: 'all var(--transition-fast)'
-            }}
-            onMouseOver={(e) => {
-              e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)';
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.6)';
-            }}
-            onMouseOut={(e) => {
-              e.currentTarget.style.background = 'transparent';
-              e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.4)';
-            }}
-          >
-            {lang === "en" ? "తెలుగు" : "EN"}
-          </button>
+          <LanguageDropdown variant="navbar" />
 
           <button onClick={openMobileDrawer} className="btn-mobile-toggle" aria-label="Open Mobile Menu" style={{ marginLeft: '0.5rem' }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -406,6 +412,7 @@ export default function StickyNavbar() {
         </div>,
         document.body
       )}
+      </div>
     </div>
   );
 }

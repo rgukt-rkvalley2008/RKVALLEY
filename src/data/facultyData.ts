@@ -1,4 +1,5 @@
 import { Department } from "@/data/rguktData";
+import staticFacultyRecords from "./faculty_records.json";
 
 export interface FacultyProfile {
   id: string;
@@ -32,9 +33,79 @@ export interface FacultyProfile {
   scholarshipsAwards?: string;
   administrativePositions?: string;
   committeeMemberships?: string;
+  originalId?: string;
+  departmentId?: string;
+  department?: string;
+}
+
+function getLiveDiskRecords(): FacultyProfile[] | null {
+  if (typeof window === "undefined") {
+    try {
+      const fs = (globalThis as any).process?.getBuiltinModule ? (globalThis as any).process.getBuiltinModule("fs") : null;
+      const path = (globalThis as any).process?.getBuiltinModule ? (globalThis as any).process.getBuiltinModule("path") : null;
+      if (fs && path) {
+        const filePath = path.resolve(process.cwd(), "src/data/faculty_records.json");
+        if (fs.existsSync(filePath)) {
+          const content = fs.readFileSync(filePath, "utf-8");
+          const parsed = JSON.parse(content);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed as FacultyProfile[];
+          }
+        }
+      }
+    } catch {}
+  }
+  return null;
+}
+
+export function getAllFacultyRecords(): FacultyProfile[] {
+  const live = getLiveDiskRecords();
+  if (live && live.length > 0) {
+    return live;
+  }
+  if (Array.isArray(staticFacultyRecords) && staticFacultyRecords.length > 0) {
+    return staticFacultyRecords as FacultyProfile[];
+  }
+  return [];
 }
 
 export const getDepartmentFaculty = (dept: Department): FacultyProfile[] => {
+  const dynamicRecords = getAllFacultyRecords();
+  if (dynamicRecords.length > 0) {
+    const targetId = dept.id.toLowerCase();
+    const targetName = dept.name.toLowerCase();
+    const deptMatches = dynamicRecords.filter((f: any) => {
+      const fDeptId = (f.departmentId || "").toLowerCase();
+      const fDeptName = (f.department || "").toLowerCase();
+      return (
+        fDeptId === targetId ||
+        (targetId === "ce" && (fDeptId === "civil" || fDeptId === "ce")) ||
+        (targetId === "civil" && (fDeptId === "civil" || fDeptId === "ce")) ||
+        (targetId === "phys" && (fDeptId === "physics" || fDeptId === "phys")) ||
+        (targetId === "physics" && (fDeptId === "physics" || fDeptId === "phys")) ||
+        (targetId === "bio" && (fDeptId === "bio" || fDeptId === "bio-sciences")) ||
+        fDeptName === targetName ||
+        (fDeptName.includes("humanities") && targetName.includes("humanities")) ||
+        (fDeptName.includes("artificial intelligence") && targetName.includes("artificial intelligence")) ||
+        (fDeptName.includes("chemical") && targetName.includes("chemical")) ||
+        (fDeptName.includes("civil") && targetName.includes("civil")) ||
+        (fDeptName.includes("computer") && targetName.includes("computer")) ||
+        (fDeptName.includes("electrical") && targetName.includes("electrical")) ||
+        (fDeptName.includes("electronics") && targetName.includes("electronics")) ||
+        (fDeptName.includes("mechanical") && targetName.includes("mechanical")) ||
+        (fDeptName.includes("metallurg") && targetName.includes("metallurg")) ||
+        (fDeptName.includes("math") && targetName.includes("math")) ||
+        (fDeptName.includes("physic") && targetName.includes("physic")) ||
+        (fDeptName.includes("chem") && targetName.includes("chem")) ||
+        (fDeptName.includes("bio") && targetName.includes("bio"))
+      );
+    });
+
+    if (deptMatches.length > 0) {
+      return deptMatches;
+    }
+  }
+
   if (dept.id === "bio") {
     return [
       {
@@ -423,121 +494,6 @@ export const getDepartmentFaculty = (dept: Department): FacultyProfile[] => {
       gender: "m",
       isHod: true,
       image: "/images/vin.jpeg"
-    },
-    {
-      id: "fac-2",
-      name: "Dr. K. V. Subba Rao",
-      designation: "Associate Professor",
-      qualification: "Ph.D., M.Tech (Gold Medalist)",
-      almaMater: "National Institute of Technology (NIT) Warangal",
-      specialization: `Advanced ${dept.code} Systems & Architecture`,
-      email: `kv.subbarao@rguktrkv.ac.in`,
-      phone: "+91 8560 287834 (Ext. 204)",
-      cabin: "Room 204, Academic Block-I",
-      experience: "12+ Years Teaching & Industry R&D",
-      publicationsCount: 22,
-      patentsCount: 2,
-      researchAreas: [
-        "Applied System Algorithms",
-        "High Performance Computing",
-        "Embedded Sensing & Diagnostics"
-      ],
-      coursesTaught: ["Core Engineering Analysis", "Advanced Laboratory Practicums", "Elective Specialization I"],
-      officeHours: "Tue & Thu: 2:00 PM – 4:00 PM",
-      bio: "Dr. Subba Rao specializes in high-efficiency engineering systems and has mentored over 40+ undergraduate research projects and published in premier IEEE/Elsevier journals.",
-      gender: "m"
-    },
-    {
-      id: "fac-3",
-      name: "Dr. P. Swathi",
-      designation: "Assistant Professor",
-      qualification: "Ph.D., M.Tech",
-      almaMater: "Indian Institute of Science (IISc) Bangalore",
-      specialization: "Data Modeling, Optimization & Smart Networks",
-      email: `p.swathi@rguktrkv.ac.in`,
-      phone: "+91 8560 287834 (Ext. 206)",
-      cabin: "Room 206, Academic Block-I",
-      experience: "9+ Years Teaching & Post-Doctoral Research",
-      publicationsCount: 18,
-      patentsCount: 1,
-      researchAreas: [
-        "Predictive Machine Intelligence",
-        "Signal & Data Analytics",
-        "Renewable & Sustainable Protocols"
-      ],
-      coursesTaught: ["Mathematical Modeling", "Advanced Data Systems", "Undergraduate Seminar"],
-      officeHours: "Mon & Thu: 10:30 AM – 12:30 PM",
-      bio: "Dr. Swathi holds a Ph.D. from IISc Bangalore with research focused on data-driven physical modeling and sustainable computational optimization.",
-      gender: "f"
-    },
-    {
-      id: "fac-4",
-      name: "Dr. M. Sreenivasulu",
-      designation: "Assistant Professor",
-      qualification: "Ph.D., M.Tech",
-      almaMater: "IIT Kharagpur",
-      specialization: "Digital Automation, Testing & Experimental Prototyping",
-      email: `m.sreenivasulu@rguktrkv.ac.in`,
-      phone: "+91 8560 287834 (Ext. 208)",
-      cabin: "Room 208, Academic Block-I",
-      experience: "8+ Years Teaching",
-      publicationsCount: 15,
-      patentsCount: 1,
-      researchAreas: [
-        "Hardware-in-the-Loop Simulation",
-        "Smart Prototyping",
-        "Industrial Automation Standards"
-      ],
-      coursesTaught: ["Hardware & Systems Lab", "Engineering Measurements", "Department Core II"],
-      officeHours: "Wed & Fri: 11:00 AM – 1:00 PM",
-      bio: "Dr. Sreenivasulu leads several sponsored student innovation challenges and oversees departmental laboratory modernization and test setups.",
-      gender: "m"
-    },
-    {
-      id: "fac-5",
-      name: "Dr. Y. Radhika",
-      designation: "Assistant Professor",
-      qualification: "Ph.D., Post-Doc (Europe)",
-      almaMater: "IIT Hyderabad",
-      specialization: "Applied Intelligence, Sensor Fusion & IoT",
-      email: `y.radhika@rguktrkv.ac.in`,
-      phone: "+91 8560 287834 (Ext. 210)",
-      cabin: "Room 210, Academic Block-I",
-      experience: "7+ Years Academic Research",
-      publicationsCount: 14,
-      patentsCount: 1,
-      researchAreas: [
-        "Edge Analytics",
-        "Next-Gen Cyber-Physical Systems",
-        "Autonomous Sensor Arrays"
-      ],
-      coursesTaught: ["Embedded Design Lab", "IoT Applications", "Foundation Engineering"],
-      officeHours: "Tue & Fri: 3:30 PM – 5:00 PM",
-      bio: "Dr. Radhika completed post-doctoral training in sensor technologies and serves as the mentor for student hackathon cohorts.",
-      gender: "f"
-    },
-    {
-      id: "fac-6",
-      name: "Mr. B. Rajesh Kumar",
-      designation: "Mentor & Lecturer",
-      qualification: "M.Tech (First Class with Distinction)",
-      almaMater: "JNTU Hyderabad",
-      specialization: "Applied Engineering Practicums & Student Mentorship",
-      email: `b.rajesh@rguktrkv.ac.in`,
-      phone: "+91 8560 287834 (Ext. 212)",
-      cabin: "Faculty Lounge 2B, Academic Block-I",
-      experience: "6+ Years Teaching & Industry Support",
-      publicationsCount: 8,
-      patentsCount: 0,
-      researchAreas: [
-        "Experimental Engineering",
-        "Student Peer Learning Methodologies",
-        "Industry Capstone Support"
-      ],
-      coursesTaught: ["Laboratory Practicum I & II", "Technical Workshop Practicums", "Engineering Graphics/Code"],
-      officeHours: "Mon to Fri: 4:00 PM – 5:30 PM",
-      bio: "Mr. Rajesh Kumar guides first- and second-year undergraduate students during intensive laboratory problem-solving and software tool sessions.",
-      gender: "m"
     }
   ];
   return list;

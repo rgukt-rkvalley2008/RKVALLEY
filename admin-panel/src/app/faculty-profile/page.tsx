@@ -6,7 +6,6 @@ import {
   User, 
   Users, 
   ShieldCheck, 
-  KeyRound, 
   Mail, 
   Phone, 
   Building, 
@@ -16,9 +15,16 @@ import {
   Plus, 
   Edit3, 
   Trash2, 
-  CheckCircle2, 
-  AlertCircle, 
-  Save 
+  Save, 
+  BookOpen, 
+  GraduationCap, 
+  Clock, 
+  Sparkles,
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ExternalLink,
+  ChevronRight
 } from "lucide-react";
 import { 
   getUserProfile, 
@@ -28,12 +34,65 @@ import {
   deleteFacultyRecord,
   type AdminFacultyItem 
 } from "../actions/profile";
-import Modal from "@/components/Modal";
 import Toast from "@/components/Toast";
 
+interface FacultyFormData {
+  name: string;
+  email: string;
+  phone: string;
+  designation: string;
+  department: string;
+  departmentId?: string;
+  qualification: string;
+  almaMater: string;
+  cabin: string;
+  experience: string;
+  specialization: string;
+  bio: string;
+  publicationsCount: number;
+  patentsCount: number;
+  officeHours: string;
+  isHod: boolean;
+  gender: "m" | "f";
+  image: string;
+  coursesTaught: string;
+  researchAreas: string;
+  educationDetails: string;
+  teachingExperience: string;
+  researchExperience: string;
+  administrativePositions: string;
+}
+
+const INITIAL_FORM: FacultyFormData = {
+  name: "",
+  email: "",
+  phone: "+91 8588-",
+  designation: "Assistant Professor",
+  department: "Computer Science and Engineering",
+  departmentId: "cse",
+  qualification: "M.Tech., Ph.D",
+  almaMater: "",
+  cabin: "",
+  experience: "5+ Years",
+  specialization: "",
+  bio: "",
+  publicationsCount: 0,
+  patentsCount: 0,
+  officeHours: "Mon-Fri: 10:00 AM - 5:00 PM",
+  isHod: false,
+  gender: "m",
+  image: "",
+  coursesTaught: "",
+  researchAreas: "",
+  educationDetails: "",
+  teachingExperience: "",
+  researchExperience: "",
+  administrativePositions: ""
+};
+
 export default function FacultyProfilePage() {
-  const { user, role } = useAuth();
-  const [activeTab, setActiveTab] = useState<"account" | "directory">("account");
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState<"account" | "directory">("directory");
   
   // Account Profile State
   const [savingAccount, setSavingAccount] = useState(false);
@@ -56,32 +115,20 @@ export default function FacultyProfilePage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [departmentFilter, setDepartmentFilter] = useState("All");
 
-  // Modal State for Add / Edit Faculty
-  const [isFacultyModalOpen, setIsFacultyModalOpen] = useState(false);
+  // In-Screen Edit / Add Mode (Same Screen, No Popups!)
+  const [isEditingOnScreen, setIsEditingOnScreen] = useState(false);
   const [editingFacultyId, setEditingFacultyId] = useState<string | null>(null);
   const [savingFacultyMember, setSavingFacultyMember] = useState(false);
-  const [facultyForm, setFacultyForm] = useState<Omit<AdminFacultyItem, "id">>({
-    name: "",
-    email: "",
-    phone: "",
-    designation: "Assistant Professor",
-    department: "Computer Science & Engineering",
-    qualification: "M.Tech., Ph.D",
-    cabin: "",
-    experience: "5+ Years",
-    specialization: "",
-    bio: ""
-  });
+  const [facultyForm, setFacultyForm] = useState<FacultyFormData>(INITIAL_FORM);
 
-  // Feedback notifications
-  const [toastMessage, setToastMessage] = useState<{ text: string; type: "success" | "error" } | null>(null);
+  // Feedback notifications (Right side bottom of screen)
+  const [toastMessage, setToastMessage] = useState<{ text: string; type: "success" | "error"; title?: string } | null>(null);
 
-  const showToast = (text: string, type: "success" | "error" = "success") => {
-    setToastMessage({ text, type });
-    setTimeout(() => setToastMessage(null), 3500);
+  const showToast = (text: string, type: "success" | "error" = "success", title?: string) => {
+    setToastMessage({ text, type, title });
   };
 
-  // Load User Data
+  // Load User and Faculty Data
   useEffect(() => {
     async function loadData() {
       if (user?.email) {
@@ -133,7 +180,7 @@ export default function FacultyProfilePage() {
       });
 
       if (res.success) {
-        showToast(res.message, "success");
+        showToast(res.message || "Account profile updated successfully.", "success", "Profile Saved");
         setAccountForm(prev => ({
           ...prev,
           currentPassword: "",
@@ -141,73 +188,106 @@ export default function FacultyProfilePage() {
           confirmPassword: ""
         }));
       } else {
-        showToast(res.message, "error");
+        showToast(res.message, "error", "Save Failed");
       }
     } catch {
-      showToast("An unexpected error occurred while saving profile.", "error");
+      showToast("An unexpected error occurred while saving profile.", "error", "Error");
     } finally {
       setSavingAccount(false);
     }
   };
 
-  // Open Modal for Add
+  // Open Same-Screen Editor for Add
   const handleOpenAddFaculty = () => {
     setEditingFacultyId(null);
-    setFacultyForm({
-      name: "",
-      email: "",
-      phone: "+91 8588-",
-      designation: "Assistant Professor",
-      department: "Computer Science & Engineering",
-      qualification: "M.Tech., Ph.D",
-      cabin: "",
-      experience: "5+ Years",
-      specialization: "",
-      bio: ""
-    });
-    setIsFacultyModalOpen(true);
+    setFacultyForm(INITIAL_FORM);
+    setIsEditingOnScreen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Open Modal for Edit
+  // Open Same-Screen Editor for Edit
   const handleOpenEditFaculty = (item: AdminFacultyItem) => {
     setEditingFacultyId(item.id);
     setFacultyForm({
-      name: item.name,
-      email: item.email,
-      phone: item.phone,
-      designation: item.designation,
-      department: item.department,
-      qualification: item.qualification,
-      cabin: item.cabin,
-      experience: item.experience,
-      specialization: item.specialization,
-      bio: item.bio
+      name: item.name || "",
+      email: item.email || "",
+      phone: item.phone || "",
+      designation: item.designation || "Assistant Professor",
+      department: item.department || "Computer Science and Engineering",
+      departmentId: item.departmentId || "",
+      qualification: item.qualification || "",
+      almaMater: item.almaMater || "",
+      cabin: item.cabin || "",
+      experience: item.experience || "",
+      specialization: item.specialization || "",
+      bio: item.bio || "",
+      publicationsCount: item.publicationsCount || 0,
+      patentsCount: item.patentsCount || 0,
+      officeHours: item.officeHours || "Mon-Fri: 10:00 AM - 5:00 PM",
+      isHod: Boolean(item.isHod),
+      gender: item.gender || "m",
+      image: item.image || "",
+      coursesTaught: Array.isArray(item.coursesTaught) ? item.coursesTaught.join(", ") : "",
+      researchAreas: Array.isArray(item.researchAreas) ? item.researchAreas.join(", ") : "",
+      educationDetails: item.educationDetails || "",
+      teachingExperience: item.teachingExperience || "",
+      researchExperience: item.researchExperience || "",
+      administrativePositions: item.administrativePositions || ""
     });
-    setIsFacultyModalOpen(true);
+    setIsEditingOnScreen(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Save Faculty Modal Submit
+  // Close Same-Screen Editor
+  const handleCloseEditor = () => {
+    setIsEditingOnScreen(false);
+    setEditingFacultyId(null);
+  };
+
+  // Save Faculty Form Submit
   const handleFacultyFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!facultyForm.name || !facultyForm.email) {
-      showToast("Please provide at least a name and email address.", "error");
+    if (!facultyForm.name.trim() || !facultyForm.email.trim()) {
+      showToast("Please provide at least a faculty name and official email.", "error");
       return;
     }
 
     setSavingFacultyMember(true);
     try {
+      const coursesArray = facultyForm.coursesTaught
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+        
+      const researchArray = facultyForm.researchAreas
+        .split(",")
+        .map(s => s.trim())
+        .filter(Boolean);
+
       const res = await saveFacultyRecord({
         ...facultyForm,
+        coursesTaught: coursesArray,
+        researchAreas: researchArray,
+        publicationsCount: Number(facultyForm.publicationsCount || 0),
+        patentsCount: Number(facultyForm.patentsCount || 0),
         id: editingFacultyId || undefined
       });
+
       if (res.success) {
-        showToast(editingFacultyId ? "Faculty member updated!" : "Faculty member added successfully!");
-        setIsFacultyModalOpen(false);
+        showToast(
+          editingFacultyId 
+            ? `${facultyForm.name || "Faculty profile"} updated successfully and synchronized live with the main website!` 
+            : `${facultyForm.name || "Faculty profile"} created successfully and synchronized live with the main website!`,
+          "success",
+          "Profile Updated Successfully!"
+        );
+        setIsEditingOnScreen(false);
+        setEditingFacultyId(null);
         const updated = await getFacultyRecords();
         setFacultyList(updated);
       }
     } catch {
-      showToast("Failed to save faculty record.", "error");
+      showToast("Failed to save faculty record. Please try again.", "error", "Save Failed");
     } finally {
       setSavingFacultyMember(false);
     }
@@ -215,386 +295,706 @@ export default function FacultyProfilePage() {
 
   // Delete Faculty Member
   const handleDeleteFaculty = async (id: string, name: string) => {
-    if (confirm(`Are you sure you want to remove ${name} from the faculty directory?`)) {
-      try {
-        await deleteFacultyRecord(id);
-        showToast(`${name} was removed from the directory.`);
-        const updated = await getFacultyRecords();
-        setFacultyList(updated);
-      } catch {
-        showToast("Failed to delete faculty member.", "error");
+    if (!confirm(`Are you sure you want to remove ${name} from institutional records? This change will reflect on the live website.`)) {
+      return;
+    }
+
+    try {
+      const res = await deleteFacultyRecord(id);
+      if (res.success) {
+        showToast(`${name} was successfully removed and unlinked from the main website.`, "success", "Faculty Removed");
+        setFacultyList(prev => prev.filter(f => f.id !== id));
+        if (editingFacultyId === id) {
+          setIsEditingOnScreen(false);
+          setEditingFacultyId(null);
+        }
       }
+    } catch {
+      showToast("Failed to delete record.", "error", "Delete Failed");
     }
   };
 
-  // Filtered Faculty List
-  const filteredFaculty = facultyList.filter(f => {
-    const matchesSearch = 
-      f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      f.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      f.designation.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      f.specialization.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesDept = departmentFilter === "All" || f.department === departmentFilter;
-    return matchesSearch && matchesDept;
-  });
-
+  // Departments list for filter and dropdowns
   const departments = [
     "All",
-    "Computer Science & Engineering",
-    "Electronics & Communication Engineering",
-    "Biological Sciences",
-    "Mechanical Engineering",
-    "Civil Engineering",
+    "Artificial Intelligence and Machine Learning",
     "Chemical Engineering",
+    "Civil Engineering",
+    "Computer Science and Engineering",
+    "Electrical and Electronics Engineering",
+    "Electronics and Communications Engineering",
+    "Mechanical Engineering",
     "Metallurgical & Materials Engineering",
-    "Mathematics & Sciences",
+    "Mathematics",
+    "Physics",
+    "Chemistry",
+    "Bio-Sciences",
     "Humanities & Social Sciences"
   ];
 
-  return (
-    <div className="space-y-6 max-w-6xl mx-auto animate-fade-in">
-      {/* Toast Notification */}
-      <Toast message={toastMessage?.text || null} type={toastMessage?.type} />
+  // Filtered Faculty List
+  const filteredFaculty = facultyList.filter(f => {
+    const q = searchQuery.toLowerCase();
+    const matchesSearch = 
+      !q ||
+      f.name.toLowerCase().includes(q) ||
+      f.email.toLowerCase().includes(q) ||
+      f.designation.toLowerCase().includes(q) ||
+      f.specialization.toLowerCase().includes(q) ||
+      (f.qualification && f.qualification.toLowerCase().includes(q)) ||
+      (f.department && f.department.toLowerCase().includes(q));
 
-      {/* Page Header */}
+    const matchesDept = 
+      departmentFilter === "All" || 
+      f.department === departmentFilter ||
+      (departmentFilter === "Civil Engineering" && (f.department === "Civil" || f.departmentId === "ce" || f.departmentId === "civil")) ||
+      (departmentFilter === "Bio-Sciences" && (f.department === "Biological Sciences" || f.departmentId === "bio")) ||
+      (departmentFilter === "Computer Science and Engineering" && (f.department === "Computer Science & Engineering" || f.departmentId === "cse")) ||
+      (departmentFilter === "Electronics and Communications Engineering" && (f.department === "Electronics & Communication Engineering" || f.departmentId === "ece")) ||
+      (departmentFilter === "Electrical and Electronics Engineering" && (f.department === "Electrical & Electronics Engineering" || f.departmentId === "eee"));
+
+    return matchesSearch && matchesDept;
+  });
+
+  return (
+    <div className="space-y-6 max-w-7xl mx-auto animate-fade-in pb-16">
+      {/* Toast Notification at Right Side Bottom of Screen */}
+      <Toast 
+        message={toastMessage?.text || null} 
+        type={toastMessage?.type} 
+        title={toastMessage?.title}
+        onClose={() => setToastMessage(null)} 
+      />
+
+      {/* Main Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Profile & Directory Management</h1>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Faculty Directory &amp; Profiles</h1>
           <p className="text-slate-500 text-sm mt-1">
-            Manage your personal credentials, contact info, and institutional faculty member profiles.
+            Manage institutional faculty records. Updates saved here synchronize immediately with the live RGUKT website.
           </p>
         </div>
 
         {/* Tab Toggle Buttons */}
         <div className="inline-flex p-1 bg-slate-300/80 rounded-xl">
           <button
-            onClick={() => setActiveTab("account")}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all ${
-              activeTab === "account"
+            type="button"
+            onClick={() => {
+              setActiveTab("directory");
+              setIsEditingOnScreen(false);
+            }}
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === "directory" && !isEditingOnScreen
                 ? "bg-white text-slate-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
+                : "text-slate-700 hover:text-slate-900"
             }`}
           >
-            <User className="w-4 h-4" />
-            <span>My Account Profile</span>
-          </button>
-          <button
-            onClick={() => setActiveTab("directory")}
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg transition-all ${
-              activeTab === "directory"
-                ? "bg-white text-slate-900 shadow-sm"
-                : "text-slate-600 hover:text-slate-900"
-            }`}
-          >
-            <Users className="w-4 h-4" />
+            <Users className="w-4 h-4 text-red-700" />
             <span>Faculty Directory</span>
-            <span className="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full font-bold">
+            <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">
               {facultyList.length}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab("account");
+              setIsEditingOnScreen(false);
+            }}
+            className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === "account"
+                ? "bg-white text-slate-900 shadow-sm"
+                : "text-slate-700 hover:text-slate-900"
+            }`}
+          >
+            <User className="w-4 h-4 text-slate-500" />
+            <span>My Account Profile</span>
           </button>
         </div>
       </div>
 
-      {/* TAB 1: MY ACCOUNT PROFILE */}
-      {activeTab === "account" && (
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column: Quick Profile Card */}
-          <div className="lg:col-span-1 space-y-6">
-            <div className="bg-white rounded-3xl p-6 shadow-sm ring-1 ring-slate-200/60 text-center relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-800 to-red-500"></div>
+      {/* ========================================================================= */}
+      {/* VIEW 1: SAME-SCREEN IN-PLACE FACULTY PROFILE EDITOR */}
+      {/* ========================================================================= */}
+      {activeTab === "directory" && isEditingOnScreen && (
+        <div className="space-y-6 animate-scale-in">
+          {/* Editor Header Navigation & Quick Actions */}
+          <div className="bg-white rounded-2xl p-5 shadow-sm ring-1 ring-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCloseEditor}
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+              >
+                <ArrowLeft className="w-4 h-4 text-slate-600" />
+                <span>Back to Directory</span>
+              </button>
 
-              <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-red-700 to-red-900 text-white flex items-center justify-center text-3xl font-extrabold shadow-lg shadow-red-950/20 ring-4 ring-red-50 mb-4 mt-2">
-                {accountForm.name ? accountForm.name.charAt(0).toUpperCase() : "A"}
-              </div>
+              <div className="h-6 w-px bg-slate-200 hidden sm:block" />
 
-              <h2 className="text-xl font-bold text-slate-900">{accountForm.name || "Administrator"}</h2>
-              <p className="text-xs font-semibold text-slate-500 mt-0.5">{accountForm.email}</p>
-
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                <span className="px-3 py-1 bg-red-100 text-red-800 text-xs font-bold rounded-full uppercase tracking-wider">
-                  {role?.toUpperCase() || "ADMIN"}
-                </span>
-                <span className="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                  Active Account
-                </span>
-              </div>
-
-              <div className="border-t border-slate-100 mt-6 pt-6 text-left space-y-3.5 text-xs text-slate-600">
-                <div className="flex items-center gap-2.5">
-                  <Briefcase className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                  <span className="font-medium">{accountForm.designation}</span>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h2 className="text-xl font-bold text-slate-900">
+                    {editingFacultyId ? `Edit: ${facultyForm.name || "Faculty Profile"}` : "Add New Faculty Member"}
+                  </h2>
+                  {facultyForm.isHod && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wider">
+                      HoD
+                    </span>
+                  )}
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <Building className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                  <span>{accountForm.department}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                  <span>{accountForm.cabin}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-slate-400 flex-shrink-0" />
-                  <span>{accountForm.phone}</span>
+                <div className="flex items-center gap-2 text-xs text-slate-500 mt-0.5">
+                  <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span>Edits save in real-time to both Admin Panel and Main Website</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-5 text-xs text-blue-900 space-y-2">
-              <h4 className="font-bold flex items-center gap-2 text-blue-950">
-                <ShieldCheck className="w-4 h-4 text-blue-700" />
-                Security Notice
-              </h4>
-              <p className="leading-relaxed">
-                Changes saved here update your credentials and profile details in the secure PostgreSQL database. Always use a strong password with at least 6 characters.
-              </p>
+            {/* Top Action Buttons */}
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={handleCloseEditor}
+                className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleFacultyFormSubmit}
+                disabled={savingFacultyMember}
+                className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#85060A] hover:bg-[#6E0307] text-white rounded-xl text-sm font-semibold shadow-md transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
+              >
+                <Save className={`w-4 h-4 ${savingFacultyMember ? "animate-spin" : ""}`} />
+                <span>{savingFacultyMember ? "Saving & Syncing..." : "Update & Sync to Main Site"}</span>
+              </button>
             </div>
           </div>
 
-          {/* Right Column: Edit Profile Form */}
-          <div className="lg:col-span-2">
-            <form onSubmit={handleAccountSubmit} className="bg-white rounded-3xl p-8 shadow-sm ring-1 ring-slate-200/60 space-y-8">
-              {/* Section 1: Personal Details */}
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-                  <User className="w-5 h-5 text-red-700" />
-                  Personal Information
-                </h3>
+          {/* Editor Form */}
+          <form onSubmit={handleFacultyFormSubmit} className="space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              
+              {/* Left Column: Identity & Contact Card */}
+              <div className="lg:col-span-1 space-y-6">
+                <div className="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-slate-200/80 space-y-5">
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <User className="w-4 h-4 text-red-700" />
+                    1. Identity &amp; Portrait
+                  </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+                  {/* Photo Preview & Input */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Full Name
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
+                      Profile Photograph
+                    </label>
+                    <div className="flex items-start gap-4 p-3 bg-slate-50 rounded-xl border border-slate-200">
+                      <div className="w-20 h-24 rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex-shrink-0 flex items-center justify-center shadow-sm relative">
+                        {facultyForm.image ? (
+                          <img 
+                            src={facultyForm.image.startsWith("/") ? facultyForm.image : `/${facultyForm.image}`} 
+                            alt="Preview" 
+                            className="w-full h-full object-cover object-top"
+                            onError={(e) => {
+                              e.currentTarget.style.display = 'none';
+                            }}
+                          />
+                        ) : null}
+                        <div 
+                          className="w-full h-full bg-gradient-to-br from-[#85060A] to-[#500305] text-white flex items-center justify-center font-bold text-2xl select-none"
+                          style={{ display: facultyForm.image ? 'none' : 'flex' }}
+                        >
+                          {facultyForm.name ? facultyForm.name.replace(/^(Dr.|Mr.|Mrs.|Ms.)s*/i, '').charAt(0) : "F"}
+                        </div>
+                      </div>
+
+                      <div className="flex-1 min-w-0">
+                        <input
+                          type="text"
+                          value={facultyForm.image}
+                          onChange={e => setFacultyForm({ ...facultyForm, image: e.target.value })}
+                          className="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-[#85060A] bg-white"
+                          placeholder="/images/faculty_name.jpg"
+                        />
+                        <p className="text-[11px] text-slate-500 mt-1.5 leading-snug">
+                          Enter relative path (e.g. <code>/images/filename.jpg</code>) or a direct image URL.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Full Name */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      Full Name *
                     </label>
                     <input
                       type="text"
                       required
-                      value={accountForm.name}
-                      onChange={e => setAccountForm({ ...accountForm, name: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="e.g. Dr. K. Srinivas Rao"
+                      value={facultyForm.name}
+                      onChange={e => setFacultyForm({ ...facultyForm, name: e.target.value })}
+                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                      placeholder="e.g. Dr. A. Job Roger Binny"
                     />
                   </div>
 
+                  {/* Official Email */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Email Address (Login ID)
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      Official Email *
                     </label>
                     <input
                       type="email"
-                      disabled
-                      value={accountForm.email}
-                      className="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-500 cursor-not-allowed"
+                      required
+                      value={facultyForm.email}
+                      onChange={e => setFacultyForm({ ...facultyForm, email: e.target.value })}
+                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                      placeholder="name@rguktrkv.ac.in"
                     />
                   </div>
 
+                  {/* Department */}
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                      Department *
+                    </label>
+                    <select
+                      value={facultyForm.department}
+                      onChange={e => setFacultyForm({ ...facultyForm, department: e.target.value })}
+                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] bg-white"
+                    >
+                      {departments.filter(d => d !== "All").map(d => (
+                        <option key={d} value={d}>{d}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Designation */}
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                       Designation
                     </label>
                     <input
                       type="text"
-                      value={accountForm.designation}
-                      onChange={e => setAccountForm({ ...accountForm, designation: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="e.g. System Administrator"
+                      value={facultyForm.designation}
+                      onChange={e => setFacultyForm({ ...facultyForm, designation: e.target.value })}
+                      className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                      placeholder="e.g. Associate Professor & HoD"
                     />
                   </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Contact Phone
-                    </label>
-                    <input
-                      type="text"
-                      value={accountForm.phone}
-                      onChange={e => setAccountForm({ ...accountForm, phone: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="+91 8588-283687"
-                    />
+                  {/* Contact Phone & Cabin */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Phone
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.phone}
+                        onChange={e => setFacultyForm({ ...facultyForm, phone: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="+91 8588-"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Cabin / Room
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.cabin}
+                        onChange={e => setFacultyForm({ ...facultyForm, cabin: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="Cabin HOD-01"
+                      />
+                    </div>
                   </div>
 
-                  <div className="md:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Department / Wing
+                  {/* HOD & Gender */}
+                  <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
+                    <label className="inline-flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={facultyForm.isHod}
+                        onChange={e => setFacultyForm({ ...facultyForm, isHod: e.target.checked })}
+                        className="w-4 h-4 text-red-700 rounded border-slate-300 focus:ring-red-600"
+                      />
+                      <span className="text-xs font-bold text-slate-800 uppercase">
+                        Head of Dept (HoD)
+                      </span>
                     </label>
-                    <input
-                      type="text"
-                      value={accountForm.department}
-                      onChange={e => setAccountForm({ ...accountForm, department: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="e.g. Information Technology & Academic Affairs"
-                    />
-                  </div>
 
-                  <div className="md:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Office / Cabin Location
-                    </label>
-                    <input
-                      type="text"
-                      value={accountForm.cabin}
-                      onChange={e => setAccountForm({ ...accountForm, cabin: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="e.g. Administrative Block, Room 204"
-                    />
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Professional Bio
-                    </label>
-                    <textarea
-                      rows={3}
-                      value={accountForm.bio}
-                      onChange={e => setAccountForm({ ...accountForm, bio: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="Short summary of roles, responsibilities or focus..."
-                    />
+                    <div className="flex items-center gap-3">
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer text-xs text-slate-700">
+                        <input
+                          type="radio"
+                          name="form-gender"
+                          value="m"
+                          checked={facultyForm.gender === "m"}
+                          onChange={() => setFacultyForm({ ...facultyForm, gender: "m" })}
+                        />
+                        Male
+                      </label>
+                      <label className="inline-flex items-center gap-1.5 cursor-pointer text-xs text-slate-700">
+                        <input
+                          type="radio"
+                          name="form-gender"
+                          value="f"
+                          checked={facultyForm.gender === "f"}
+                          onChange={() => setFacultyForm({ ...facultyForm, gender: "f" })}
+                        />
+                        Female
+                      </label>
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* Section 2: Security & Password */}
-              <div>
-                <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-                  <KeyRound className="w-5 h-5 text-red-700" />
-                  Security & Password
-                </h3>
-                <p className="text-xs text-slate-500 mt-1">
-                  Fill in these fields only if you want to change your login password.
-                </p>
+              {/* Right Column: Academic Credentials & Extended Details */}
+              <div className="lg:col-span-2 space-y-6">
+                {/* Academic Credentials Card */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-slate-200/80 space-y-5">
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <GraduationCap className="w-4 h-4 text-red-700" />
+                    2. Academic Credentials &amp; Specialization
+                  </h3>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Current Password
-                    </label>
-                    <input
-                      type="password"
-                      value={accountForm.currentPassword}
-                      onChange={e => setAccountForm({ ...accountForm, currentPassword: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="Current password"
-                    />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Qualifications
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.qualification}
+                        onChange={e => setFacultyForm({ ...facultyForm, qualification: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="e.g. M.Sc., B.Ed., Ph.D"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Alma Mater / University
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.almaMater}
+                        onChange={e => setFacultyForm({ ...facultyForm, almaMater: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="e.g. Sri Venkateswara University"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Teaching Experience
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.experience}
+                        onChange={e => setFacultyForm({ ...facultyForm, experience: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="e.g. 17+ Years"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Consultation Hours
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.officeHours}
+                        onChange={e => setFacultyForm({ ...facultyForm, officeHours: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="Mon-Fri: 10:00 AM - 5:00 PM"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Primary Specialization
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.specialization}
+                        onChange={e => setFacultyForm({ ...facultyForm, specialization: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="e.g. Botany-Biodiversity, Plant Systematics & Phytomedicine"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Publications Count
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={facultyForm.publicationsCount}
+                        onChange={e => setFacultyForm({ ...facultyForm, publicationsCount: Number(e.target.value) })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Patents Count
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={facultyForm.patentsCount}
+                        onChange={e => setFacultyForm({ ...facultyForm, patentsCount: Number(e.target.value) })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Research Areas (comma-separated)
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.researchAreas}
+                        onChange={e => setFacultyForm({ ...facultyForm, researchAreas: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="Plant Systematics, Angiosperm Taxonomy, Biodiversity, Phytomedicine"
+                      />
+                      {facultyForm.researchAreas && (
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {facultyForm.researchAreas.split(",").map(s => s.trim()).filter(Boolean).map((tag, i) => (
+                            <span key={i} className="text-[11px] px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-medium">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Courses Taught (comma-separated)
+                      </label>
+                      <input
+                        type="text"
+                        value={facultyForm.coursesTaught}
+                        onChange={e => setFacultyForm({ ...facultyForm, coursesTaught: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="Biology for Engineers, Environmental Science, Biodiversity Conservation"
+                      />
+                      {facultyForm.coursesTaught && (
+                        <div className="flex flex-wrap gap-1.5 mt-2">
+                          {facultyForm.coursesTaught.split(",").map(s => s.trim()).filter(Boolean).map((tag, i) => (
+                            <span key={i} className="text-[11px] px-2.5 py-1 rounded-md bg-red-50 text-red-800 font-medium border border-red-100">
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
+                </div>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      New Password
-                    </label>
-                    <input
-                      type="password"
-                      value={accountForm.newPassword}
-                      onChange={e => setAccountForm({ ...accountForm, newPassword: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="Min 6 characters"
-                    />
-                  </div>
+                {/* Biography & Institutional Records Card */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-slate-200/80 space-y-5">
+                  <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <Sparkles className="w-4 h-4 text-red-700" />
+                    3. Biography &amp; Extended Details
+                  </h3>
 
-                  <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
-                      Confirm New Password
-                    </label>
-                    <input
-                      type="password"
-                      value={accountForm.confirmPassword}
-                      onChange={e => setAccountForm({ ...accountForm, confirmPassword: e.target.value })}
-                      className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white transition-all"
-                      placeholder="Confirm password"
-                    />
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Biography Overview
+                      </label>
+                      <textarea
+                        rows={3}
+                        value={facultyForm.bio}
+                        onChange={e => setFacultyForm({ ...facultyForm, bio: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="Summary of experience, tenure at RGUKT, and academic achievements..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Education Details (Degrees, Universities, Years)
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={facultyForm.educationDetails}
+                        onChange={e => setFacultyForm({ ...facultyForm, educationDetails: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="Doctoral Degree from Sri Venkateswara University (2014)..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
+                        Administrative Positions Held
+                      </label>
+                      <textarea
+                        rows={2}
+                        value={facultyForm.administrativePositions}
+                        onChange={e => setFacultyForm({ ...facultyForm, administrativePositions: e.target.value })}
+                        className="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A]"
+                        placeholder="e.g. Head of the Department, Coordinator of EBS, Warden..."
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
+            </div>
 
-              {/* Submit Button */}
-              <div className="pt-4 flex justify-end">
-                <button
-                  type="submit"
-                  disabled={savingAccount}
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl text-sm shadow-md transition-all active:scale-95 disabled:opacity-60"
-                >
-                  <Save className={`w-4 h-4 ${savingAccount ? "animate-spin" : ""}`} />
-                  <span>{savingAccount ? "Saving Changes..." : "Save Profile Changes"}</span>
-                </button>
-              </div>
-            </form>
-          </div>
+            {/* Bottom Actions Banner */}
+            <div className="bg-white rounded-2xl p-5 shadow-sm ring-1 ring-slate-200/80 flex items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={handleCloseEditor}
+                className="px-5 py-2.5 border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors cursor-pointer"
+              >
+                Cancel &amp; Discard
+              </button>
+
+              <button
+                type="submit"
+                disabled={savingFacultyMember}
+                className="inline-flex items-center gap-2.5 px-8 py-3 bg-[#85060A] hover:bg-[#6E0307] text-white rounded-xl text-sm font-semibold shadow-md transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
+              >
+                <Save className={`w-4 h-4 ${savingFacultyMember ? "animate-spin" : ""}`} />
+                <span>{savingFacultyMember ? "Saving & Syncing..." : "Update & Sync to Main Site"}</span>
+              </button>
+            </div>
+          </form>
         </div>
       )}
 
-      {/* TAB 2: FACULTY DIRECTORY */}
-      {activeTab === "directory" && (
+      {/* ========================================================================= */}
+      {/* VIEW 2: FACULTY DIRECTORY GRID (WHEN NOT EDITING) */}
+      {/* ========================================================================= */}
+      {activeTab === "directory" && !isEditingOnScreen && (
         <div className="space-y-6">
-          {/* Top Actions: Search + Filter + Add Button */}
-          <div className="bg-white rounded-2xl p-5 shadow-sm ring-1 ring-slate-200/60 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex flex-1 flex-col sm:flex-row items-center gap-3 w-full">
-              <div className="relative flex-1 w-full">
-                <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                <input
-                  type="text"
-                  placeholder="Search faculty by name, email, designation..."
-                  value={searchQuery}
-                  onChange={e => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600 focus:bg-white"
-                />
-              </div>
+          {/* Controls Bar: Search, Department Filter, and Add Button */}
+          <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm ring-1 ring-slate-200/80 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                placeholder="Search faculty by name, email, specialization, designation..."
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+              />
+            </div>
 
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <select
                 value={departmentFilter}
                 onChange={e => setDepartmentFilter(e.target.value)}
-                className="w-full sm:w-64 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+                className="px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#85060A] cursor-pointer"
               >
                 {departments.map(d => (
                   <option key={d} value={d}>
-                    {d === "All" ? "All Departments" : d}
+                    {d === "All" ? "All Departments (All Records)" : d}
                   </option>
                 ))}
               </select>
-            </div>
 
-            <button
-              onClick={handleOpenAddFaculty}
-              className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-red-700 hover:bg-red-800 text-white font-semibold rounded-xl text-sm shadow-sm transition-all whitespace-nowrap"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Add Faculty Member</span>
-            </button>
+              <button
+                type="button"
+                onClick={handleOpenAddFaculty}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-[#85060A] hover:bg-[#6E0307] text-white font-semibold rounded-xl text-sm shadow-md transition-all active:scale-95 cursor-pointer whitespace-nowrap"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Faculty Member</span>
+              </button>
+            </div>
           </div>
 
+          {/* Directory Status Bar */}
+          <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+            <span>
+              Showing <strong className="text-slate-900">{filteredFaculty.length}</strong> of {facultyList.length} total faculty members
+            </span>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              Live Sync Enabled with Main Website
+            </span>
+          </div>
+
+          {/* Faculty Cards Grid */}
           {directoryLoading ? (
-            <div className="p-12 text-center text-slate-500 bg-white rounded-2xl">
-              Loading faculty directory...
+            <div className="p-12 text-center bg-white rounded-2xl ring-1 ring-slate-200/70">
+              <div className="inline-block w-8 h-8 border-3 border-red-700 border-t-transparent rounded-full animate-spin mb-3" />
+              <p className="text-sm font-semibold text-slate-600">Loading authentic faculty records...</p>
             </div>
           ) : filteredFaculty.length === 0 ? (
-            <div className="bg-white rounded-2xl p-12 text-center ring-1 ring-slate-200/50">
+            <div className="p-12 text-center bg-white rounded-2xl ring-1 ring-slate-200/70">
               <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-700">No faculty members found</h3>
-              <p className="text-slate-400 text-sm mt-1 max-w-md mx-auto">
-                No profiles match your current search or filter. Click &quot;Add Faculty Member&quot; to add a new profile.
+              <h3 className="text-base font-bold text-slate-700">No faculty members found</h3>
+              <p className="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+                No profiles match your active search and department filters. Try adjusting your search query or reset filters.
               </p>
+              <button
+                type="button"
+                onClick={() => { setSearchQuery(""); setDepartmentFilter("All"); }}
+                className="mt-4 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Reset Filters
+              </button>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredFaculty.map(fac => (
                 <div
                   key={fac.id}
-                  className="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-slate-200/60 hover:shadow-md transition-all flex flex-col justify-between"
+                  className="bg-white rounded-2xl p-6 shadow-sm ring-1 ring-slate-200/70 hover:shadow-md hover:ring-red-200 transition-all duration-200 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-600 to-red-800 text-white flex items-center justify-center font-bold text-lg flex-shrink-0 shadow-sm">
-                        {fac.name ? fac.name.charAt(0) : "F"}
+                      {/* Avatar Frame */}
+                      <div className="w-16 h-20 rounded-xl bg-slate-100 flex-shrink-0 shadow-sm border border-slate-200 overflow-hidden relative flex items-center justify-center">
+                        {fac.image ? (
+                          <img 
+                            src={fac.image.startsWith("/") ? fac.image : `/${fac.image}`} 
+                            alt={fac.name} 
+                            className="w-full h-full object-cover object-top"
+                            onError={(e) => {
+                              const imgEl = e.currentTarget;
+                              imgEl.style.display = 'none';
+                              const fallback = imgEl.nextElementSibling as HTMLElement;
+                              if (fallback) fallback.style.display = 'flex';
+                            }}
+                          />
+                        ) : null}
+                        <div 
+                          className="w-full h-full bg-gradient-to-br from-[#85060A] to-[#500305] text-white flex items-center justify-center font-bold text-xl select-none"
+                          style={{ display: fac.image ? 'none' : 'flex' }}
+                        >
+                          {fac.name ? fac.name.replace(/^(Dr.|Mr.|Mrs.|Ms.)s*/i, '').charAt(0) : "F"}
+                        </div>
                       </div>
+
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-slate-900 text-base leading-snug truncate">
-                          {fac.name}
-                        </h4>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h4 className="font-bold text-slate-900 text-base leading-snug group-hover:text-red-700 transition-colors">
+                            {fac.name}
+                          </h4>
+                          {fac.isHod && (
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 uppercase tracking-wider">
+                              HoD
+                            </span>
+                          )}
+                        </div>
                         <p className="text-xs text-red-700 font-semibold truncate mt-0.5">
                           {fac.designation}
                         </p>
                         <span className="inline-block mt-1 text-[11px] px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md font-medium">
-                          {fac.qualification}
+                          {fac.qualification || "Faculty"}
                         </span>
                       </div>
                     </div>
@@ -602,7 +1002,7 @@ export default function FacultyProfilePage() {
                     <div className="mt-4 pt-4 border-t border-slate-100 text-xs space-y-2 text-slate-600">
                       <div className="flex items-center gap-2">
                         <Building className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                        <span className="truncate">{fac.department}</span>
+                        <span className="truncate font-medium text-slate-700">{fac.department}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Mail className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
@@ -610,39 +1010,58 @@ export default function FacultyProfilePage() {
                           {fac.email}
                         </a>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <Phone className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                        <span>{fac.phone || "N/A"}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                        <span className="truncate">{fac.cabin || "Main Campus"}</span>
-                      </div>
+                      {fac.phone && (
+                        <div className="flex items-center gap-2">
+                          <Phone className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                          <span>{fac.phone}</span>
+                        </div>
+                      )}
+                      {fac.cabin && (
+                        <div className="flex items-center gap-2">
+                          <MapPin className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                          <span className="truncate">{fac.cabin}</span>
+                        </div>
+                      )}
+                      {fac.publicationsCount !== undefined && fac.publicationsCount > 0 && (
+                        <div className="flex items-center gap-2 text-slate-500">
+                          <BookOpen className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                          <span>{fac.publicationsCount} Publications / Research Papers</span>
+                        </div>
+                      )}
                     </div>
 
                     {fac.specialization && (
                       <p className="mt-3 text-xs text-slate-500 bg-slate-50 p-2.5 rounded-lg line-clamp-2">
-                        <span className="font-semibold text-slate-700">Area: </span>
+                        <span className="font-semibold text-slate-700">Specialization: </span>
                         {fac.specialization}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
-                    <button
-                      onClick={() => handleOpenEditFaculty(fac)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
-                    >
-                      <Edit3 className="w-3.5 h-3.5" />
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDeleteFaculty(fac.id, fac.name)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-lg transition-colors"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      Delete
-                    </button>
+                  {/* Card Action Buttons */}
+                  <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span className="text-[11px] text-slate-400 font-mono">
+                      ID: {fac.id}
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleOpenEditFaculty(fac)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 hover:bg-red-50 hover:text-red-700 text-slate-700 font-semibold rounded-lg transition-colors cursor-pointer"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                        <span>Edit Details</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteFaculty(fac.id, fac.name)}
+                        className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                        title="Delete Profile"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -651,167 +1070,138 @@ export default function FacultyProfilePage() {
         </div>
       )}
 
-      {/* MODAL: ADD / EDIT FACULTY */}
-      <Modal
-        isOpen={isFacultyModalOpen}
-        onClose={() => setIsFacultyModalOpen(false)}
-        title={editingFacultyId ? "Edit Faculty Profile" : "Add New Faculty Member"}
-      >
-        <form onSubmit={handleFacultyFormSubmit} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* ========================================================================= */}
+      {/* VIEW 3: MY ACCOUNT PROFILE TAB */}
+      {/* ========================================================================= */}
+      {activeTab === "account" && (
+        <div className="bg-white rounded-2xl shadow-sm ring-1 ring-slate-200/80 p-6 sm:p-8">
+          <form onSubmit={handleAccountSubmit} className="space-y-8 max-w-3xl">
+            {/* Header info */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Full Name *
-              </label>
-              <input
-                type="text"
-                required
-                value={facultyForm.name}
-                onChange={e => setFacultyForm({ ...facultyForm, name: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="e.g. Dr. K. Srinivas Rao"
-              />
+              <h2 className="text-xl font-bold text-slate-900 tracking-tight">System Account Settings</h2>
+              <p className="text-sm text-slate-500 mt-1">
+                Manage your administrative login credentials and personal administrator profile.
+              </p>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Official Email *
-              </label>
-              <input
-                type="email"
-                required
-                value={facultyForm.email}
-                onChange={e => setFacultyForm({ ...facultyForm, email: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="name@rguktrkv.ac.in"
-              />
+            {/* Profile Fields */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={accountForm.name}
+                  onChange={e => setAccountForm({ ...accountForm, name: e.target.value })}
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+                  placeholder="System Administrator"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Email Address (Login ID)
+                </label>
+                <input
+                  type="email"
+                  disabled
+                  value={accountForm.email}
+                  className="w-full px-4 py-2.5 bg-slate-100 border border-slate-200 rounded-xl text-sm text-slate-500 cursor-not-allowed"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Contact Phone
+                </label>
+                <input
+                  type="text"
+                  value={accountForm.phone}
+                  onChange={e => setAccountForm({ ...accountForm, phone: e.target.value })}
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+                  placeholder="+91 8588-283687"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                  Office Location
+                </label>
+                <input
+                  type="text"
+                  value={accountForm.cabin}
+                  onChange={e => setAccountForm({ ...accountForm, cabin: e.target.value })}
+                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+                  placeholder="Administrative Building, Room 204"
+                />
+              </div>
             </div>
 
+            {/* Password Section */}
             <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Designation
-              </label>
-              <input
-                type="text"
-                value={facultyForm.designation}
-                onChange={e => setFacultyForm({ ...facultyForm, designation: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="e.g. Assistant Professor, HoD"
-              />
+              <h3 className="text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+                <ShieldCheck className="w-5 h-5 text-red-700" />
+                Security &amp; Password
+              </h3>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mt-5">
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    Current Password
+                  </label>
+                  <input
+                    type="password"
+                    value={accountForm.currentPassword}
+                    onChange={e => setAccountForm({ ...accountForm, currentPassword: e.target.value })}
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+                    placeholder="Enter current password"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    New Password
+                  </label>
+                  <input
+                    type="password"
+                    value={accountForm.newPassword}
+                    onChange={e => setAccountForm({ ...accountForm, newPassword: e.target.value })}
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+                    placeholder="Min 6 characters"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                    Confirm New Password
+                  </label>
+                  <input
+                    type="password"
+                    value={accountForm.confirmPassword}
+                    onChange={e => setAccountForm({ ...accountForm, confirmPassword: e.target.value })}
+                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#85060A] focus:bg-white transition-all"
+                    placeholder="Confirm password"
+                  />
+                </div>
+              </div>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Department
-              </label>
-              <select
-                value={facultyForm.department}
-                onChange={e => setFacultyForm({ ...facultyForm, department: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
+            {/* Submit Button */}
+            <div className="pt-4 flex justify-end">
+              <button
+                type="submit"
+                disabled={savingAccount}
+                className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#85060A] hover:bg-[#6E0307] text-white font-semibold rounded-xl text-sm shadow-md transition-all active:scale-95 disabled:opacity-60 cursor-pointer"
               >
-                {departments.filter(d => d !== "All").map(d => (
-                  <option key={d} value={d}>{d}</option>
-                ))}
-              </select>
+                <Save className={`w-4 h-4 ${savingAccount ? "animate-spin" : ""}`} />
+                <span>{savingAccount ? "Saving Changes..." : "Save Account Profile"}</span>
+              </button>
             </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Qualifications
-              </label>
-              <input
-                type="text"
-                value={facultyForm.qualification}
-                onChange={e => setFacultyForm({ ...facultyForm, qualification: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="e.g. M.Tech., Ph.D (IIT Madras)"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Contact Phone
-              </label>
-              <input
-                type="text"
-                value={facultyForm.phone}
-                onChange={e => setFacultyForm({ ...facultyForm, phone: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="+91 8588-283687"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Office / Cabin Room
-              </label>
-              <input
-                type="text"
-                value={facultyForm.cabin}
-                onChange={e => setFacultyForm({ ...facultyForm, cabin: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="e.g. CSE Block Room 304"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Experience
-              </label>
-              <input
-                type="text"
-                value={facultyForm.experience}
-                onChange={e => setFacultyForm({ ...facultyForm, experience: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="e.g. 10+ Years"
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Specialization / Research Areas
-              </label>
-              <input
-                type="text"
-                value={facultyForm.specialization}
-                onChange={e => setFacultyForm({ ...facultyForm, specialization: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="e.g. Artificial Intelligence, Cryptography, Machine Learning"
-              />
-            </div>
-
-            <div className="md:col-span-2">
-              <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
-                Short Biography
-              </label>
-              <textarea
-                rows={3}
-                value={facultyForm.bio}
-                onChange={e => setFacultyForm({ ...facultyForm, bio: e.target.value })}
-                className="w-full px-3.5 py-2 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-red-600"
-                placeholder="Brief summary of achievements, publications or research..."
-              />
-            </div>
-          </div>
-
-          <div className="pt-4 border-t border-slate-100 flex justify-end gap-3">
-            <button
-              type="button"
-              onClick={() => setIsFacultyModalOpen(false)}
-              className="px-4 py-2 border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-colors"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              disabled={savingFacultyMember}
-              className="px-5 py-2 bg-red-700 hover:bg-red-800 text-white rounded-xl text-sm font-semibold shadow-sm transition-all disabled:opacity-60"
-            >
-              {savingFacultyMember ? "Saving..." : editingFacultyId ? "Update Profile" : "Add Faculty Member"}
-            </button>
-          </div>
-        </form>
-      </Modal>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

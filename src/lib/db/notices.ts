@@ -1,4 +1,4 @@
-﻿"use server";
+"use server";
 
 import { prisma } from "../prisma";
 import { Notice } from "../../data/rguktData";
@@ -6,7 +6,18 @@ import { Notice } from "../../data/rguktData";
 export async function fetchNotices(): Promise<Notice[]> {
   const notices = await prisma.orm.public.Notice.orderBy((n) => n.date.desc()).all();
 
-  return notices.map((n: any) => ({
+  const sorted = [...notices].sort((a: any, b: any) => {
+    const aDateStr = a.date ? String(a.date).split("T")[0] : "";
+    const bDateStr = b.date ? String(b.date).split("T")[0] : "";
+    if (aDateStr !== bDateStr) {
+      return bDateStr.localeCompare(aDateStr);
+    }
+    const aCreated = a.createdAt ? new Date(String(a.createdAt)).getTime() : 0;
+    const bCreated = b.createdAt ? new Date(String(b.createdAt)).getTime() : 0;
+    return bCreated - aCreated;
+  });
+
+  return sorted.map((n: any) => ({
     id: String(n.id ?? ""),
     title: String(n.title ?? ""),
     category: n.category as "Admissions" | "Academic" | "Examinations" | "Recruitment" | "Tenders" | "Events" | "News",

@@ -4,6 +4,9 @@ import { RGUKT_DATA } from "@/data/rguktData";
 import DepartmentDetailView from "@/components/Departments/DepartmentDetailView";
 import { DEPARTMENT_SECTIONS, VALID_DEPARTMENT_SECTION_IDS } from "@/data/departmentSections";
 
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 export async function generateStaticParams() {
   const params: { id: string; section: string }[] = [];
   for (const dept of RGUKT_DATA.departments) {
@@ -39,6 +42,8 @@ export async function generateMetadata({
   };
 }
 
+import { getDepartmentFaculty } from "@/data/facultyData";
+
 export default async function DepartmentSectionPage({
   params
 }: {
@@ -54,9 +59,11 @@ export default async function DepartmentSectionPage({
     notFound();
   }
 
+  const facultyList = getDepartmentFaculty(dept);
+
   return (
     <div className="page-view-container">
-      <DepartmentDetailView dept={dept} activeSection={section} />
+      <DepartmentDetailView dept={dept} activeSection={section} initialFacultyList={facultyList} />
     </div>
   );
 }

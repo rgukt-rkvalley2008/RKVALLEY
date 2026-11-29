@@ -1,5 +1,5 @@
 import { Temporal } from '@js-temporal/polyfill';
-globalThis.Temporal = Temporal;
+(globalThis as unknown as { Temporal: typeof Temporal }).Temporal = Temporal;
 import { prisma } from "./src/lib/prisma";
 
 async function main() {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useApp } from "@/context/AppContext";
 import { Notice } from "@/data/rguktData";
 import { fetchNotices } from "@/lib/db/notices";
+import NoticeDetailModal from "./NoticeDetailModal";
 import { ArrowRight } from "lucide-react";
 
 export default function NoticeBoard() {
@@ -23,7 +24,46 @@ export default function NoticeBoard() {
       .finally(() => setIsLoading(false));
   }, []);
 
+  // Handle Escape key and disable body scroll when notice modal is open
+  useEffect(() => {
+    if (!selectedNotice) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedNotice(null);
+      }
+    };
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [selectedNotice]);
+
   const categories = ["All", "Admissions", "Academic", "Examinations", "Recruitment", "Tenders", "Achievements"];
+
+  const emptyStateCaptions: Record<string, string> = {
+    All: "No circulars or notices found matching your criteria.",
+    Admissions: "No admissions notices or announcements found at the moment.",
+    Academic: "No academic circulars or updates found at the moment.",
+    Examinations: "No examination notifications or schedules found at the moment.",
+    Recruitment: "No recruitment notifications or job circulars found at the moment.",
+    Tenders: "No tenders or procurement notices found at the moment.",
+    Achievements: "No achievements or recognition notices found at the moment.",
+  };
+
+  const getEmptyCaption = () => {
+    const trimmed = searchQuery.trim();
+    if (trimmed) {
+      const label = selectedCategory === "All" ? "circulars or notices" : `${selectedCategory.toLowerCase()} notices`;
+      return `No ${label} found matching "${trimmed}".`;
+    }
+    return emptyStateCaptions[selectedCategory] || emptyStateCaptions.All;
+  };
 
   let filtered = noticesData.filter(n => n.category !== "News");
 
@@ -56,6 +96,21 @@ export default function NoticeBoard() {
     return 0;
   });
 
+  const formatNoticeDate = (dateStr: string): string => {
+    if (!dateStr) return "Official Notice";
+    try {
+      const d = new Date(dateStr);
+      if (!isNaN(d.getTime())) {
+        return d.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+      }
+    } catch {}
+    return dateStr;
+  };
+
   return (
     <section className="section-padding" style={{ background: "#ffffff" }} aria-label="Latest News & Noticeboard">
       <div className="container">
@@ -67,7 +122,7 @@ export default function NoticeBoard() {
               Real-time academic circulars, exam notifications, admissions announcements, and procurement notices.
             </p>
           </div>
-          <Link href="/tenders" className="btn btn-primary" style={{ fontSize: "0.85rem", padding: "0.55rem 1.25rem" }}>
+          <Link href="/notices" className="btn btn-primary" style={{ fontSize: "0.85rem", padding: "0.55rem 1.25rem" }}>
             View All Notices & Circulars <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
           </Link>
         </div>
@@ -112,11 +167,38 @@ export default function NoticeBoard() {
                   <p style={{ marginTop: "1rem", fontWeight: 500, fontSize: "0.95rem" }}>Loading latest notices...</p>
                 </div>
               ) : filtered.length === 0 ? (
-                <div style={{ padding: "2.5rem", textAlign: "center", color: "#94a3b8" }}>
-                  <p>No circulars or notices found matching your criteria.</p>
+                <div className="ne-wrap" role="status" aria-live="polite">
+                  <svg className="ne-art" viewBox="0 0 220 170" width="220" height="170" aria-hidden="true">
+                    <ellipse className="ne-shadow" cx="110" cy="152" rx="62" ry="7" />
+
+                    <g className="ne-sheet">
+                      <rect x="52" y="22" width="116" height="124" rx="10" className="ne-paper" />
+                      <circle cx="110" cy="22" r="7" className="ne-pin" />
+                      <circle cx="108" cy="20" r="2" className="ne-pin-shine" />
+                      <rect x="68" y="46" width="52" height="8" rx="4" className="ne-line ne-l1" />
+                      <rect x="68" y="66" width="84" height="6" rx="3" className="ne-line ne-l2" />
+                      <rect x="68" y="80" width="76" height="6" rx="3" className="ne-line ne-l3" />
+                      <rect x="68" y="94" width="84" height="6" rx="3" className="ne-line ne-l4" />
+                      <rect x="68" y="108" width="58" height="6" rx="3" className="ne-line ne-l5" />
+                      <rect x="68" y="122" width="70" height="6" rx="3" className="ne-line ne-l6" />
+                    </g>
+
+                    <g className="ne-lens">
+                      <circle cx="0" cy="0" r="22" className="ne-glass" />
+                      <circle cx="0" cy="0" r="22" className="ne-rim" />
+                      <line x1="16" y1="16" x2="34" y2="34" className="ne-handle" />
+                      <g className="ne-x">
+                        <line x1="-6" y1="-6" x2="6" y2="6" />
+                        <line x1="6" y1="-6" x2="-6" y2="6" />
+                      </g>
+                    </g>
+                  </svg>
+
+                  <p className="ne-text">{getEmptyCaption()}</p>
                 </div>
               ) : (
-                filtered.map((n: Notice) => {
+                <>
+                  {filtered.slice(0, 6).map((n: Notice) => {
                   let day = "01";
                   let month = "SEP";
                   let isNew = false;
@@ -177,7 +259,25 @@ export default function NoticeBoard() {
                       </div>
                     </div>
                   );
-                })
+                  })}
+                  {filtered.length > 6 && (
+                    <div style={{ display: "flex", justifyContent: "flex-end", padding: "0.85rem 1.25rem 0.65rem" }}>
+                      <Link
+                        href="/notices"
+                        className="btn btn-primary"
+                        style={{
+                          fontSize: "0.78rem",
+                          padding: "0.38rem 0.9rem",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          gap: "0.35rem"
+                        }}
+                      >
+                        View All <ArrowRight size={14} />
+                      </Link>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>
@@ -202,69 +302,12 @@ export default function NoticeBoard() {
         </div>
       </div>
 
-      {selectedNotice && (
-        <div style={{
-          position: "fixed", top: 0, left: 0, right: 0, bottom: 0,
-          backgroundColor: "rgba(0,0,0,0.5)", zIndex: 9999,
-          display: "flex", alignItems: "center", justifyContent: "center", padding: "1rem"
-        }}>
-          <div style={{
-            background: "#fff", width: "100%", maxWidth: "max(75vw, 600px)", maxHeight: "90vh", display: "flex", flexDirection: "column",
-            borderRadius: "12px", overflow: "hidden", boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)", margin: "0 auto"
-          }}>
-            <div style={{ padding: "1.5rem", borderBottom: "1px solid #e2e8f0", display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexShrink: 0 }}>
-              <h3 style={{ margin: 0, fontSize: "1.25rem", color: "#0f172a", paddingRight: "1rem" }}>{selectedNotice.title}</h3>
-              <button 
-                onClick={() => setSelectedNotice(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", color: "#64748b", padding: "0.25rem", flexShrink: 0 }}
-              >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-              </button>
-            </div>
-            <div style={{ padding: "1.5rem", overflowY: "auto", flex: 1 }}>
-              <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1rem", flexWrap: "wrap" }}>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.85rem", background: "#dbeafe", color: "#1d4ed8", padding: "0.25rem 0.75rem", borderRadius: "999px", fontWeight: 600, border: "1px solid #bfdbfe" }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                  {selectedNotice.date}
-                </span>
-                <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.85rem", background: "#f3e8ff", color: "#7e22ce", padding: "0.25rem 0.75rem", borderRadius: "999px", fontWeight: 600, border: "1px solid #e9d5ff" }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                  {selectedNotice.category}
-                </span>
-                {selectedNotice.tag && <span style={{ display: "inline-flex", alignItems: "center", gap: "0.3rem", fontSize: "0.85rem", background: "#fce7f3", color: "#be185d", padding: "0.25rem 0.75rem", borderRadius: "999px", fontWeight: 700, border: "1px solid #fbcfe8" }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  {selectedNotice.tag}
-                </span>}
-              </div>
-              <div style={{ color: "#334155", lineHeight: "1.6", whiteSpace: "pre-wrap", marginBottom: "1.5rem" }}>
-                {selectedNotice.summary}
-              </div>
-              
-              {selectedNotice.pdfName && (
-                <button
-                  type="button"
-                  onClick={() => openDocModal(selectedNotice.title, selectedNotice.pdfName)}
-                  style={{
-                    display: "flex", alignItems: "center", gap: "0.5rem",
-                    background: "var(--primary-maroon)", color: "#fff",
-                    border: "none", padding: "0.75rem 1.25rem", borderRadius: "8px",
-                    fontWeight: 600, cursor: "pointer", width: "100%", justifyContent: "center"
-                  }}
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                  View Document {selectedNotice.size ? `(${selectedNotice.size})` : ""}
-                </button>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
+      <NoticeDetailModal
+        notice={selectedNotice}
+        onClose={() => setSelectedNotice(null)}
+        onOpenPdf={openDocModal}
+        formatDate={formatNoticeDate}
+      />
     </section>
   );
 }

@@ -58,24 +58,38 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-size-md">
-        <div id="google_translate_element" style={{ display: "none" }}></div>
+        <div
+          id="google_translate_element"
+          style={{
+            position: "fixed",
+            top: "-9999px",
+            left: "-9999px",
+            width: "1px",
+            height: "1px",
+            overflow: "hidden",
+            opacity: 0,
+            pointerEvents: "none"
+          }}
+        ></div>
         <Script
           id="google-translate-init"
-          strategy="afterInteractive"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
-              function googleTranslateElementInit() {
-                new window.google.translate.TranslateElement({
-                  pageLanguage: 'en',
-                  includedLanguages: 'en,te',
-                  autoDisplay: false
-                }, 'google_translate_element');
-              }
+              window.googleTranslateElementInit = function () {
+                if (window.google && window.google.translate && window.google.translate.TranslateElement) {
+                  new window.google.translate.TranslateElement({
+                    pageLanguage: 'en',
+                    includedLanguages: 'en,te,ta,kn,ml',
+                    autoDisplay: false
+                  }, 'google_translate_element');
+                }
+              };
             `,
           }}
         />
         <Script
-          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+          src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
           strategy="afterInteractive"
         />
         <SplashScreen />

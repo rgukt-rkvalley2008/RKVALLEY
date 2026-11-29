@@ -6,6 +6,9 @@ import { getDepartmentFaculty } from "@/data/facultyData";
 import { DEPARTMENT_SECTIONS } from "@/data/departmentSections";
 import FacultyProfileClient from "./FacultyProfileClient";
 import { ArrowRight } from "lucide-react";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 interface FacultyProfilePageProps {
   params: Promise<{ id: string; facId: string }>;
 }
@@ -31,6 +34,8 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
            fid === normalizedFacId || 
            fid === facId.toLowerCase() ||
            fid.replace(/-/g, '') === normalizedFacId.replace(/-/g, '') ||
+           (f.originalId && (f.originalId.toLowerCase() === rawId || f.originalId.toLowerCase() === normalizedFacId)) ||
+           fid.endsWith(rawId) || rawId.endsWith(fid) ||
            (fid.includes('durga') && (rawId.includes('durga') || rawId.includes('kishore'))) ||
            (fid.includes('roger') && (rawId.includes('roger') || rawId.includes('binny')));
   });

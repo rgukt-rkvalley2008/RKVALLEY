@@ -1,19 +1,48 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useApp } from "@/context/AppContext";
-import { RGUKT_DATA } from "@/data/rguktData";
+import { RGUKT_DATA, Notice, Tender } from "@/data/rguktData";
+import { fetchNotices } from "@/lib/db/notices";
+import { fetchTenders } from "@/lib/db/tenders";
+import { FacultyProfile } from "@/data/facultyData";
+import {
+  buildStaticSearchIndex,
+  buildDynamicSearchIndex,
+  searchSiteItems,
+  SiteSearchResult,
+} from "@/lib/siteSearch";
 
 export default function InlineSearch() {
   const [query, setQuery] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [dynamicItems, setDynamicItems] = useState<SiteSearchResult[]>([]);
+  const hasLoadedDynamic = useRef(false);
   const router = useRouter();
   const { openDocModal } = useApp();
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || hasLoadedDynamic.current) return;
+    hasLoadedDynamic.current = true;
+    Promise.all([
+      fetchNotices().catch(() => RGUKT_DATA.notices as Notice[]),
+      fetchTenders().catch(() => RGUKT_DATA.tenders as Tender[]),
+      fetch("/api/faculty")
+        .then((r) => (r.ok ? r.json() : []))
+        .catch(() => [] as FacultyProfile[]),
+    ]).then(([notices, tenders, faculty]) => {
+      setDynamicItems(buildDynamicSearchIndex(notices, tenders, Array.isArray(faculty) ? faculty : []));
+    });
+  }, [isOpen]);
+
+  const staticItems = useMemo(() => buildStaticSearchIndex(), []);
+  const allItems = useMemo(() => [...staticItems, ...dynamicItems], [staticItems, dynamicItems]);
+  const matches = useMemo(() => searchSiteItems(allItems, query, 15), [allItems, query]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -29,87 +58,7 @@ export default function InlineSearch() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const pages = [
-    { title: "About RGUKT RK Valley", link: "/about", desc: "Vision, History, Act 18 of 2008 & 330-Acre Campus" },
-    { title: "6-Year Integrated B.Tech", link: "/academics", desc: "Overview of 6-Year Integrated B.Tech Programme" },
-    { title: "Academic Programmes", link: "/academics/academic-programmes", desc: "UG-Programme, PG-Programme & SummerPrograms" },
-    { title: "Academic Audit Reports", link: "/academics/academic-audit-reports", desc: "Official Academic Audit Reports 2020-21 & 2021-22" },
-    { title: "Minutes of Academic Council Meetings", link: "/academics/academic-council-minutes", desc: "Official Minutes of Academic Council Meetings (09.01.2018, 28.05.2019, 20.09.2020)" },
-    { title: "Faculty Professional Ethics", link: "/academics/faculty-ethics", desc: "Code of Professional Ethics for Faculty approved by Governing Council (29-11-2019)" },
-    { title: "Academic Regulations (UG)", link: "/academics/academic-regulations", desc: "6-Year Integrated B.Tech Academic Rules & Regulations (AY 2022-23 Onwards)" },
-    { title: "Departments Directory", link: "/departments", desc: "AI&ML, Chemical, Civil, CSE, EEE, ECE, Mechanical, MME, Sciences" },
-    { title: "Admissions 2026-27", link: "/admissions", desc: "Eligibility, Deprivation points, Application instructions" },
-    { title: "Academic Calendar", link: "/academics/academic-calendar", desc: "Official Academic Calendars & Schedules for PUC & B.Tech" },
-    { title: "Examinations & Evaluation System", link: "/academics/examinations", desc: "10-Point Grading Scale, Exam Regulations, SGPA/CGPA & Malpractice Code" },
-    { title: "Examinations Cell", link: "/examinations", desc: "10-Point Grading Scale, Timetables & Results" },
-    { title: "Placements Cell (CDPC)", link: "/placements", desc: "Highest CTC, Top Recruiters & Training Roadmap" },
-    { title: "Central Digital Library", link: "/library", desc: "Digital Library, E-Journals & OPAC" },
-    { title: "Student Welfare & Hostels", link: "/students", desc: "Hostel life, Mess, SAC Clubs & Sports Stadium" },
-    { title: "Anti-Ragging & Grievance Cell", link: "/grievance", desc: "Zero tolerance policy & emergency squads" },
-    { title: "Tenders & Procurement", link: "/tenders", desc: "Active e-procurement tenders & bidding notices" },
-    { title: "Careers & Recruitment", link: "/careers", desc: "Faculty & staff employment advertisements" },
-    { title: "Contact Us & Map", link: "/contact", desc: "Postal address, telephone directory & location" }
-  ];
-
-  let matches: { type: string; title: string; link?: string; pdf?: { name: string; title: string }; info: string }[] = [];
-  const q = query.trim().toLowerCase();
-
-  pages.forEach((p) => {
-    if (!q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)) {
-      matches.push({ type: "Page", title: p.title, link: p.link, info: p.desc });
-    }
-  });
-
-  RGUKT_DATA.departments.forEach((d) => {
-    if (!q || d.name.toLowerCase().includes(q) || d.code.toLowerCase().includes(q)) {
-      matches.push({ type: "Department", title: `${d.name} (${d.code})`, link: `/departments/${d.id}`, info: `HOD: ${d.hod}` });
-    }
-  });
-
-  RGUKT_DATA.notices.forEach((n) => {
-    if (q && (n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q))) {
-      matches.push({ type: "Notice", title: n.title, pdf: { name: n.pdfName, title: n.title }, info: `${n.date} • ${n.tag}` });
-    }
-  });
-
-  if (q) {
-    const uniValues = Object.values(RGUKT_DATA.university).flatMap(v => typeof v === 'object' ? Object.values(v) : v);
-    if (uniValues.some(v => String(v).toLowerCase().includes(q))) {
-      matches.push({ type: "Info", title: "University Overview", link: "/about", info: "Matches in university info" });
-    }
-  }
-
-  RGUKT_DATA.leadership.forEach((l) => {
-    if (q && (l.name.toLowerCase().includes(q) || l.designation.toLowerCase().includes(q) || l.message.toLowerCase().includes(q) || l.profile.toLowerCase().includes(q))) {
-      matches.push({ type: "Leadership", title: l.name, link: `/leadership/${l.id}`, info: l.designation });
-    }
-  });
-
-  RGUKT_DATA.tenders.forEach((t) => {
-    if (q && (t.title.toLowerCase().includes(q) || t.refNo.toLowerCase().includes(q))) {
-      matches.push({ type: "Tender", title: t.title, pdf: { name: t.docUrl, title: t.title }, info: `Ref: ${t.refNo}` });
-    }
-  });
-
-  RGUKT_DATA.careers.forEach((c) => {
-    if (q && (c.post.toLowerCase().includes(q) || c.department.toLowerCase().includes(q))) {
-      matches.push({ type: "Career", title: c.post, link: "/careers", info: c.department });
-    }
-  });
-
-  RGUKT_DATA.campusFacilities.forEach((f) => {
-    if (q && (f.title.toLowerCase().includes(q) || f.description.toLowerCase().includes(q))) {
-      matches.push({ type: "Facility", title: f.title, link: "/students/facilities", info: f.category });
-    }
-  });
-
-  RGUKT_DATA.admissionFAQ.forEach((faq) => {
-    if (q && (faq.q.toLowerCase().includes(q) || faq.a.toLowerCase().includes(q))) {
-      matches.push({ type: "FAQ", title: faq.q, link: "/admissions", info: "Matches in FAQs" });
-    }
-  });
-
-  const handleSelect = (m: typeof matches[0]) => {
+  const handleSelect = (m: SiteSearchResult) => {
     setIsOpen(false);
     setQuery("");
     setIsExpanded(false);
@@ -148,7 +97,7 @@ export default function InlineSearch() {
             if (!isOpen) setIsOpen(true);
           }}
           onFocus={() => setIsOpen(true)}
-          placeholder="Search notices..." 
+          placeholder="Search anything on site..." 
           className="search-input"
         />
       </div>
