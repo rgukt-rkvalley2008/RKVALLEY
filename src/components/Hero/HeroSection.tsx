@@ -1,42 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { useApp } from "@/context/AppContext";
+import { useRouter } from "next/navigation";
+import { HERO_HIGHLIGHTS } from "@/data/heroHighlightsData";
 
 export default function HeroSection() {
-  const { openGpaModal } = useApp();
+  const router = useRouter();
   const [activeSlide, setActiveSlide] = useState(0);
 
-  const slides = [
-    {
-      image: "slide-1",
-      badge: "Premier Technological University of Andhra Pradesh",
-      title: <>Nurturing <span>Rural Intellect</span> into Global Innovators</>,
-      subtitle: "An immersive 6-year B.Tech program empowering rural youth through cutting-edge technological mastery.",
-      action: "Explore RK Valley Campus",
-      link: "/about",
-      align: "left"
-    },
-    {
-      image: "slide-2",
-      badge: "A Tradition of Academic Excellence",
-      title: <>Celebrating <span>Academic Excellence</span></>,
-      subtitle: "Honoring the resilience and dedication of our graduates as they step into the global professional arena.",
-      action: "Read More",
-      link: "/about",
-      align: "left"
-    },
-    {
-      image: "slide-3",
-      badge: "Founding Chancellor",
-      title: <>Prof. <span>D. Raj Reddy</span></>,
-      subtitle: "Our Founding Chancellor and AI pioneer who laid the foundation for rural empowerment through technology.",
-      action: "Learn More",
-      link: "/about",
-      align: "left"
-    }
-  ];
+  const slides = HERO_HIGHLIGHTS;
 
   const nextSlide = () => setActiveSlide((prev) => (prev + 1) % slides.length);
   const prevSlide = () => setActiveSlide((prev) => (prev - 1 + slides.length) % slides.length);
@@ -48,19 +20,27 @@ export default function HeroSection() {
     return () => clearInterval(slideTimer);
   }, [slides.length]);
 
+  const handleHeroClick = () => {
+    const current = slides[activeSlide];
+    if (current?.slug) {
+      router.push(`/highlights/${current.slug}`);
+    }
+  };
+
   return (
     <section 
       className="hero-section" 
       aria-label="University Hero Overview" 
-      style={{ alignItems: "flex-end", paddingBottom: "6rem" }}
+      style={{ alignItems: "flex-end", paddingBottom: "6rem", cursor: "pointer" }}
+      onClick={handleHeroClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
       <div className="hero-bg-slider">
         {slides.map((slide, idx) => (
           <div 
-            key={idx}
-            className={`hero-bg-slide ${slide.image} ${activeSlide === idx ? 'active' : ''}`}
+            key={slide.slug}
+            className={`hero-bg-slide ${slide.slideClass} ${activeSlide === idx ? 'active' : ''}`}
             style={{
               opacity: activeSlide === idx ? 1 : 0,
               transform: activeSlide === idx ? 'scale(1)' : 'scale(1.05)',
@@ -74,7 +54,7 @@ export default function HeroSection() {
 
       {/* Navigation Arrows */}
       <button 
-        onClick={prevSlide}
+        onClick={(e) => { e.stopPropagation(); prevSlide(); }}
         style={{ 
           position: "absolute", left: "2rem", top: "50%", transform: "translateY(-50%)", zIndex: 20, 
           background: "rgba(0,0,0,0.4)", color: "#fff", border: "1px solid rgba(255,255,255,0.2)", 
@@ -91,7 +71,7 @@ export default function HeroSection() {
       </button>
 
       <button 
-        onClick={nextSlide}
+        onClick={(e) => { e.stopPropagation(); nextSlide(); }}
         style={{ 
           position: "absolute", right: "2rem", top: "50%", transform: "translateY(-50%)", zIndex: 20, 
           background: "rgba(0,0,0,0.4)", color: "#fff", border: "1px solid rgba(255,255,255,0.2)", 
@@ -112,7 +92,7 @@ export default function HeroSection() {
         {slides.map((_, idx) => (
           <button
             key={idx}
-            onClick={() => setActiveSlide(idx)}
+            onClick={(e) => { e.stopPropagation(); setActiveSlide(idx); }}
             style={{ 
               width: activeSlide === idx ? "24px" : "8px", 
               height: "8px", 
@@ -152,7 +132,17 @@ export default function HeroSection() {
 
 
                 <h2 className="hero-title" style={{ fontSize: "clamp(1.5rem, 3vw, 2.5rem)", marginBottom: "0.25rem", lineHeight: "1.1" }}>
-                  {slide.title}
+                  {(() => {
+                    const parts = slide.title.split(slide.accentWord);
+                    if (parts.length < 2) return slide.title;
+                    return (
+                      <>
+                        {parts[0]}
+                        <span>{slide.accentWord}</span>
+                        {parts.slice(1).join(slide.accentWord)}
+                      </>
+                    );
+                  })()}
                 </h2>
 
                 <p className="hero-subtitle" style={{ whiteSpace: 'pre-line', fontSize: "0.95rem", marginBottom: "0", maxWidth: "600px" }}>

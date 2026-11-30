@@ -119,9 +119,9 @@ export default function DepartmentGrid() {
                   <Link
                     href={`/departments/${d.id}`}
                     className="btn-dept-explore"
-                    style={{ color: exploreColor }}
+                    style={{}}
                   >
-                    Explore <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
+                    Explore <ArrowRight size={13} style={{ display: "inline-block", marginLeft: "2px", verticalAlign: "middle" }} />
                   </Link>
                 </div>
               </div>

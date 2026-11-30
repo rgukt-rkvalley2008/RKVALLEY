@@ -143,10 +143,10 @@ export default function DeveloperPage() {
                       B. Nagesh
                     </div>
                     <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#334155", lineHeight: 1.45 }}>
-                      B.Tech – Artificial Intelligence & Machine Learning
+                      B.Tech – AI &amp; ML (E1), RGUKT RK Valley
                     </div>
                     <div style={{ fontSize: "0.84rem", color: "#64748b", marginTop: "0.3rem", lineHeight: 1.4 }}>
-                      E1, Campus Software Cell (CSC)
+                      Frontend &amp; Backend Developer · Campus Software Cell (CSC)
                     </div>
                   </div>
                   <div style={{ marginTop: "0.75rem", paddingTop: "0.6rem", borderTop: "1px solid #f1f5f9", fontSize: "0.9rem", display: "flex", flexWrap: "wrap", alignItems: "center" }}>
@@ -177,39 +177,40 @@ export default function DeveloperPage() {
                 gap: "1.25rem",
                 alignItems: "flex-start"
               }}>
-                <div style={{
-                  width: "115px",
-                  height: "135px",
-                  borderRadius: "8px",
-                  border: "1px solid #cbd5e1",
-                  boxShadow: "0 2px 5px rgba(0,0,0,0.06)",
-                  flexShrink: 0,
-                  background: "#f1f5f9",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#94a3b8"
-                }}>
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </div>
+                <ImagePopup 
+                  src="/images/manoj.jpg" 
+                  alt="Manoj Kumar Pasupala" 
+                  width={400} 
+                  containerStyle={{
+                    width: "125px",
+                    height: "165px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    boxShadow: "0 2px 5px rgba(0,0,0,0.06)",
+                    flexShrink: 0,
+                    overflow: "hidden"
+                  }} 
+                />
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "110px" }}>
                   <div>
                     <div style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", color: "var(--primary-maroon)", marginBottom: "0.25rem" }}>
                       Team Member
                     </div>
                     <div style={{ fontSize: "1.2rem", fontWeight: 800, color: "var(--primary-dark)", marginBottom: "0.3rem" }}>
-                      P. Manoj
+                      Manoj Kumar Pasupala
                     </div>
                     <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#334155", lineHeight: 1.45 }}>
-                      Developer
+                      B.Tech – CSE (E1), RGUKT RK Valley
                     </div>
                     <div style={{ fontSize: "0.84rem", color: "#64748b", marginTop: "0.3rem", lineHeight: 1.4 }}>
-                      Campus Software Cell (CSC)
+                      Frontend Developer &amp; UI Designer · Campus Software Cell (CSC)
                     </div>
                   </div>
-                  <div style={{ marginTop: "0.75rem", paddingTop: "0.6rem", borderTop: "1px solid #f1f5f9", fontSize: "0.9rem" }}>
-                    <span style={{ color: "#64748b", marginRight: "0.35rem" }}>Role:</span>
-                    <span style={{ color: "#0052a9", fontWeight: 700 }}>Frontend Developer</span>
+                  <div style={{ marginTop: "0.75rem", paddingTop: "0.6rem", borderTop: "1px solid #f1f5f9", fontSize: "0.9rem", display: "flex", flexWrap: "wrap", alignItems: "center" }}>
+                    <span style={{ color: "#64748b", marginRight: "0.35rem" }}>Email:</span>
+                    <a href="mailto:manojkumarpasupala429@gmail.com" style={{ color: "#0052a9", fontWeight: 700, textDecoration: "underline", wordBreak: "break-all" }}>
+                      manojkumarpasupala429@gmail.com
+                    </a>
                   </div>
                 </div>
               </div>
@@ -225,21 +226,20 @@ export default function DeveloperPage() {
                 gap: "1.25rem",
                 alignItems: "flex-start"
               }}>
-                <div style={{
-                  width: "115px",
-                  height: "135px",
-                  borderRadius: "8px",
-                  border: "1px solid #cbd5e1",
-                  boxShadow: "0 2px 5px rgba(0,0,0,0.06)",
-                  flexShrink: 0,
-                  background: "#f1f5f9",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#94a3b8"
-                }}>
-                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                </div>
+                <ImagePopup 
+                  src="/images/bharath.jpg" 
+                  alt="C Bharath" 
+                  width={400} 
+                  containerStyle={{
+                    width: "125px",
+                    height: "165px",
+                    borderRadius: "8px",
+                    border: "1px solid #cbd5e1",
+                    boxShadow: "0 2px 5px rgba(0,0,0,0.06)",
+                    flexShrink: 0,
+                    overflow: "hidden"
+                  }} 
+                />
                 <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "110px" }}>
                   <div>
                     <div style={{ fontSize: "0.75rem", fontWeight: 700, textTransform: "uppercase", color: "var(--primary-maroon)", marginBottom: "0.25rem" }}>
@@ -249,15 +249,17 @@ export default function DeveloperPage() {
                       C. Bharath
                     </div>
                     <div style={{ fontSize: "0.88rem", fontWeight: 600, color: "#334155", lineHeight: 1.45 }}>
-                      Developer
+                      B.Tech – CSE (AIML) (E1), RGUKT RK Valley
                     </div>
                     <div style={{ fontSize: "0.84rem", color: "#64748b", marginTop: "0.3rem", lineHeight: 1.4 }}>
-                      Campus Software Cell (CSC)
+                      Frontend Developer &amp; UI Designer · Campus Software Cell (CSC)
                     </div>
                   </div>
-                  <div style={{ marginTop: "0.75rem", paddingTop: "0.6rem", borderTop: "1px solid #f1f5f9", fontSize: "0.9rem" }}>
-                    <span style={{ color: "#64748b", marginRight: "0.35rem" }}>Role:</span>
-                    <span style={{ color: "#0052a9", fontWeight: 700 }}>Backend Developer</span>
+                  <div style={{ marginTop: "0.75rem", paddingTop: "0.6rem", borderTop: "1px solid #f1f5f9", fontSize: "0.9rem", display: "flex", flexWrap: "wrap", alignItems: "center" }}>
+                    <span style={{ color: "#64748b", marginRight: "0.35rem" }}>Email:</span>
+                    <a href="mailto:chandurbharath1@gmail.com" style={{ color: "#0052a9", fontWeight: 700, textDecoration: "underline", wordBreak: "break-all" }}>
+                      chandurbharath1@gmail.com
+                    </a>
                   </div>
                 </div>
               </div>

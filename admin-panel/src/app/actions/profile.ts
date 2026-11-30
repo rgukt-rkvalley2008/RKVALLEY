@@ -4,6 +4,8 @@ import { prisma } from "../../../../src/lib/prisma";
 import { revalidatePath } from "next/cache";
 import fs from "fs/promises";
 import path from "path";
+import { requireSession } from "../../lib/session";
+import { hashPassword, verifyPassword } from "../../lib/password";
 
 export interface UserProfileData {
   id: string;
@@ -15,6 +17,15 @@ export interface UserProfileData {
   designation?: string;
   cabin?: string;
   bio?: string;
+}
+
+export interface CustomFacultySection {
+  id: string;
+  title: string;
+  type: "text" | "table";
+  content?: string;
+  columns?: string[];
+  rows?: string[][];
 }
 
 export interface AdminFacultyItem {
@@ -51,6 +62,7 @@ export interface AdminFacultyItem {
   administrativePositions?: string;
   committeeMemberships?: string;
   originalId?: string;
+  customSections?: CustomFacultySection[];
 }
 
 const DEPT_ID_MAP: Record<string, string> = {
@@ -104,7 +116,13 @@ async function ensureFacultyFile(): Promise<AdminFacultyItem[]> {
 
 export async function getUserProfile(email: string): Promise<UserProfileData | null> {
   try {
-    const user = await prisma.orm.public.User.where({ email: email.trim().toLowerCase() }).first();
+    const session = await requireSession();
+    const targetEmail = email.trim().toLowerCase();
+    if (session.role !== "admin" && session.email !== targetEmail) {
+      return null;
+    }
+
+    const user = await prisma.orm.public.User.where({ email: targetEmail }).first();
     if (!user) return null;
     return {
       id: String(user.id),
@@ -125,7 +143,13 @@ export async function updateUserProfile(data: {
   newPassword?: string;
 }): Promise<{ success: boolean; message: string }> {
   try {
-    const user = await prisma.orm.public.User.where({ email: data.email.trim().toLowerCase() }).first();
+    const session = await requireSession();
+    const targetEmail = data.email.trim().toLowerCase();
+    if (session.role !== "admin" && session.email !== targetEmail) {
+      return { success: false, message: "Forbidden: You can only update your own profile." };
+    }
+
+    const user = await prisma.orm.public.User.where({ email: targetEmail }).first();
     if (!user) {
       return { success: false, message: "User not found in system." };
     }
@@ -134,7 +158,9 @@ export async function updateUserProfile(data: {
       if (!data.currentPassword) {
         return { success: false, message: "Please enter your current password to set a new one." };
       }
-      if (user.password !== data.currentPassword) {
+      const { valid } = verifyPassword(data.currentPassword, String(user.password || ""));
+      if (!valid) {
+        console.warn(`[SECURITY] Failed password change attempt for ${targetEmail}`);
         return { success: false, message: "Current password does not match." };
       }
       if (data.newPassword.length < 6) {
@@ -147,7 +173,8 @@ export async function updateUserProfile(data: {
     };
 
     if (data.newPassword) {
-      updatePayload.password = data.newPassword;
+      updatePayload.password = hashPassword(data.newPassword);
+      console.info(`[SECURITY] Password updated for ${targetEmail}`);
     }
 
     await prisma.orm.public.User.where({ id: user.id }).update(updatePayload);
@@ -159,16 +186,51 @@ export async function updateUserProfile(data: {
 }
 
 export async function getFacultyRecords(): Promise<AdminFacultyItem[]> {
-  return await ensureFacultyFile();
+  const session = await requireSession();
+  const records = await ensureFacultyFile();
+  if (session.role === "faculty") {
+    return records.filter(
+      (r) => r.email?.trim().toLowerCase() === session.email
+    );
+  }
+  return records;
 }
 
 export async function saveFacultyRecord(record: Omit<AdminFacultyItem, "id"> & { id?: string }): Promise<{ success: boolean; item: AdminFacultyItem }> {
+  const session = await requireSession();
   const list = await ensureFacultyFile();
   let savedItem: AdminFacultyItem;
 
+  if (session.role === "faculty") {
+    record = { ...record, email: session.email };
+  }
+
   const deptId = record.departmentId || DEPT_ID_MAP[record.department] || "cse";
 
-  if (record.id) {
+  if (session.role === "faculty") {
+    // Prevent IDOR: faculty users can only update the record matching their own authenticated email
+    const idx = list.findIndex(
+      (f) => f.email?.trim().toLowerCase() === session.email
+    );
+    if (idx >= 0) {
+      savedItem = {
+        ...list[idx],
+        ...record,
+        id: list[idx].id,
+        email: session.email,
+        departmentId: deptId,
+      };
+      list[idx] = savedItem;
+    } else {
+      savedItem = {
+        ...record,
+        id: `${deptId}-fac-${Date.now()}`,
+        email: session.email,
+        departmentId: deptId,
+      };
+      list.unshift(savedItem);
+    }
+  } else if (record.id) {
     const idx = list.findIndex(f => f.id === record.id || f.originalId === record.id);
     if (idx >= 0) {
       savedItem = {
@@ -215,6 +277,7 @@ export async function saveFacultyRecord(record: Omit<AdminFacultyItem, "id"> & {
 }
 
 export async function deleteFacultyRecord(id: string): Promise<{ success: boolean }> {
+  await requireSession(["admin"]);
   const list = await ensureFacultyFile();
   const filtered = list.filter(f => f.id !== id && f.originalId !== id);
   const serialized = JSON.stringify(filtered, null, 2);

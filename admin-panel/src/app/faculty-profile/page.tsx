@@ -32,9 +32,11 @@ import {
   getFacultyRecords, 
   saveFacultyRecord, 
   deleteFacultyRecord,
-  type AdminFacultyItem 
+  type AdminFacultyItem,
+  type CustomFacultySection
 } from "../actions/profile";
 import Toast from "@/components/Toast";
+import CustomSectionsBuilder from "@/components/CustomSectionsBuilder";
 
 interface FacultyFormData {
   name: string;
@@ -61,6 +63,7 @@ interface FacultyFormData {
   teachingExperience: string;
   researchExperience: string;
   administrativePositions: string;
+  customSections: CustomFacultySection[];
 }
 
 const INITIAL_FORM: FacultyFormData = {
@@ -87,11 +90,13 @@ const INITIAL_FORM: FacultyFormData = {
   educationDetails: "",
   teachingExperience: "",
   researchExperience: "",
-  administrativePositions: ""
+  administrativePositions: "",
+  customSections: []
 };
 
 export default function FacultyProfilePage() {
-  const { user } = useAuth();
+  const { user, role } = useAuth();
+  const isAdmin = role === "admin";
   const [activeTab, setActiveTab] = useState<"account" | "directory">("directory");
   
   // Account Profile State
@@ -131,10 +136,12 @@ export default function FacultyProfilePage() {
   // Load User and Faculty Data
   useEffect(() => {
     async function loadData() {
+      let loadedName = "";
       if (user?.email) {
         setAccountForm(prev => ({ ...prev, email: user.email }));
         const profile = await getUserProfile(user.email);
         if (profile) {
+          loadedName = profile.name || "";
           setAccountForm(prev => ({
             ...prev,
             name: profile.name || prev.name,
@@ -147,6 +154,25 @@ export default function FacultyProfilePage() {
       try {
         const records = await getFacultyRecords();
         setFacultyList(records);
+
+        if (role === "faculty" && user?.email) {
+          const mine = records.find(
+            (r) => r.email?.trim().toLowerCase() === user.email.trim().toLowerCase()
+          );
+          if (mine) {
+            handleOpenEditFaculty(mine);
+          } else {
+            setEditingFacultyId(null);
+            setFacultyForm({
+              ...INITIAL_FORM,
+              email: user.email,
+              name: loadedName || "Demo Faculty",
+              customSections: []
+            });
+            setIsEditingOnScreen(true);
+          }
+          setActiveTab("directory");
+        }
       } catch (err) {
         console.error("Failed to load faculty records:", err);
       } finally {
@@ -154,7 +180,7 @@ export default function FacultyProfilePage() {
       }
     }
     loadData();
-  }, [user]);
+  }, [user, role]);
 
   // Handle Account Profile Save
   const handleAccountSubmit = async (e: React.FormEvent) => {
@@ -232,7 +258,8 @@ export default function FacultyProfilePage() {
       educationDetails: item.educationDetails || "",
       teachingExperience: item.teachingExperience || "",
       researchExperience: item.researchExperience || "",
-      administrativePositions: item.administrativePositions || ""
+      administrativePositions: item.administrativePositions || "",
+      customSections: Array.isArray(item.customSections) ? item.customSections : []
     });
     setIsEditingOnScreen(true);
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -270,6 +297,7 @@ export default function FacultyProfilePage() {
         researchAreas: researchArray,
         publicationsCount: Number(facultyForm.publicationsCount || 0),
         patentsCount: Number(facultyForm.patentsCount || 0),
+        customSections: facultyForm.customSections,
         id: editingFacultyId || undefined
       });
 
@@ -281,8 +309,13 @@ export default function FacultyProfilePage() {
           "success",
           "Profile Updated Successfully!"
         );
-        setIsEditingOnScreen(false);
-        setEditingFacultyId(null);
+        if (isAdmin) {
+          setIsEditingOnScreen(false);
+          setEditingFacultyId(null);
+        } else {
+          if (res.item?.id) setEditingFacultyId(res.item.id);
+          setIsEditingOnScreen(true);
+        }
         const updated = await getFacultyRecords();
         setFacultyList(updated);
       }
@@ -369,9 +402,13 @@ export default function FacultyProfilePage() {
       {/* Main Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Faculty Directory &amp; Profiles</h1>
+          <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+            {isAdmin ? "Faculty Directory & Profiles" : "My Faculty Profile"}
+          </h1>
           <p className="text-slate-500 text-sm mt-1">
-            Manage institutional faculty records. Updates saved here synchronize immediately with the live RGUKT website.
+            {isAdmin
+              ? "Manage institutional faculty records. Updates saved here synchronize immediately with the live RGUKT website."
+              : "Update your faculty profile details. Changes saved here appear immediately on the live RGUKT website."}
           </p>
         </div>
 
@@ -381,26 +418,28 @@ export default function FacultyProfilePage() {
             type="button"
             onClick={() => {
               setActiveTab("directory");
-              setIsEditingOnScreen(false);
+              setIsEditingOnScreen(!isAdmin);
             }}
             className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === "directory" && !isEditingOnScreen
+              activeTab === "directory" && (isAdmin ? !isEditingOnScreen : true)
                 ? "bg-white text-slate-900 shadow-sm"
                 : "text-slate-700 hover:text-slate-900"
             }`}
           >
             <Users className="w-4 h-4 text-red-700" />
-            <span>Faculty Directory</span>
-            <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">
-              {facultyList.length}
-            </span>
+            <span>{isAdmin ? "Faculty Directory" : "My Faculty Profile"}</span>
+            {isAdmin && (
+              <span className="ml-1 text-xs px-2 py-0.5 rounded-full bg-red-100 text-red-800 font-bold">
+                {facultyList.length}
+              </span>
+            )}
           </button>
 
           <button
             type="button"
             onClick={() => {
               setActiveTab("account");
-              setIsEditingOnScreen(false);
+              if (isAdmin) setIsEditingOnScreen(false);
             }}
             className={`px-5 py-2.5 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 cursor-pointer ${
               activeTab === "account"
@@ -409,7 +448,7 @@ export default function FacultyProfilePage() {
             }`}
           >
             <User className="w-4 h-4 text-slate-500" />
-            <span>My Account Profile</span>
+            <span>{isAdmin ? "My Account Profile" : "Account & Password"}</span>
           </button>
         </div>
       </div>
@@ -422,16 +461,20 @@ export default function FacultyProfilePage() {
           {/* Editor Header Navigation & Quick Actions */}
           <div className="bg-white rounded-2xl p-5 shadow-sm ring-1 ring-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handleCloseEditor}
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4 text-slate-600" />
-                <span>Back to Directory</span>
-              </button>
+              {isAdmin && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleCloseEditor}
+                    className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4 text-slate-600" />
+                    <span>Back to Directory</span>
+                  </button>
 
-              <div className="h-6 w-px bg-slate-200 hidden sm:block" />
+                  <div className="h-6 w-px bg-slate-200 hidden sm:block" />
+                </>
+              )}
 
               <div>
                 <div className="flex items-center gap-2">
@@ -847,6 +890,13 @@ export default function FacultyProfilePage() {
                     </div>
                   </div>
                 </div>
+
+                <CustomSectionsBuilder
+                  sections={facultyForm.customSections}
+                  onChange={(customSections) =>
+                    setFacultyForm((prev) => ({ ...prev, customSections }))
+                  }
+                />
               </div>
             </div>
 
@@ -876,7 +926,7 @@ export default function FacultyProfilePage() {
       {/* ========================================================================= */}
       {/* VIEW 2: FACULTY DIRECTORY GRID (WHEN NOT EDITING) */}
       {/* ========================================================================= */}
-      {activeTab === "directory" && !isEditingOnScreen && (
+      {isAdmin && activeTab === "directory" && !isEditingOnScreen && (
         <div className="space-y-6">
           {/* Controls Bar: Search, Department Filter, and Add Button */}
           <div className="bg-white rounded-2xl p-4 sm:p-5 shadow-sm ring-1 ring-slate-200/80 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">

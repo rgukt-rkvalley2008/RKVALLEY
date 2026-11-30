@@ -1,9 +1,18 @@
 "use client";
 
 import React from "react";
+import type { CustomFacultySection } from "@/data/facultyData";
 
 interface FacultyProfileClientProps {
   initialFaculty: any;
+}
+
+function sanitizeHtml(html: string): string {
+  return html
+    .replace(/<(script|iframe|object|embed|style|form|svg|math)[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(script|iframe|object|embed|meta|link|base|svg|math)[^>]*\/?>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/(?:javascript|vbscript|data\s*:\s*text\/html)\s*:/gi, "");
 }
 
 export default function FacultyProfileClient({ initialFaculty }: FacultyProfileClientProps) {
@@ -17,7 +26,7 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
     return (
       <ul style={{ paddingLeft: "1.5rem", margin: 0, fontSize: "1rem", color: "#475569", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
         {lines.map((line, idx) => (
-          <li key={idx} dangerouslySetInnerHTML={{ __html: line.trim() }} />
+          <li key={idx}>{line.trim()}</li>
         ))}
       </ul>
     );
@@ -91,7 +100,7 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
             lineHeight: 1.6,
             fontSize: "0.95rem"
           }}
-          dangerouslySetInnerHTML={{ __html: profile.extendedBioHtml }} 
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(profile.extendedBioHtml) }} 
         />
       )}
       
@@ -108,6 +117,63 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
       {/* Administration */}
       {renderSection("Administrative Positions Held", profile.administrativePositions)}
       {renderSection("Committee Memberships", profile.committeeMemberships)}
+
+      {/* Custom Sections & Tables */}
+      {Array.isArray(profile.customSections) &&
+        (profile.customSections as CustomFacultySection[]).map((section: CustomFacultySection) => {
+          if (section.type === "table") {
+            const cols: string[] = section.columns || [];
+            const rows: string[][] = section.rows || [];
+            if (cols.length === 0 && rows.length === 0) return null;
+            return (
+              <div key={section.id} style={{ marginTop: "2rem" }}>
+                {section.title?.trim() && (
+                  <h3 style={{ color: "var(--primary-dark)", fontSize: "1.15rem", marginBottom: "0.75rem", fontWeight: 700 }}>
+                    {section.title}
+                  </h3>
+                )}
+                <div style={{ overflowX: "auto", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
+                  <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.9rem", textAlign: "left" }}>
+                    <thead>
+                      <tr style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
+                        {cols.map((col, cIdx) => (
+                          <th
+                            key={cIdx}
+                            style={{
+                              padding: "0.75rem 1rem",
+                              fontWeight: 700,
+                              color: "var(--primary-dark)",
+                              whiteSpace: "nowrap"
+                            }}
+                          >
+                            {col}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row, rIdx) => (
+                        <tr key={rIdx} style={{ borderTop: rIdx > 0 ? "1px solid #f1f5f9" : "none" }}>
+                          {cols.map((_, cIdx) => (
+                            <td key={cIdx} style={{ padding: "0.7rem 1rem", color: "#334155", verticalAlign: "top" }}>
+                              {row[cIdx] || ""}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <React.Fragment key={section.id}>
+              {renderSection(section.title || "Additional Information", section.content || "")}
+            </React.Fragment>
+          );
+        })}
 
     </>
   );

@@ -78,28 +78,13 @@ export default function ImportantNews() {
     <section aria-label="Important News" style={{ padding: "2rem 0", background: "var(--surface-bg, #f8fafc)" }}>
       <div className="container">
         
-        <div style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: "1rem",
-          flexWrap: "wrap",
-          marginBottom: "1rem"
-        }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-            <span style={{ 
-              background: "var(--primary-maroon)", 
-              color: "white", 
-              padding: "0.25rem 0.75rem", 
-              borderRadius: "4px",
-              fontSize: "0.8rem",
-              fontWeight: 700,
-              letterSpacing: "0.05em",
-              textTransform: "uppercase"
-            }}>
-              Urgent
-            </span>
-            <h4 style={{ margin: 0, fontSize: "1.1rem", fontWeight: 700, color: "var(--primary-maroon)" }}>Important News</h4>
+        <div className="section-header">
+          <div>
+            <span className="section-tag">Campus Updates</span>
+            <h3 className="section-title">Important News</h3>
+            <p className="section-subtitle">
+              Latest official announcements, campus updates, and priority news highlights.
+            </p>
           </div>
 
           {totalNewsCount > 5 && (
@@ -107,14 +92,14 @@ export default function ImportantNews() {
               href="/news"
               className="btn btn-primary"
               style={{
-                fontSize: "0.82rem",
-                padding: "0.45rem 1rem",
+                fontSize: "0.85rem",
+                padding: "0.55rem 1.25rem",
                 display: "inline-flex",
                 alignItems: "center",
                 gap: "0.35rem"
               }}
             >
-              View All <ArrowRight size={15} />
+              View All <ArrowRight size={16} />
             </Link>
           )}
         </div>

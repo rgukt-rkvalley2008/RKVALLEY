@@ -2,7 +2,11 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { verifyUserLogin } from "../app/actions/auth";
+import {
+  verifyUserLogin,
+  getCurrentSession,
+  logoutSession,
+} from "../app/actions/auth";
 
 export type UserRole = "admin" | "faculty" | null;
 
@@ -14,8 +18,8 @@ interface AuthContextType {
   user: AuthUser | null;
   role: UserRole;
   loading: boolean;
-  login: (email: string, password?: string) => Promise<void>;
-  logout: () => void;
+  login: (email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -23,7 +27,7 @@ const AuthContext = createContext<AuthContextType>({
   role: null,
   loading: true,
   login: async () => {},
-  logout: () => {},
+  logout: async () => {},
 });
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -34,40 +38,41 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   useEffect(() => {
     const initAuth = async () => {
-      const storedEmail = localStorage.getItem("rgukt_admin_email");
-      if (storedEmail) {
-        try {
-          const result = await verifyUserLogin(storedEmail);
-          if (result.success) {
-            setUser({ email: storedEmail });
-            setRole((result.role?.toLowerCase() as UserRole) || "faculty");
-          } else {
-            localStorage.removeItem("rgukt_admin_email");
-          }
-        } catch (error) {
-          console.error("Error fetching user role:", error);
+      try {
+        const session = await getCurrentSession();
+        if (session) {
+          setUser({ email: session.email });
+          setRole(session.role);
+        } else {
+          setUser(null);
+          setRole(null);
         }
+      } catch (error) {
+        console.error("Error verifying session:", error);
+        setUser(null);
+        setRole(null);
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     };
 
     initAuth();
   }, []);
 
-  const login = async (email: string, password?: string) => {
+  const login = async (email: string, password: string) => {
     const result = await verifyUserLogin(email, password);
-    
-    if (result.success) {
-      localStorage.setItem("rgukt_admin_email", email.trim().toLowerCase());
-      setUser({ email: email.trim().toLowerCase() });
-      setRole((result.role?.toLowerCase() as UserRole) || "faculty");
+
+    if (result.success && result.role) {
+      const normalizedEmail = email.trim().toLowerCase();
+      setUser({ email: normalizedEmail });
+      setRole(result.role as UserRole);
     } else {
-      throw new Error(result.error);
+      throw new Error(result.error || "Invalid credentials.");
     }
   };
 
-  const logout = () => {
-    localStorage.removeItem("rgukt_admin_email");
+  const logout = async () => {
+    await logoutSession();
     setUser(null);
     setRole(null);
     router.push("/login");

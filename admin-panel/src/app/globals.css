@@ -93,3 +93,25 @@ body {
 .animate-toast-progress {
   animation: progressShrink 3s linear forwards;
 }
+
+/* Hide scrollbar everywhere while preserving scrollability */
+*,
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Ensure interactive buttons and links show pointer cursor */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

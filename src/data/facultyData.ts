@@ -1,6 +1,15 @@
 import { Department } from "@/data/rguktData";
 import staticFacultyRecords from "./faculty_records.json";
 
+export interface CustomFacultySection {
+  id: string;
+  title: string;
+  type: "text" | "table";
+  content?: string;
+  columns?: string[];
+  rows?: string[][];
+}
+
 export interface FacultyProfile {
   id: string;
   name: string;
@@ -36,6 +45,7 @@ export interface FacultyProfile {
   originalId?: string;
   departmentId?: string;
   department?: string;
+  customSections?: CustomFacultySection[];
 }
 
 function getLiveDiskRecords(): FacultyProfile[] | null {

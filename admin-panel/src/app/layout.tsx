@@ -4,7 +4,7 @@ import { AuthProvider } from "@/contexts/AuthContext";
 import AppLayoutContent from "@/components/AppLayoutContent";
 
 export const metadata: Metadata = {
-  title: "RGUKT Admin Portal",
+  title: "Admin & Faculty Portal",
   description: "Secure management portal for RGUKT RK Valley.",
 };
 

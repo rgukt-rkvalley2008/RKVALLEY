@@ -133,8 +133,9 @@ export default function AllNewsPage() {
             }}
           >
             {isLoading ? (
-              <div style={{ padding: "3rem 0", textAlign: "center", color: "var(--text-muted)" }}>
-                Loading news archive...
+              <div className="spinning-loader-wrap" role="status" aria-live="polite">
+                <div className="spinning-loader" aria-hidden="true" />
+                <span style={{ fontSize: "0.95rem", fontWeight: 500 }}>Loading news archive...</span>
               </div>
             ) : filtered.length === 0 ? (
               <div className="nw-wrap" role="status" aria-live="polite">
