@@ -147,7 +147,6 @@ export default function StickyNavbar() {
                     <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
                     <li><a href="https://www.rguktrkv.ac.in/pdfdoc/AnnualReport.pdf" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Annual Report</a></li>
                     <li><a href="https://convo6.rgukt.in/" target="_blank" rel="noopener noreferrer" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Convocation</a></li>
-                    <li><a href="#" className="dropdown-link" onClick={(e) => { e.preventDefault(); setToastMessage("This page will be updated shortly!"); setTimeout(() => setToastMessage(null), 3500); setPinnedDropdown(null); }}>Ombudsperson</a></li>
                   </ul>
                 </div>
                 <div>
@@ -160,6 +159,110 @@ export default function StickyNavbar() {
                     <li><a href="https://www.rguktrkv.ac.in/pdfdoc/NAD_ABCCell.pdf" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>UGC-NAD/ABC Cell</a></li>
                     <li><Link href="/institute/aicte" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>AICTE Mandatory Disclosure</Link></li>
                   </ul>
+                </div>
+              </div>
+            </li>
+
+            {/* Administration */}
+            <li 
+              className={`nav-item ${isActive("/administration") ? "active" : ""} ${pinnedDropdown === "administration" ? "pinned" : ""}`}
+              onMouseEnter={() => setPinnedDropdown(null)}
+            >
+              <Link href="/administration" className="nav-link" onClick={(e) => handleDropdownClick(e, "administration")}>
+                Administration
+                <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </Link>
+              <div className="dropdown-menu" style={{ overflow: "visible" }}>
+                <div
+                  className="nested-dropdown-container"
+                  onMouseEnter={(e) => {
+                    const menu = e.currentTarget.querySelector(".nested-menu-content") as HTMLElement;
+                    if (menu) menu.style.display = "block";
+                  }}
+                  onMouseLeave={(e) => {
+                    const menu = e.currentTarget.querySelector(".nested-menu-content") as HTMLElement;
+                    if (menu) menu.style.display = "none";
+                  }}
+                >
+                  <Link href="/administration" className="dropdown-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }} onClick={(e) => e.preventDefault()}>
+                    Boards &amp; Councils
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </Link>
+                  <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, display: "none", paddingLeft: "18px", zIndex: 100 }}>
+                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0", minWidth: "260px", gridTemplateColumns: "1fr" }}>
+                      <div>
+                        <div className="mega-column-title">Boards &amp; Councils</div>
+                        <ul className="mega-menu-list">
+                          <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
+                          <li><Link href="/academics/academic-council-meetings" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Academic Council</Link></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className="nested-dropdown-container"
+                  onMouseEnter={(e) => {
+                    const menu = e.currentTarget.querySelector(".nested-menu-content") as HTMLElement;
+                    if (menu) menu.style.display = "block";
+                  }}
+                  onMouseLeave={(e) => {
+                    const menu = e.currentTarget.querySelector(".nested-menu-content") as HTMLElement;
+                    if (menu) menu.style.display = "none";
+                  }}
+                >
+                  <Link href="/administration" className="dropdown-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }} onClick={(e) => e.preventDefault()}>
+                    University Leadership
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </Link>
+                  <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, display: "none", paddingLeft: "18px", zIndex: 100 }}>
+                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0", minWidth: "260px", gridTemplateColumns: "1fr" }}>
+                      <div>
+                        <div className="mega-column-title">University Leadership</div>
+                        <ul className="mega-menu-list">
+                          <li><Link href="/leadership/chancellor" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chancellor</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Vice Chancellor</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Registrar</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director(s)</Link></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className="nested-dropdown-container"
+                  onMouseEnter={(e) => {
+                    const menu = e.currentTarget.querySelector(".nested-menu-content") as HTMLElement;
+                    if (menu) menu.style.display = "block";
+                  }}
+                  onMouseLeave={(e) => {
+                    const menu = e.currentTarget.querySelector(".nested-menu-content") as HTMLElement;
+                    if (menu) menu.style.display = "none";
+                  }}
+                >
+                  <Link href="/administration" className="dropdown-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }} onClick={(e) => e.preventDefault()}>
+                    Deans
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </Link>
+                  <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, display: "none", paddingLeft: "18px", zIndex: 100 }}>
+                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0", minWidth: "260px", gridTemplateColumns: "1fr" }}>
+                      <div>
+                        <div className="mega-column-title">Deans</div>
+                        <ul className="mega-menu-list">
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chief Administrative Officer</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Academics</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean R &amp; D</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean IQAC</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Evaluation</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean EITP</Link></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </li>
@@ -251,30 +354,11 @@ export default function StickyNavbar() {
                 <Link href="/academics/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Examinations
                 </Link>
+                <Link href="/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
+                  Examination Circulars
+                </Link>
               </div>
             </li>
-
-            {/* Administration */}
-            <li 
-              className={`nav-item ${isActive("/administration") ? "active" : ""} ${pinnedDropdown === "administration" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
-            >
-              <Link href="/administration" className="nav-link" onClick={(e) => handleDropdownClick(e, "administration")}>
-                Administration
-                <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </Link>
-              <div className="dropdown-menu">
-                <Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Central Administration</Link>
-                <Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Administration</Link>
-                <Link href="/administration/coe" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Controller of Examinations</Link>
-                <Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Sports Board</Link>
-                <Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication Directory</Link>
-              </div>
-            </li>
-
-
 
             {/* Admissions */}
             <li className={`nav-item ${isActive("/admissions") ? "active" : ""}`}>
@@ -303,11 +387,6 @@ export default function StickyNavbar() {
                 <Link href="/students#alumni-association" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Alumni Association</Link>
                 <a href="http://alumni.rguktrkv.ac.in/" target="_blank" rel="noopener noreferrer" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Alumni Portal</a>
               </div>
-            </li>
-
-            {/* Examinations */}
-            <li className={`nav-item ${isActive("/examinations") ? "active" : ""}`}>
-              <Link href="/examinations" className="nav-link" onClick={() => setPinnedDropdown(null)}>Examinations</Link>
             </li>
 
             {/* Placements */}
@@ -348,15 +427,14 @@ export default function StickyNavbar() {
               onMouseEnter={() => setPinnedDropdown(null)}
             >
               <Link href="/tenders" className="nav-link" onClick={(e) => handleDropdownClick(e, "tenders")}>
-                Tenders & Jobs
+                Tenders
                 <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </Link>
               <div className="dropdown-menu">
                 <Link href="/tenders" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>E-Tenders & Bidding</Link>
-                <Link href="/careers" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Faculty & Staff Recruitment</Link>
-                <Link href="/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Examination Circulars</Link>
+                <Link href="/careers" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Careers</Link>
               </div>
             </li>
 
