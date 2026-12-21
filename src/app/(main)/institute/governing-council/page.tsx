@@ -187,7 +187,7 @@ export default function GoverningCouncilPage() {
                   <img
                     src={member.image}
                     alt={member.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? member.objectPosition : "top center" }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? (member as { objectPosition: string }).objectPosition : "top center" }}
                   />
                 </div>
                 <div style={{ padding: "1rem 1.1rem 1.15rem", textAlign: "center", borderTop: "3px solid var(--primary-maroon)", background: "#ffffff", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -232,7 +232,7 @@ export default function GoverningCouncilPage() {
                   <img
                     src={member.image}
                     alt={member.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? member.objectPosition : "top center" }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? (member as { objectPosition: string }).objectPosition : "top center" }}
                   />
                 </div>
                 <div style={{ padding: "1rem 1.1rem 1.15rem", textAlign: "center", borderTop: "3px solid var(--primary-maroon)", background: "#ffffff", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -276,7 +276,7 @@ export default function GoverningCouncilPage() {
                   <img
                     src={member.image}
                     alt={member.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? member.objectPosition : "top center" }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? (member as { objectPosition: string }).objectPosition : "top center" }}
                   />
                 </div>
                 <div style={{ padding: "1rem 1.1rem 1.15rem", textAlign: "center", borderTop: "3px solid var(--primary-maroon)", background: "#ffffff", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -319,7 +319,7 @@ export default function GoverningCouncilPage() {
                   <img
                     src={member.image}
                     alt={member.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? member.objectPosition : "top center" }}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "objectPosition" in member ? (member as { objectPosition: string }).objectPosition : "top center" }}
                   />
                 </div>
                 <div style={{ padding: "1rem 1.1rem 1.15rem", textAlign: "center", borderTop: "3px solid var(--primary-maroon)", background: "#ffffff", flex: 1, display: "flex", alignItems: "center", justifyContent: "center" }}>
