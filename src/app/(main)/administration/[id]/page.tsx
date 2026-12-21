@@ -17,7 +17,6 @@ export function generateStaticParams() {
     { id: 'dosw' },
     { id: 'coe' },
     { id: 'cao' },
-    { id: 'dean-academics' },
   ];
 }
 
@@ -34,9 +33,7 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
             ? "Students' Welfare"
             : id === 'cao'
               ? "Chief Administrative Officer"
-              : id === 'dean-academics'
-                ? "Dean Academics"
-                : "University Administration & Leadership"
+              : "University Administration & Leadership"
         }
         category="Administration"
       />
@@ -216,74 +213,6 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                       Inter-Campus Operational Oversight: Liaises with Campus Administrative Officers (AOs) to ensure seamless day-to-day administrative functioning, procurement, campus security, transport, and facility management.
                     </li>
                   </ul>
-                </div>
-              </div>
-            ) : id === 'dean-academics' ? (
-              <div style={{ marginBottom: "3rem", marginTop: "1rem" }}>
-                <div style={{ marginBottom: "1.75rem", borderBottom: "1px solid #e2e8f0", paddingBottom: "0.75rem" }}>
-                  <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.75rem", fontWeight: 700, margin: 0 }}>
-                    Dean Academics
-                  </h2>
-                </div>
-
-                <div style={{ display: "flex", flexWrap: "wrap", gap: "2rem", alignItems: "flex-start" }}>
-                  {/* Left: Portrait with caption */}
-                  <div style={{ flex: "0 0 320px", maxWidth: "100%", display: "flex", flexDirection: "column", alignItems: "center" }}>
-                    <ImagePopup
-                      src="/images/leadership/dean-academics.jpg"
-                      alt="Dr. S. Mahaboob Jilani - Dean Academics"
-                      width={600}
-                      containerStyle={{
-                        width: "100%",
-                        height: "auto",
-                        borderRadius: "10px",
-                        overflow: "hidden",
-                        border: "3px solid #b91c1c",
-                        boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-                      }}
-                      imageStyle={{ height: "auto", objectFit: "cover" }}
-                    />
-                    <p style={{ marginTop: "0.75rem", marginBottom: 0, fontWeight: 700, fontSize: "1.05rem", color: "#0f172a", textAlign: "center" }}>
-                      Dr. S. Mahaboob Jilani
-                    </p>
-                  </div>
-
-                  {/* Right: Details Card */}
-                  <div
-                    style={{
-                      flex: "1 1 320px",
-                      background: "#fff",
-                      border: "1px solid #e2e8f0",
-                      borderRadius: "12px",
-                      padding: "2rem 2.25rem",
-                      boxShadow: "0 2px 10px rgba(0,0,0,0.03)",
-                    }}
-                  >
-                    <h3 style={{ color: "#0f172a", fontSize: "1.75rem", fontWeight: 700, margin: "0 0 0.4rem 0", lineHeight: 1.25 }}>
-                      Dr. S. Mahaboob Jilani
-                    </h3>
-                    <div style={{ color: "var(--primary-maroon)", fontSize: "1.05rem", fontWeight: 600, marginBottom: "0.25rem" }}>
-                      Assistant Professor
-                    </div>
-
-                    <hr style={{ border: "none", borderTop: "1px solid #e2e8f0", margin: "1.25rem 0" }} />
-
-                    <div style={{ display: "grid", gridTemplateColumns: "auto auto 1fr", columnGap: "0.75rem", rowGap: "0.85rem", fontSize: "0.98rem", lineHeight: 1.6, color: "#334155" }}>
-                      <strong style={{ color: "#0f172a" }}>Education</strong>
-                      <span style={{ color: "#0f172a", fontWeight: 600 }}>:</span>
-                      <span>M. Tech., Ph.D. (IIT Kharagpur)</span>
-
-                      <strong style={{ color: "#0f172a" }}>Department</strong>
-                      <span style={{ color: "#0f172a", fontWeight: 600 }}>:</span>
-                      <span>Metallurgical and Materials Engineering</span>
-
-                      <strong style={{ color: "#0f172a" }}>Email</strong>
-                      <span style={{ color: "#0f172a", fontWeight: 600 }}>:</span>
-                      <a href="mailto:smjilani@rguktrkv.ac.in" style={{ color: "var(--primary-maroon)", textDecoration: "none" }}>
-                        smjilani@rguktrkv.ac.in
-                      </a>
-                    </div>
-                  </div>
                 </div>
               </div>
             ) : leader && id === 'coe' ? (

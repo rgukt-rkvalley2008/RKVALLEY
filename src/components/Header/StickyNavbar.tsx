@@ -225,9 +225,9 @@ export default function StickyNavbar() {
                           <li><Link href="/administration/cao" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chief Administrative Officer</Link></li>
                           <li><Link href="/administration/dean-academics" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Academics</Link></li>
                           <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean R &amp; D</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean IQAC</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Evaluation</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean EITP</Link></li>
+                          <li><Link href="/administration/dean-iqac" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean IQAC</Link></li>
+                          <li><Link href="/administration/dean-evaluation" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Evaluation</Link></li>
+                          <li><Link href="/administration/dean-eitp" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean EITP</Link></li>
                         </ul>
                       </div>
                     </div>
