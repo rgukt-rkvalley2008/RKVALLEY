@@ -1740,6 +1740,7 @@ button {
   inset: 0;
   background-size: cover;
   background-position: center;
+  filter: brightness(1.08);
 }
 
 .hero-bg-slide.slide-1 {
@@ -1747,18 +1748,26 @@ button {
 }
 
 .hero-bg-slide.slide-2 {
-  background-image: url('/images/44.jpg');
+  background-image: url('/images/devfest-2026-1.jpg');
 }
 
 .hero-bg-slide.slide-3 {
-  background-image: url('/images/raja.png');
+  background-image: url('/images/devfest-2026-2.jpg');
+}
+
+.hero-bg-slide.slide-4 {
+  background-image: url('/images/gate-orientation-2027.jpg');
+}
+
+.hero-bg-slide.slide-5 {
+  background-image: url('/images/upsc-awareness.jpg');
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.65) 0%, rgba(15, 23, 42, 0.85) 100%);
+  background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.68) 100%);
 }
 
 .hero-content {

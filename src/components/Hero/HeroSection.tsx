@@ -116,8 +116,8 @@ export default function HeroSection() {
                 style={{
                   gridArea: '1 / 1',
                   maxWidth: '820px',
-                  marginLeft: '0',
-                  textAlign: 'left',
+                  marginLeft: slide.slug === 'upsc-awareness-program' ? 'auto' : '0',
+                  textAlign: slide.slug === 'upsc-awareness-program' ? 'right' : 'left',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'flex-start',

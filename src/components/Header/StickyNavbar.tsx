@@ -215,18 +215,22 @@ export default function StickyNavbar() {
                   }}
                 >
                   <Link href="/administration" className="dropdown-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }} onClick={(e) => e.preventDefault()}>
-                    University Leadership
+                    Central Administration
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                   </Link>
                   <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, display: "none", paddingLeft: "18px", zIndex: 100 }}>
                     <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0", minWidth: "260px", gridTemplateColumns: "1fr" }}>
                       <div>
-                        <div className="mega-column-title">University Leadership</div>
+                        <div className="mega-column-title">Central Administration</div>
                         <ul className="mega-menu-list">
-                          <li><Link href="/leadership/chancellor" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chancellor</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Vice Chancellor</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Registrar</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director(s)</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Academics</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Administrative Officer</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean Students welfare</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Finance Officer</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Head Of Departments</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Coordinators of various Departments</Link></li>
+                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication director</Link></li>
                         </ul>
                       </div>
                     </div>
