@@ -83,7 +83,24 @@ To avoid merge conflicts when multiple people edit UI files simultaneously:
    git commit -m "ui: <short description>"
    git push rkvalley ui/<your-feature>
    ```
-4. **Coordinate on shared files**: `src/app/globals.css`, `src/components/Header/StickyNavbar.tsx`, and `src/components/Hero/HeroSection.tsx` are frequently edited—announce in team chat before making large changes to them.
+4. **Pulling changes from other developers**
+   - Fetch and pull the latest `main` into your current branch:
+     ```powershell
+     git pull rkvalley main
+     ```
+   - Or pull another developer's branch directly to test/merge their work:
+     ```powershell
+     git fetch rkvalley
+     git checkout ui/<their-feature>
+     git pull rkvalley ui/<their-feature>
+     ```
+5. **Pushing your changes**
+   - Always pull `main` first (`git pull rkvalley main`), resolve any conflicts if prompted, then push:
+     ```powershell
+     git push rkvalley ui/<your-feature>
+     ```
+   - *(If pushing directly to `main` after merging: `git push rkvalley main`)*
+6. **Coordinate on shared files**: `src/app/globals.css`, `src/components/Header/StickyNavbar.tsx`, and `src/components/Hero/HeroSection.tsx` are frequently edited—announce in team chat before making large changes to them.
 
 ---
 
