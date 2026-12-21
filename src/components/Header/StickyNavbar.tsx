@@ -199,10 +199,10 @@ export default function StickyNavbar() {
                       <div>
                         <div className="mega-column-title">University Leadership</div>
                         <ul className="mega-menu-list">
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chancellor</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Vice Chancellor</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Registrar</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director(s)</Link></li>
+                          <li><Link href="/administration/chancellor" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Chancellor</Link></li>
+                          <li><Link href="/administration/vice-chancellor" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Vice Chancellor</Link></li>
+                          <li><Link href="/administration/registrar" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Registrar</Link></li>
+                          <li><Link href="/administration/directors" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director(s)</Link></li>
                         </ul>
                       </div>
                       <div>
