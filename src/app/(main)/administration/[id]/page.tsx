@@ -27,8 +27,8 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
       <Breadcrumb title={id === 'dosw' ? "Students' Welfare" : "University Administration & Leadership"} category="Administration" />
 
       <div className="container">
-        <div className="page-content-layout">
-          {id === 'dosw' ? (
+        <div className="page-content-layout" style={id !== 'dosw' ? { gridTemplateColumns: "1fr" } : undefined}>
+          {id === 'dosw' && (
             <aside className="page-sidebar" aria-label="Section Navigation">
               <h4 className="sidebar-menu-title">Students' Welfare</h4>
               <ul className="sidebar-nav-list">
@@ -57,18 +57,6 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                     )}
                   </li>
                 ))}
-              </ul>
-            </aside>
-          ) : (
-            <aside className="page-sidebar" aria-label="Section Navigation">
-              <h4 className="sidebar-menu-title">Central Administration</h4>
-              <ul className="sidebar-nav-list">
-                <li><Link href="/administration/director" className={`sidebar-link ${id === 'director' ? 'active' : ''}`}>Director</Link></li>
-                <li><Link href="/administration/ao" className={`sidebar-link ${id === 'ao' ? 'active' : ''}`}>Administrative Officer</Link></li>
-                <li><Link href="/administration/fo" className={`sidebar-link ${id === 'fo' ? 'active' : ''}`}>Finance Officer</Link></li>
-                <li><Link href="/administration/establishment" className={`sidebar-link ${id === 'establishment' ? 'active' : ''}`}>Establishment Section</Link></li>
-                <li><Link href="/administration/doa" className={`sidebar-link ${id === 'doa' ? 'active' : ''}`}>Dean of Academics</Link></li>
-                <li><Link href="/administration/dosw" className={`sidebar-link ${id === 'dosw' ? 'active' : ''}`}>Dean of Students Welfare</Link></li>
               </ul>
             </aside>
           )}
