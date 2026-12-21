@@ -3,6 +3,7 @@ import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
 import PlaceholderLink from "@/components/Common/PlaceholderLink";
 import ImagePopup from "@/components/Common/ImagePopup";
+import RkvDirectorSlider from "@/components/Leadership/RkvDirectorSlider";
 import { Users } from "lucide-react";
 import { RGUKT_DATA } from "@/data/rguktData";
 
@@ -488,21 +489,35 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
 
                     <div style={{ display: "block" }}>
                       <div style={{ float: "right", marginLeft: "2rem", marginBottom: "1rem", width: "250px", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-                        <ImagePopup 
-                          src={leader.image} 
-                          alt={leader.name} 
-                          width={450}
-                          containerStyle={{ width: "100%", height: "auto", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.1)", marginBottom: "1rem" }}
-                          imageStyle={{ borderRadius: "12px" }}
-                        />
+                        {id === 'director' ? (
+                          <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 4.8", borderRadius: "12px", overflow: "hidden", boxShadow: "0 4px 15px rgba(0,0,0,0.1)", marginBottom: "1rem" }}>
+                            <RkvDirectorSlider />
+                          </div>
+                        ) : (
+                          <ImagePopup 
+                            src={leader.image} 
+                            alt={leader.name} 
+                            width={450}
+                            containerStyle={{ width: "100%", height: "auto", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.1)", marginBottom: "1rem" }}
+                            imageStyle={{ borderRadius: "12px" }}
+                          />
+                        )}
                         {leader.extendedProfile?.link && leader.extendedProfile.link.endsWith('.pdf') && (
-                          <a href={leader.extendedProfile.link} data-pdf-title={`${leader.name} - Profile Document`} target="_blank" rel="noreferrer" style={{ color: "var(--accent-royal)", fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", marginTop: "0.5rem" }}>
+                          <a href={leader.extendedProfile.link} data-pdf-title={`${leader.name} - Profile Document`} target="_blank" rel="noreferrer" className="director-profile-btn" style={{ marginTop: "0.25rem" }}>
                             Click here to know more
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <line x1="5" y1="12" x2="19" y2="12" />
+                              <polyline points="12 5 19 12 12 19" />
+                            </svg>
                           </a>
                         )}
                         {leader.extendedProfile?.link && !leader.extendedProfile.link.endsWith('.pdf') && (
-                          <a href={leader.extendedProfile.link} target="_blank" rel="noreferrer" style={{ color: "var(--accent-royal)", fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", marginTop: "0.5rem" }}>
+                          <a href={leader.extendedProfile.link} target="_blank" rel="noreferrer" className="director-profile-btn" style={{ marginTop: "0.25rem" }}>
                             Click here to know more
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <line x1="5" y1="12" x2="19" y2="12" />
+                              <polyline points="12 5 19 12 12 19" />
+                            </svg>
                           </a>
                         )}
                       </div>

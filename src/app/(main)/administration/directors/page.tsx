@@ -1,5 +1,7 @@
 import React from "react";
+import Link from "next/link";
 import Breadcrumb from "@/components/Common/Breadcrumb";
+import RkvDirectorSlider from "@/components/Leadership/RkvDirectorSlider";
 
 const CAMPUS_DIRECTORS = [
   {
@@ -8,8 +10,8 @@ const CAMPUS_DIRECTORS = [
     designation: "Director (Incharge), RGUKT Nuzvid",
     email: "director@rguktn.ac.in",
     phone: "+91-8656-235147",
-    website: "https://rguktn.ac.in/",
-    image: "/images/governing-council/GR.jpg",
+    website: "https://rguktn.ac.in/administration/director/",
+    image: "/images/leadership/director-nuzvid.jpg",
     objectPosition: "top center",
   },
   {
@@ -18,8 +20,10 @@ const CAMPUS_DIRECTORS = [
     designation: "Director, RGUKT RK Valley",
     email: "director@rguktrkv.ac.in",
     phone: "+91-8588-283603",
-    website: "https://rguktrkv.ac.in/",
-    image: "/images/governing-council/GVijayprakash.jpg",
+    website: "/administration/director",
+    isInternal: true,
+    buttonLabel: "View Profile →",
+    image: "/images/leadership/director-rkvalley.jpg",
     objectPosition: "top center",
   },
   {
@@ -28,9 +32,9 @@ const CAMPUS_DIRECTORS = [
     designation: "Director (Incharge), RGUKT Ongole",
     email: "director@rguktong.ac.in",
     phone: "+91-8592-223133",
-    website: "https://rguktong.ac.in/",
-    image: "/images/leadership/amarendra-kumar-sandra.jpg",
-    objectPosition: "center 75%",
+    website: "https://rguktong.ac.in/instituteinfo.php?data=director",
+    image: "/images/leadership/director-ongole.jpg",
+    objectPosition: "top center",
   },
   {
     campus: "Srikakulam",
@@ -38,7 +42,7 @@ const CAMPUS_DIRECTORS = [
     designation: "Director, RGUKT Srikakulam",
     email: "director@rguktsklm.ac.in",
     phone: "+91-8942-240700",
-    website: "https://rguktsklm.ac.in/",
+    website: "https://rguktsklm.ac.in/the-institute/administration/director",
     image: "/images/governing-council/Giridhar_Madras.jpg",
     objectPosition: "top center",
   },
@@ -118,38 +122,53 @@ export default function DirectorsPage() {
             Campus Directors
           </h2>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "1.5rem" }}>
             {CAMPUS_DIRECTORS.map((director) => (
               <div
                 key={director.campus}
                 style={{
                   display: "flex",
                   flexDirection: "column",
+                  alignItems: "center",
+                  textAlign: "center",
                   background: "#ffffff",
                   borderRadius: "16px",
                   overflow: "hidden",
                   border: "1px solid #e2e8f0",
-                  boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.1)",
+                  boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
                 }}
               >
-                <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 4.4", background: "#f1f5f9", overflow: "hidden" }}>
-                  <img
-                    src={director.image}
-                    alt={director.name}
-                    style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: director.objectPosition }}
-                  />
+                <div
+                  style={{
+                    position: "relative",
+                    width: "100%",
+                    aspectRatio: "4 / 4.2",
+                    background: "#f1f5f9",
+                    overflow: "hidden",
+                  }}
+                >
+                  {director.campus === "RK Valley" ? (
+                    <RkvDirectorSlider />
+                  ) : (
+                    <img
+                      src={director.image}
+                      alt={director.name}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: director.objectPosition }}
+                    />
+                  )}
                   <span
                     style={{
                       position: "absolute",
                       top: "12px",
                       left: "12px",
-                      padding: "0.25rem 0.7rem",
+                      padding: "0.25rem 0.75rem",
                       borderRadius: "9999px",
                       background: "var(--primary-maroon)",
                       color: "#ffffff",
-                      fontSize: "0.75rem",
+                      fontSize: "0.72rem",
                       fontWeight: 700,
-                      letterSpacing: "0.04em",
+                      letterSpacing: "0.05em",
+                      textTransform: "uppercase",
                     }}
                   >
                     {director.campus}
@@ -158,35 +177,55 @@ export default function DirectorsPage() {
 
                 <div
                   style={{
-                    padding: "1.15rem",
+                    width: "100%",
+                    padding: "0.95rem 1rem",
                     borderTop: "3px solid var(--primary-maroon)",
                     display: "flex",
                     flexDirection: "column",
-                    gap: "0.35rem",
+                    alignItems: "center",
                     flex: 1,
                   }}
                 >
-                  <h3 style={{ margin: 0, color: "#0f172a", fontSize: "1.05rem", fontWeight: 700, lineHeight: 1.35 }}>
-                    {director.name}
-                  </h3>
-                  <p style={{ margin: "0 0 0.5rem 0", color: "var(--primary-maroon)", fontSize: "0.88rem", fontWeight: 600 }}>
-                    {director.designation}
-                  </p>
 
-                  <div style={{ fontSize: "0.85rem", color: "#334155", display: "flex", flexDirection: "column", gap: "0.25rem", marginTop: "auto", paddingTop: "0.65rem", borderTop: "1px solid #f1f5f9" }}>
-                    <a href={`mailto:${director.email}`} style={{ color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 600 }}>
-                      {director.email}
-                    </a>
-                    <span style={{ color: "#475569" }}>{director.phone}</span>
+                <h3 style={{ margin: "0 0 0.2rem 0", color: "#0f172a", fontSize: "0.96rem", fontWeight: 700, lineHeight: 1.3 }}>
+                  {director.name}
+                </h3>
+                <p style={{ margin: "0 0 0.7rem 0", color: "var(--primary-maroon)", fontSize: "0.8rem", fontWeight: 600 }}>
+                  {director.designation}
+                </p>
+
+                <div style={{ width: "100%", fontSize: "0.78rem", color: "#334155", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.3rem", marginTop: "auto", paddingTop: "0.65rem", borderTop: "1px solid #f1f5f9" }}>
+                  <a href={`mailto:${director.email}`} style={{ color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+                    {director.email}
+                  </a>
+                  <span style={{ color: "#475569", display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+                    {director.phone}
+                  </span>
+                  {"isInternal" in director && director.isInternal ? (
+                    <Link href={director.website} className="director-profile-btn">
+                      View Profile
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </Link>
+                  ) : (
                     <a
                       href={director.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: "#0f172a", fontWeight: 700, textDecoration: "none", marginTop: "0.25rem", display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
+                      className="director-profile-btn"
                     >
-                      More Info: Website ↗
+                      View Profile
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
                     </a>
-                  </div>
+                  )}
+                </div>
                 </div>
               </div>
             ))}

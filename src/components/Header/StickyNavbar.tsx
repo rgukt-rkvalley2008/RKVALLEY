@@ -193,7 +193,21 @@ export default function StickyNavbar() {
                         <ul className="mega-menu-list">
                           <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
                           <li><Link href="/administration/academic-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Academic Council</Link></li>
-                          <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Sports Board</Link></li>
+                          <li>
+                            <a
+                              href="#sports-board"
+                              className="dropdown-link"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                setPinnedDropdown(null);
+                                setForceClosed(true);
+                                setToastMessage("Sports Board — The page will be live soon.");
+                                setTimeout(() => setToastMessage(null), 3000);
+                              }}
+                            >
+                              Sports Board
+                            </a>
+                          </li>
                         </ul>
                       </div>
                       <div>

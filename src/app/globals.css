@@ -1490,6 +1490,37 @@ button {
   pointer-events: none !important;
 }
 
+.director-profile-btn {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  background: #f8ecee;
+  color: var(--primary-maroon);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.director-profile-btn:hover {
+  background: var(--primary-maroon);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.director-profile-btn svg {
+  transition: transform 0.25s ease;
+}
+
+.director-profile-btn:hover svg {
+  transform: translateX(3px);
+}
+
 .dropdown-link {
   display: flex;
   align-items: center;
