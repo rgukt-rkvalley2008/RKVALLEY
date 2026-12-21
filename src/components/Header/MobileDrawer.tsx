@@ -70,7 +70,6 @@ export default function MobileDrawer() {
               <ul className={`drawer-submenu ${openAccordions["acad"] ? "open" : ""}`}>
                 <li><Link href="/academics" className="drawer-sublink" onClick={closeMobileDrawer}>6-Year Integrated B.Tech</Link></li>
                 <li><Link href="/academics/academic-audit-reports" className="drawer-sublink" onClick={closeMobileDrawer}>Academic Audit Reports</Link></li>
-                <li><Link href="/academics/academic-council-minutes" className="drawer-sublink" onClick={closeMobileDrawer}>Minutes of Academic Council Meetings</Link></li>
                 <li><Link href="/academics/faculty-ethics" className="drawer-sublink" onClick={closeMobileDrawer}>Faculty Ethics</Link></li>
                 <li><Link href="/academics/academic-programmes" className="drawer-sublink" onClick={closeMobileDrawer}>Academic Programmes</Link></li>
                 <li><Link href="/academics/academic-regulations" className="drawer-sublink" onClick={closeMobileDrawer}>Academic Regulations</Link></li>

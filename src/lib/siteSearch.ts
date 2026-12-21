@@ -28,7 +28,7 @@ const ALL_SITE_PAGES: { title: string; link: string; desc: string; keywords: str
   { title: "6-Year Integrated B.Tech", link: "/academics", desc: "Overview of PUC + B.Tech 6-Year Integrated Programme", keywords: "academics btech puc 6 year integrated programme degree" },
   { title: "Academic Programmes", link: "/academics/academic-programmes", desc: "UG-Programme, PG-Programme & Summer Programmes", keywords: "programmes ug pg mtech btech summer courses" },
   { title: "Academic Audit Reports", link: "/academics/academic-audit-reports", desc: "Official Academic Audit Reports", keywords: "audit reports quality academic" },
-  { title: "Minutes of Academic Council Meetings", link: "/academics/academic-council-minutes", desc: "Official Academic Council meeting minutes", keywords: "academic council minutes meetings" },
+  { title: "Minutes of Academic Council Meetings", link: "/administration/academic-council", desc: "Official Academic Council meeting minutes", keywords: "academic council minutes meetings" },
   { title: "Faculty Professional Ethics", link: "/academics/faculty-ethics", desc: "Code of Professional Ethics for Faculty", keywords: "faculty ethics code conduct" },
   { title: "Academic Regulations (UG)", link: "/academics/academic-regulations", desc: "6-Year Integrated B.Tech Academic Rules & Regulations", keywords: "regulations rules credits attendance promotion" },
   { title: "Academic Calendar", link: "/academics/academic-calendar", desc: "Official Academic Calendars & Schedules for PUC & B.Tech", keywords: "calendar schedule semester holidays exams" },

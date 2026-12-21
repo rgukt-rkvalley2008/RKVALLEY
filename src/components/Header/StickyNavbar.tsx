@@ -192,7 +192,7 @@ export default function StickyNavbar() {
                         <div className="mega-column-title">Boards &amp; Councils</div>
                         <ul className="mega-menu-list">
                           <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
-                          <li><Link href="/academics/academic-council-meetings" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Academic Council</Link></li>
+                          <li><Link href="/administration/academic-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Academic Council</Link></li>
                           <li><Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Sports Board</Link></li>
                         </ul>
                       </div>
@@ -248,9 +248,6 @@ export default function StickyNavbar() {
                 </Link>
                 <Link href="/academics/academic-audit-reports" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Academic Audit Reports
-                </Link>
-                <Link href="/academics/academic-council-minutes" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
-                  Minutes of Academic Council Meetings
                 </Link>
                 <Link href="/academics/faculty-ethics" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Faculty Ethics
