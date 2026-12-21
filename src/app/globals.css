@@ -1483,6 +1483,13 @@ button {
   transform: translateX(0);
 }
 
+.nav-links-desktop.force-closed .dropdown-menu,
+.nav-links-desktop.force-closed .nested-menu-content {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 .dropdown-link {
   display: flex;
   align-items: center;

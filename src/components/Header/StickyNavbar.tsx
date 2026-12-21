@@ -12,6 +12,7 @@ export default function StickyNavbar() {
   const pathname = usePathname();
   const { openSearch, openMobileDrawer, openGpaModal } = useApp();
   const [pinnedDropdown, setPinnedDropdown] = useState<string | null>(null);
+  const [forceClosed, setForceClosed] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isFixed, setIsFixed] = useState(false);
   const [navHeight, setNavHeight] = useState(0);
@@ -24,6 +25,11 @@ export default function StickyNavbar() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    setPinnedDropdown(null);
+    setForceClosed(true);
+  }, [pathname]);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -86,7 +92,7 @@ export default function StickyNavbar() {
       >
       <div className="container navbar">
         <nav aria-label="Main Navigation">
-          <ul className="nav-links-desktop" ref={navRef}>
+          <ul className={`nav-links-desktop ${forceClosed ? "force-closed" : ""}`} ref={navRef} onMouseLeave={() => setForceClosed(false)}>
             {/* Dynamic Logo that appears only when scrolled */}
             <li style={{ 
               width: isScrolled ? "45px" : "0px", 
@@ -221,7 +227,6 @@ export default function StickyNavbar() {
                 <Link href="/administration/dosw" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Students Welfare</Link>
                 <Link href="/administration/coe" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Controller of Examinations</Link>
                 <Link href="/administration/director" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Administration</Link>
-                <Link href="/administration" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Sports Board</Link>
                 <Link href="/contact" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication Directory</Link>
               </div>
             </li>
