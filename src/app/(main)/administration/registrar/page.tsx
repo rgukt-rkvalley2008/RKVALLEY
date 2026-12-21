@@ -1,362 +1,535 @@
+"use client";
+
 import React from "react";
-import Breadcrumb from "@/components/Common/Breadcrumb";
 
 export default function RegistrarPage() {
   return (
-    <div className="page-view-container">
-      <Breadcrumb title="Registrar" category="Administration" />
+    <div
+      className="container"
+      style={{ padding: "4rem 1rem", width: "100%", margin: "0 auto", minHeight: "80vh" }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "2rem", flexWrap: "wrap", gap: "1rem" }}>
+        <h1 style={{ color: "var(--primary-dark)", fontSize: "2.2rem", fontWeight: 800, margin: 0 }}>
+          Registrar
+        </h1>
+      </div>
 
-      <div className="container">
-        {/* Hero Profile Card */}
+      {/* Section 1: About Card */}
+      <div style={{ background: "#ffffff", padding: "2.5rem 3rem", borderRadius: "12px", boxShadow: "0 4px 15px rgba(0,0,0,0.05)", border: "1px solid #e2e8f0", lineHeight: 1.75, color: "#334155", fontSize: "1.05rem", marginBottom: "2rem" }}>
+        <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", marginTop: 0, marginBottom: "1rem", fontWeight: 700 }}>
+          About the Registrar
+        </h2>
+        <p style={{ fontSize: "1.05rem", color: "#334155", lineHeight: 1.75, marginBottom: "0" }}>
+          Prof. Amarendra Kumar Sandra is a distinguished academician, transportation engineering specialist, and senior administrator serving as the Registrar of Rajiv Gandhi University of Knowledge Technologies, Andhra Pradesh (RGUKT-AP). Bringing over two decades of extensive leadership across university administration, doctoral teaching, and large-scale infrastructure consultancy, Prof. Sandra directs central administrative operations, statutory council secretariats, regulatory compliance, and inter-campus coordination across Nuzvid, RK Valley, Srikakulam, and Ongole constituent institutes.
+        </p>
+      </div>
+
+      {/* Section 2: Registrar Profile & Contact Cards */}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "2rem", alignItems: "flex-start" }}>
+        {/* Photo Card */}
         <div
           style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "2rem",
-            alignItems: "flex-start",
-            padding: "2rem",
+            display: "inline-flex",
+            flexDirection: "column",
+            width: "260px",
+            maxWidth: "100%",
             background: "#ffffff",
             borderRadius: "16px",
+            overflow: "hidden",
             border: "1px solid #e2e8f0",
-            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-            marginBottom: "2rem",
+            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.12)",
+            flexShrink: 0,
           }}
         >
-          <div
+          <div style={{ width: "100%", aspectRatio: "4 / 4.6", background: "#f1f5f9", overflow: "hidden" }}>
+            <img
+              src="/images/leadership/registrar-amarendra-kumar-sandra.jpg"
+              alt="Prof. Amarendra Kumar Sandra"
+              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
+            />
+          </div>
+          <div style={{ padding: "1rem 1.1rem 1.15rem", textAlign: "center", borderTop: "3px solid var(--primary-maroon)", background: "#ffffff" }}>
+            <p style={{ margin: 0, fontWeight: 700, color: "#0f172a", fontSize: "0.98rem", lineHeight: 1.4 }}>
+              Prof. Amarendra Kumar Sandra
+            </p>
+          </div>
+        </div>
+
+        {/* Details & Contact Card */}
+        <div
+          style={{
+            flex: 1,
+            minWidth: "280px",
+            background: "#ffffff",
+            padding: "2.25rem 2.5rem",
+            borderRadius: "12px",
+            border: "1px solid #e2e8f0",
+            boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+            lineHeight: 1.65,
+            color: "#334155",
+          }}
+        >
+          <h2 style={{ color: "var(--primary-dark)", fontSize: "1.6rem", fontWeight: 800, margin: "0 0 0.35rem 0" }}>
+            Prof. Amarendra Kumar Sandra
+          </h2>
+          <p style={{ color: "var(--primary-maroon)", fontSize: "1.02rem", fontWeight: 700, margin: "0 0 0.35rem 0" }}>
+            Registrar (FAC), RGUKT-AP
+          </p>
+          <p style={{ color: "#64748b", fontSize: "0.98rem", margin: 0, lineHeight: 1.55 }}>
+            Professor, Department of Civil Engineering (Transportation Engineering Specialization)
+          </p>
+
+          <hr style={{ border: "none", borderTop: "1px solid #e2e8f0", margin: "1.5rem 0" }} />
+
+          <h3 style={{ color: "var(--primary-dark)", fontSize: "1.2rem", fontWeight: 700, margin: "0 0 1rem 0" }}>
+            Contact Details
+          </h3>
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", fontSize: "0.98rem", color: "#334155" }}>
+            <div>
+              <strong style={{ color: "#0f172a" }}>Email:</strong>{" "}
+              <a href="mailto:registrar@rgukt.in" style={{ color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 600 }}>
+                registrar@rgukt.in
+              </a>
+            </div>
+            <div>
+              <strong style={{ color: "#0f172a" }}>Phone:</strong>{" "}
+              <a href="tel:+918632344702" style={{ color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 600 }}>
+                +91-863-2344702
+              </a>
+              {" / "}
+              <a href="tel:+918656235147" style={{ color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 600 }}>
+                +91-8656-235147
+              </a>
+            </div>
+            <div>
+              <strong style={{ color: "#0f172a" }}>Office:</strong>{" "}
+              I3 Block, RGUKT-AP Central Administrative Office, Andhra Pradesh
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Section 3: Academic Qualifications Card */}
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "2.5rem 3rem",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+          border: "1px solid #e2e8f0",
+          lineHeight: 1.75,
+          color: "#334155",
+          fontSize: "1.02rem",
+          marginTop: "2rem",
+        }}
+      >
+        <h2
+          style={{
+            color: "var(--primary-maroon)",
+            fontSize: "1.45rem",
+            marginTop: 0,
+            marginBottom: "1.25rem",
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            gap: "0.75rem",
+          }}
+        >
+          <span
             style={{
               display: "inline-flex",
-              flexDirection: "column",
-              width: "260px",
-              background: "#ffffff",
-              borderRadius: "16px",
-              overflow: "hidden",
-              border: "1px solid #e2e8f0",
-              boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.12)",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "36px",
+              height: "36px",
+              borderRadius: "10px",
+              background: "#f8ecee",
+              color: "var(--primary-maroon)",
               flexShrink: 0,
             }}
           >
-            <div style={{ width: "100%", aspectRatio: "4 / 4.6", background: "#f1f5f9", overflow: "hidden" }}>
-              <img
-                src="/images/leadership/amarendra-kumar-sandra.jpg"
-                alt="Prof. Amarendra Kumar Sandra"
-                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 75%" }}
-              />
-            </div>
-            <div
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          Academic Qualifications
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: "1.35rem", display: "flex", flexDirection: "column", gap: "0.7rem", color: "#334155" }}>
+          <li>
+            Doctor of Philosophy (Ph.D.) in Transportation Engineering (2008) &mdash; Birla Institute of Technology and Science (BITS), Pilani, Rajasthan.
+          </li>
+          <li>
+            Master of Technology (M.Tech.) in Transportation Engineering (2003) &mdash; Indian Institute of Technology (IIT), Kharagpur in collaboration with TU-Darmstadt, Germany.
+          </li>
+          <li>
+            Bachelor of Technology (B.Tech.) in Civil Engineering (2001) &mdash; National Institute of Technology (NIT), Warangal.
+          </li>
+          <li>
+            Prestigious Academic Honors: Recipient of the Dr. Shanker Dayal Sharma Gold Medal for Best All-Rounder and the Institute Silver Medal for Department Topper at IIT Kharagpur.
+          </li>
+        </ul>
+      </div>
+
+      {/* Section 4: Professional Experience Card */}
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "2.5rem 3rem",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+          border: "1px solid #e2e8f0",
+          lineHeight: 1.75,
+          color: "#334155",
+          fontSize: "1.02rem",
+          marginTop: "2rem",
+        }}
+      >
+        <h2
+          style={{
+            color: "var(--primary-maroon)",
+            fontSize: "1.45rem",
+            marginTop: 0,
+            marginBottom: "1.25rem",
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            gap: "0.75rem",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "36px",
+              height: "36px",
+              borderRadius: "10px",
+              background: "#f8ecee",
+              color: "var(--primary-maroon)",
+              flexShrink: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          Professional Experience
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: "1.35rem", display: "flex", flexDirection: "column", gap: "0.7rem", color: "#334155" }}>
+          <li>
+            Professor, Department of Civil Engineering, RGUKT Andhra Pradesh.
+          </li>
+          <li>
+            Convenor, RGUKT Centralized State Admissions (spearheading merit-based admissions for rural engineering talents).
+          </li>
+          <li>
+            Administrative Officer, RGUKT RK Valley Campus.
+          </li>
+          <li>
+            Over 20+ years of high-impact career spanning academic governance, institutional accreditation, and industry leadership with GMR Infrastructure, L&amp;T-Ramboll, and HBS Infra Engineering.
+          </li>
+        </ul>
+      </div>
+
+      {/* Section 5: Statutory Responsibilities Card */}
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "2.5rem 3rem",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+          border: "1px solid #e2e8f0",
+          lineHeight: 1.75,
+          color: "#334155",
+          fontSize: "1.02rem",
+          marginTop: "2rem",
+        }}
+      >
+        <h2
+          style={{
+            color: "var(--primary-maroon)",
+            fontSize: "1.45rem",
+            marginTop: 0,
+            marginBottom: "1.25rem",
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            gap: "0.75rem",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "36px",
+              height: "36px",
+              borderRadius: "10px",
+              background: "#f8ecee",
+              color: "var(--primary-maroon)",
+              flexShrink: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          Statutory Responsibilities
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: "1.35rem", display: "flex", flexDirection: "column", gap: "0.7rem", color: "#334155" }}>
+          <li>
+            Custodian of University Records: Holds official custody of university records, common seal, statutes, ordinances, and registers under Section 16 of RGUKT Act 18 of 2008.
+          </li>
+          <li>
+            Statutory Councils Secretariat: Manages the secretariat, official records, agenda drafting, and resolutions for the Governing Council and Academic Council.
+          </li>
+          <li>
+            University Administration &amp; Establishment: Superintends central establishment, service matters, university notifications, circulars, and official proceedings.
+          </li>
+          <li>
+            Regulatory &amp; Statutory Compliance: Ensures strict compliance with UGC, AICTE, and Andhra Pradesh State Government directives.
+          </li>
+          <li>
+            Academic &amp; Student Coordination: Coordinates state admissions counseling, examination logistics, degree certification, and inter-campus synchronization.
+          </li>
+        </ul>
+      </div>
+
+      {/* Section 6: Research & Consultancy Card */}
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "2.5rem 3rem",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+          border: "1px solid #e2e8f0",
+          lineHeight: 1.75,
+          color: "#334155",
+          fontSize: "1.02rem",
+          marginTop: "2rem",
+        }}
+      >
+        <h2
+          style={{
+            color: "var(--primary-maroon)",
+            fontSize: "1.45rem",
+            marginTop: 0,
+            marginBottom: "1.25rem",
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            gap: "0.75rem",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "36px",
+              height: "36px",
+              borderRadius: "10px",
+              background: "#f8ecee",
+              color: "var(--primary-maroon)",
+              flexShrink: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          Research &amp; Consultancy
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: "1.35rem", display: "flex", flexDirection: "column", gap: "0.7rem", color: "#334155" }}>
+          <li>
+            Specialization: Pavement engineering, highway materials characterization, traffic engineering, airport pavement analysis, and sustainable urban transportation planning.
+          </li>
+          <li>
+            50+ Major Consultancy Engagements: Successfully executed over 50 transportation, pavement design, and highway consultancy assignments for state and national infrastructure bodies.
+          </li>
+          <li>
+            Scholarly Research: Authored numerous peer-reviewed research papers in high-impact international and national transportation engineering journals and conference proceedings.
+          </li>
+        </ul>
+      </div>
+
+      {/* Section 7: Recent Engagements Card */}
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "2.5rem 3rem",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+          border: "1px solid #e2e8f0",
+          lineHeight: 1.75,
+          color: "#334155",
+          fontSize: "1.02rem",
+          marginTop: "2rem",
+        }}
+      >
+        <h2
+          style={{
+            color: "var(--primary-maroon)",
+            fontSize: "1.45rem",
+            marginTop: 0,
+            marginBottom: "1.25rem",
+            fontWeight: 700,
+            display: "flex",
+            alignItems: "center",
+            gap: "0.75rem",
+          }}
+        >
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "36px",
+              height: "36px",
+              borderRadius: "10px",
+              background: "#f8ecee",
+              color: "var(--primary-maroon)",
+              flexShrink: 0,
+            }}
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </span>
+          Recent Engagements
+        </h2>
+        <ul style={{ margin: 0, paddingLeft: "1.35rem", display: "flex", flexDirection: "column", gap: "0.7rem", color: "#334155" }}>
+          <li>
+            Felicitated and mentored GATE-2026 meritorious high-rankers across RGUKT constituent campuses.
+          </li>
+          <li>
+            Chaired central admission committee meetings and reviewed standardized entrance counseling procedures.
+          </li>
+          <li>
+            Coordinated statutory university convocations, honorary medal conferments, and annual administrative reviews.
+          </li>
+        </ul>
+      </div>
+
+      {/* Section 8: Documents Card */}
+      <div
+        style={{
+          background: "#ffffff",
+          padding: "2.5rem 3rem",
+          borderRadius: "12px",
+          boxShadow: "0 4px 15px rgba(0,0,0,0.05)",
+          border: "1px solid #e2e8f0",
+          lineHeight: 1.6,
+          color: "#334155",
+          marginTop: "2rem",
+        }}
+      >
+        <h2
+          style={{
+            color: "var(--primary-dark)",
+            fontSize: "1.45rem",
+            marginTop: 0,
+            marginBottom: "1.25rem",
+            fontWeight: 800,
+          }}
+        >
+          Documents
+        </h2>
+        <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          {[
+            {
+              title: "Prof. Amarendra Kumar Sandra Profile & Administrative Dossier",
+              meta: "Official Dossier • 970 KB",
+              href: "/pdfdoc/registrar/amarendra-kumar-sandra-profile.pdf",
+            },
+            {
+              title: "RGUKT Statutory Framework & Governance Statutes",
+              meta: "Statutory Document • 218 KB",
+              href: "/pdfdoc/registrar/rgukt-statutory-framework.pdf",
+            },
+            {
+              title: "RGUKT Act 18 of 2008 (Official Legislative Act)",
+              meta: "Official Act • 4.4 KB",
+              href: "https://www.rgukt.in/docs/governance/rgukt-act-2008.pdf",
+            },
+          ].map((doc) => (
+            <a
+              key={doc.title}
+              href={doc.href}
+              target="_blank"
+              rel="noopener noreferrer"
               style={{
-                padding: "1rem 1.1rem 1.15rem",
-                textAlign: "center",
-                borderTop: "3px solid var(--primary-maroon)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "1rem",
+                padding: "1.1rem 1.35rem",
                 background: "#ffffff",
+                borderRadius: "10px",
+                border: "1px solid #e2e8f0",
+                textDecoration: "none",
+                transition: "box-shadow 0.2s ease, border-color 0.2s ease",
               }}
             >
-              <p style={{ margin: 0, fontWeight: 700, color: "#0f172a", fontSize: "0.98rem", lineHeight: 1.4 }}>
-                Prof. Amarendra Kumar Sandra
-              </p>
-            </div>
-          </div>
-
-          <div style={{ flex: 1, minWidth: "280px" }}>
-            <span
-              style={{
-                display: "inline-block",
-                padding: "0.3rem 0.75rem",
-                borderRadius: "9999px",
-                background: "#f8ecee",
-                color: "var(--primary-maroon)",
-                fontSize: "0.75rem",
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                marginBottom: "0.75rem",
-              }}
-            >
-              Registrar
-            </span>
-            <h2
-              style={{
-                color: "#0f172a",
-                fontSize: "1.75rem",
-                fontWeight: 800,
-                margin: "0 0 0.35rem 0",
-                lineHeight: 1.25,
-              }}
-            >
-              Prof. Amarendra Kumar Sandra
-            </h2>
-            <p style={{ color: "var(--primary-maroon)", fontSize: "1rem", fontWeight: 600, margin: "0 0 0.25rem 0" }}>
-              Registrar (FAC), RGUKT-AP
-            </p>
-            <p style={{ color: "#64748b", fontSize: "0.92rem", margin: "0 0 1.25rem 0" }}>
-              Professor, Department of Civil Engineering (Transportation Engineering Specialization)
-            </p>
-            <p
-              style={{
-                color: "#334155",
-                fontSize: "1.02rem",
-                lineHeight: 1.8,
-                margin: "0 0 1.5rem 0",
-                paddingTop: "1.25rem",
-                borderTop: "1px solid #f1f5f9",
-              }}
-            >
-              Prof. Amarendra Kumar Sandra is a distinguished academician, transportation engineering specialist, and senior administrator serving as the Registrar of Rajiv Gandhi University of Knowledge Technologies, Andhra Pradesh (RGUKT-AP). Bringing over two decades of extensive leadership across university administration, doctoral teaching, and large-scale infrastructure consultancy, Prof. Sandra directs central administrative operations, statutory council secretariats, regulatory compliance, and inter-campus coordination across Nuzvid, RK Valley, Srikakulam, and Ongole constituent institutes.
-            </p>
-
-            {/* Contact Details */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))",
-                gap: "0.85rem",
-              }}
-            >
-              <a
-                href="mailto:registrar@rgukt.in"
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.75rem",
-                  padding: "0.85rem 1rem",
-                  background: "#f8fafc",
-                  borderRadius: "12px",
-                  border: "1px solid #e2e8f0",
-                  textDecoration: "none",
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "34px", height: "34px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)", flexShrink: 0 }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg>
+              <div style={{ display: "flex", alignItems: "center", gap: "1.1rem", minWidth: 0 }}>
+                <span
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "44px",
+                    height: "44px",
+                    borderRadius: "8px",
+                    background: "var(--primary-maroon, #800517)",
+                    color: "#ffffff",
+                    fontWeight: 800,
+                    fontSize: "0.78rem",
+                    letterSpacing: "0.04em",
+                    flexShrink: 0,
+                  }}
+                >
+                  PDF
                 </span>
                 <div style={{ minWidth: 0 }}>
-                  <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>Email</div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "var(--primary-maroon)", overflow: "hidden", textOverflow: "ellipsis" }}>registrar@rgukt.in</div>
-                </div>
-              </a>
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.75rem",
-                  padding: "0.85rem 1rem",
-                  background: "#f8fafc",
-                  borderRadius: "12px",
-                  border: "1px solid #e2e8f0",
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "34px", height: "34px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)", flexShrink: 0 }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
-                </span>
-                <div>
-                  <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>Phone</div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>+91-863-2344702 / +91-8656-235147</div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "0.75rem",
-                  padding: "0.85rem 1rem",
-                  background: "#f8fafc",
-                  borderRadius: "12px",
-                  border: "1px solid #e2e8f0",
-                }}
-              >
-                <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "34px", height: "34px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)", flexShrink: 0 }}>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /><circle cx="12" cy="10" r="3" /></svg>
-                </span>
-                <div>
-                  <div style={{ fontSize: "0.72rem", fontWeight: 700, color: "#64748b", textTransform: "uppercase", letterSpacing: "0.04em" }}>Office</div>
-                  <div style={{ fontSize: "0.9rem", fontWeight: 600, color: "#0f172a" }}>I3 Block, RGUKT-AP Central Administrative Office, AP</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Academic Qualifications */}
-        <div
-          style={{
-            padding: "2rem",
-            background: "#ffffff",
-            borderRadius: "16px",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", fontWeight: 700, marginBottom: "1.25rem" }}>
-            Academic Qualifications
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.75rem", color: "#334155", fontSize: "1.02rem", lineHeight: 1.7 }}>
-            <li><strong style={{ color: "#0f172a" }}>Doctor of Philosophy (Ph.D.) in Transportation Engineering (2008)</strong> — Birla Institute of Technology and Science (BITS), Pilani, Rajasthan.</li>
-            <li><strong style={{ color: "#0f172a" }}>Master of Technology (M.Tech.) in Transportation Engineering (2003)</strong> — Indian Institute of Technology (IIT), Kharagpur in collaboration with TU-Darmstadt, Germany.</li>
-            <li><strong style={{ color: "#0f172a" }}>Bachelor of Technology (B.Tech.) in Civil Engineering (2001)</strong> — National Institute of Technology (NIT), Warangal.</li>
-            <li><strong style={{ color: "#0f172a" }}>Prestigious Academic Honors:</strong> Recipient of the Dr. Shanker Dayal Sharma Gold Medal for Best All-Rounder and the Institute Silver Medal for Department Topper at IIT Kharagpur.</li>
-          </ul>
-        </div>
-
-        {/* Professional Experience */}
-        <div
-          style={{
-            padding: "2rem",
-            background: "#ffffff",
-            borderRadius: "16px",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", fontWeight: 700, marginBottom: "1.25rem" }}>
-            Professional Experience
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.75rem", color: "#334155", fontSize: "1.02rem", lineHeight: 1.7 }}>
-            <li>Professor, Department of Civil Engineering, RGUKT Andhra Pradesh.</li>
-            <li>Convenor, RGUKT Centralized State Admissions (spearheading merit-based admissions for rural engineering talents).</li>
-            <li>Administrative Officer, RGUKT RK Valley Campus.</li>
-            <li>Over 20+ years of high-impact career spanning academic governance, institutional accreditation, and industry leadership with GMR Infrastructure, L&amp;T-Ramboll, and HBS Infra Engineering.</li>
-          </ul>
-        </div>
-
-        {/* Statutory Responsibilities */}
-        <div
-          style={{
-            padding: "2rem",
-            background: "#ffffff",
-            borderRadius: "16px",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", fontWeight: 700, marginBottom: "1.25rem" }}>
-            Statutory Responsibilities
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.85rem", color: "#334155", fontSize: "1.02rem", lineHeight: 1.7 }}>
-            <li><strong style={{ color: "#0f172a" }}>Custodian of University Records:</strong> Holds official custody of university records, common seal, statutes, ordinances, and registers under Section 16 of RGUKT Act 18 of 2008.</li>
-            <li><strong style={{ color: "#0f172a" }}>Statutory Councils Secretariat:</strong> Manages the secretariat, official records, agenda drafting, and resolutions for the Governing Council and Academic Council.</li>
-            <li><strong style={{ color: "#0f172a" }}>University Administration &amp; Establishment:</strong> Superintends central establishment, service matters, university notifications, circulars, and official proceedings.</li>
-            <li><strong style={{ color: "#0f172a" }}>Regulatory &amp; Statutory Compliance:</strong> Ensures strict compliance with UGC, AICTE, and Andhra Pradesh State Government directives.</li>
-            <li><strong style={{ color: "#0f172a" }}>Academic &amp; Student Coordination:</strong> Coordinates state admissions counseling, examination logistics, degree certification, and inter-campus synchronization.</li>
-          </ul>
-        </div>
-
-        {/* Research & Consultancy */}
-        <div
-          style={{
-            padding: "2rem",
-            background: "#ffffff",
-            borderRadius: "16px",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", fontWeight: 700, marginBottom: "1.25rem" }}>
-            Research &amp; Consultancy
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.85rem", color: "#334155", fontSize: "1.02rem", lineHeight: 1.7 }}>
-            <li><strong style={{ color: "#0f172a" }}>Specialization:</strong> Pavement engineering, highway materials characterization, traffic engineering, airport pavement analysis, and sustainable urban transportation planning.</li>
-            <li><strong style={{ color: "#0f172a" }}>50+ Major Consultancy Engagements:</strong> Successfully executed over 50 transportation, pavement design, and highway consultancy assignments for state and national infrastructure bodies.</li>
-            <li><strong style={{ color: "#0f172a" }}>Scholarly Research:</strong> Authored numerous peer-reviewed research papers in high-impact international and national transportation engineering journals and conference proceedings.</li>
-          </ul>
-        </div>
-
-        {/* Recent Engagements */}
-        <div
-          style={{
-            padding: "2rem",
-            background: "#ffffff",
-            borderRadius: "16px",
-            border: "1px solid #e2e8f0",
-            boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-            marginBottom: "2rem",
-          }}
-        >
-          <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", fontWeight: 700, marginBottom: "1.25rem" }}>
-            Recent Engagements
-          </h2>
-          <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "flex", flexDirection: "column", gap: "0.75rem", color: "#334155", fontSize: "1.02rem", lineHeight: 1.7 }}>
-            <li>Felicitated and mentored GATE-2026 meritorious high-rankers across RGUKT constituent campuses.</li>
-            <li>Chaired central admission committee meetings and reviewed standardized entrance counseling procedures.</li>
-            <li>Coordinated statutory university convocations, honorary medal conferments, and annual administrative reviews.</li>
-          </ul>
-        </div>
-
-        {/* Documents */}
-        <div style={{ marginBottom: "3rem" }}>
-          <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.45rem", marginBottom: "1.25rem", fontWeight: 700, display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "36px", height: "36px", borderRadius: "10px", background: "#f8ecee", color: "var(--primary-maroon)" }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" /><line x1="16" y1="17" x2="8" y2="17" /></svg>
-            </span>
-            Documents
-          </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.25rem" }}>
-            {[
-              { title: "Prof. Amarendra Kumar Sandra Profile & Administrative Dossier", meta: "Official Dossier · 4.5 KB", href: "https://www.rgukt.in/docs/governance/registrar-profile-amarendra-kumar.pdf" },
-              { title: "RGUKT Statutory Framework & Governance Statutes", meta: "Statutory Document · 3.6 KB", href: "https://www.rgukt.in/docs/governance/statutory-framework.pdf" },
-              { title: "RGUKT Act 18 of 2008 (Official Legislative Act)", meta: "Official Act · 4.4 KB", href: "https://www.rgukt.in/docs/governance/rgukt-act-2008.pdf" },
-            ].map((doc) => (
-              <a
-                key={doc.title}
-                href={doc.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  justifyContent: "space-between",
-                  gap: "1.1rem",
-                  padding: "1.25rem",
-                  background: "#ffffff",
-                  borderRadius: "14px",
-                  border: "1px solid #e2e8f0",
-                  borderTop: "3px solid var(--primary-maroon)",
-                  boxShadow: "0 8px 24px -8px rgba(15, 23, 42, 0.08)",
-                  textDecoration: "none",
-                }}
-              >
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "0.9rem" }}>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      width: "42px",
-                      height: "42px",
-                      borderRadius: "10px",
-                      background: "#f8ecee",
-                      color: "var(--primary-maroon)",
-                      fontWeight: 800,
-                      fontSize: "0.75rem",
-                      letterSpacing: "0.05em",
-                      flexShrink: 0,
-                    }}
-                  >
-                    PDF
-                  </span>
-                  <div style={{ color: "#0f172a", fontWeight: 700, fontSize: "0.98rem", lineHeight: 1.4 }}>
+                  <div style={{ color: "var(--primary-dark, #0f172a)", fontWeight: 700, fontSize: "1rem", lineHeight: 1.35 }}>
                     {doc.title}
                   </div>
-                </div>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "0.75rem", borderTop: "1px solid #f1f5f9" }}>
-                  <span style={{ color: "#64748b", fontSize: "0.82rem", fontWeight: 600 }}>
+                  <div style={{ color: "#64748b", fontSize: "0.86rem", marginTop: "0.15rem" }}>
                     {doc.meta}
-                  </span>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", color: "var(--primary-maroon)", fontSize: "0.85rem", fontWeight: 700 }}>
-                    Open PDF
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                  </span>
+                  </div>
                 </div>
-              </a>
-            ))}
-          </div>
+              </div>
+              <span
+                aria-hidden="true"
+                style={{
+                  color: "var(--primary-maroon, #800517)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  flexShrink: 0,
+                }}
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 5v14" />
+                  <path d="m19 12-7 7-7-7" />
+                </svg>
+              </span>
+            </a>
+          ))}
         </div>
       </div>
     </div>
