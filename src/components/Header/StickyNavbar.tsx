@@ -380,7 +380,7 @@ export default function StickyNavbar() {
 
             {/* Placements */}
             <li className={`nav-item ${isActive("/placements") ? "active" : ""}`}>
-              <Link href="/placements" className="nav-link" onClick={() => setPinnedDropdown(null)}>Placements</Link>
+              <Link href="/placements" className="nav-link" onClick={() => setPinnedDropdown(null)}>EITP &amp; CDPC</Link>
             </li>
 
             {/* Research */}
@@ -427,9 +427,14 @@ export default function StickyNavbar() {
               </div>
             </li>
 
-            {/* Contact */}
+            {/* Career */}
+            <li className={`nav-item ${isActive("/careers") ? "active" : ""}`}>
+              <Link href="/careers" className="nav-link" onClick={() => setPinnedDropdown(null)}>Career</Link>
+            </li>
+
+            {/* Contact Us */}
             <li className={`nav-item ${isActive("/contact") ? "active" : ""}`}>
-              <Link href="/contact" className="nav-link" onClick={() => setPinnedDropdown(null)}>Contact</Link>
+              <Link href="/contact" className="nav-link" onClick={() => setPinnedDropdown(null)}>Contact Us</Link>
             </li>
           </ul>
         </nav>

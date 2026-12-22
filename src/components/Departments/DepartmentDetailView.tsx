@@ -23,6 +23,13 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [staffSearchQuery, setStaffSearchQuery] = useState<string>("");
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyProfile | null>(null);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  useEffect(() => {
+    if (sessionStorage.getItem("deptSidebarOpen") === "false") {
+      setIsSidebarOpen(false);
+    }
+  }, []);
   const [hoveredDeptSection, setHoveredDeptSection] = useState<string | null>(null);
   const deptCloseTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -188,12 +195,75 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
 
   return (
     <div className="container" style={{ paddingBottom: "3rem" }}>
-      <div className="page-content-layout">
+      <div style={{ marginBottom: "1rem", display: "flex", alignItems: "center" }}>
+        <button
+          type="button"
+          onClick={() => {
+            setIsSidebarOpen((prev) => {
+              const next = !prev;
+              sessionStorage.setItem("deptSidebarOpen", String(next));
+              return next;
+            });
+          }}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "0.45rem",
+            padding: "0.45rem 0.85rem",
+            borderRadius: "8px",
+            border: "1px solid #e2e8f0",
+            background: "#ffffff",
+            color: "var(--primary-maroon)",
+            fontWeight: 700,
+            fontSize: "0.85rem",
+            cursor: "pointer",
+            boxShadow: "0 2px 6px rgba(15, 23, 42, 0.05)",
+          }}
+          aria-label={isSidebarOpen ? "Collapse department menu" : "Expand department menu"}
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            {isSidebarOpen ? (
+              <>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+                <polyline points="16 15 13 12 16 9" />
+              </>
+            ) : (
+              <>
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+                <polyline points="13 9 16 12 13 15" />
+              </>
+            )}
+          </svg>
+          {isSidebarOpen ? "Hide Menu" : "Show Menu"}
+        </button>
+      </div>
+      <div
+        className="page-content-layout"
+        style={
+          !isSidebarOpen
+            ? { gridTemplateColumns: "0px 1fr", gap: "0px" }
+            : undefined
+        }
+      >
         {/* Standard Page Sidebar used across all pages */}
-        <aside className="page-sidebar" aria-label="Department Navigation" style={{ overflow: "visible", position: "sticky", top: "90px", zIndex: 900 }}>
-          <h4 className="sidebar-menu-title" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <aside
+          className="page-sidebar"
+          aria-label="Department Navigation"
+          style={{
+            overflow: isSidebarOpen ? "visible" : "hidden",
+            position: "sticky",
+            top: "90px",
+            zIndex: 900,
+            opacity: isSidebarOpen ? 1 : 0,
+            transform: isSidebarOpen ? "translateX(0)" : "translateX(-18px)",
+            pointerEvents: isSidebarOpen ? "auto" : "none",
+            transition: "opacity 0.25s ease, transform 0.25s ease",
+          }}
+        >
+          <h4 className="sidebar-menu-title">
             <span>Dept of {dept.name}</span>
-            <span style={{ fontSize: "0.68rem", fontWeight: 600, color: "var(--accent-gold-dark)", textTransform: "none" }}>Hover</span>
           </h4>
 
           <ul className="sidebar-nav-list" style={{ position: "relative" }}>
@@ -212,6 +282,10 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
                   <Link
                     href={`/departments/${dept.id}/${item.id}`}
                     className={`sidebar-link ${isActive ? "active" : ""}`}
+                    onClick={() => {
+                      sessionStorage.setItem("deptSidebarOpen", "false");
+                      setIsSidebarOpen(false);
+                    }}
                     style={{
                       display: "block",
                       borderLeft: isActive
@@ -226,7 +300,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
                   </Link>
 
                   {/* Flyout Side Bar on Mouseover */}
-                  {isHovered && subSections.length > 0 && (
+                  {false && subSections.length > 0 && (
                     <div
                       className="desktop-sidebar-flyout"
                       onMouseEnter={() => handleDeptMouseEnter(item.id)}
@@ -343,6 +417,108 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
               </span>
             </div>
           </div>
+
+          {/* Section 0: Home */}
+          {activeSection === "home" && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.75rem", marginBottom: "2rem" }}>
+              {/* Vision & Mission */}
+              <div style={{ padding: "1.5rem", background: "#fff", borderRadius: "14px", border: "1px solid #e2e8f0" }}>
+                <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.75rem", textTransform: "uppercase", letterSpacing: "0.03em" }}>
+                  Our Vision &amp; Mission
+                </h3>
+                <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                  To be among the nation&apos;s premier research and teaching institutions in Computer Science and Engineering.
+                </p>
+                <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                  To create, share, and apply knowledge in the field of Computer Science, including in interdisciplinary areas that extend the scope of Computer Science and benefit humanity; to educate students to be successful, ethical and effective problem-solvers and life-long learners who will contribute positively to the economic well-being of the nation and who are prepared to tackle complex challenges facing the world.
+                </p>
+              </div>
+
+              {/* About Department */}
+              <div style={{ padding: "1.5rem", background: "#fff", borderRadius: "14px", border: "1px solid #e2e8f0" }}>
+                <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.75rem" }}>
+                  About Department
+                </h3>
+                <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                  The Department of Computer Science and Engineering, RGUKT RK Valley campus was established in the year 2010. Since inception, the Department has maintained top standards in academics.
+                </p>
+                <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                  The Department of Computer Science and Engineering at RGUKT RKValley is committed to excellence in Computer Science and Engineering in the context of the evolving discipline. The Department has a strong core curriculum complemented by electives in the important emerging areas. It is provided with very good experimental facilities for research and a strong technical staff.
+                </p>
+              </div>
+
+              {/* Head of the Department */}
+              <div style={{ padding: "1.5rem", background: "#fff", borderRadius: "14px", border: "1px solid #e2e8f0" }}>
+                <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "1rem" }}>
+                  Head of the Department
+                </h3>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "1.25rem", alignItems: "center" }}>
+                  <div style={{ width: "110px", height: "130px", borderRadius: "12px", overflow: "hidden", border: "2px solid var(--primary-maroon)", flexShrink: 0, background: "#f1f5f9" }}>
+                    <img
+                      src="/images/leadership/penugonda-ravi-kumar.jpg"
+                      alt="Dr. Penugonda Ravi Kumar"
+                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
+                    />
+                  </div>
+                  <div style={{ flex: 1, minWidth: "220px" }}>
+                    <div style={{ fontWeight: 700, fontSize: "1.08rem", color: "#0f172a" }}>Dr. Penugonda Ravi Kumar</div>
+                    <div style={{ color: "var(--primary-maroon)", fontWeight: 600, fontSize: "0.92rem", marginBottom: "0.4rem" }}>Head of the Department, Assistant Professor</div>
+                    <div style={{ color: "#475569", fontSize: "0.92rem", marginBottom: "0.25rem" }}><strong>Education:</strong> M.E. (IISc Bangalore), Ph.D</div>
+                    <div style={{ color: "#475569", fontSize: "0.92rem", marginBottom: "0.65rem" }}><strong>Email:</strong> hodcse@rguktrkv.ac.in, raviua138@rguktrkv.ac.in</div>
+                    <Link
+                      href={`/departments/${dept.id}/faculty/fac-hod`}
+                      className="director-profile-btn"
+                      style={{ width: "auto", display: "inline-flex", padding: "0.45rem 0.9rem" }}
+                    >
+                      View Profile
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12" />
+                        <polyline points="12 5 19 12 12 19" />
+                      </svg>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              {/* Lab Facilities */}
+              <div style={{ padding: "1.5rem", background: "#fff", borderRadius: "14px", border: "1px solid #e2e8f0" }}>
+                <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.65rem" }}>
+                  Lab Facilities
+                </h3>
+                <p style={{ color: "#334155", lineHeight: 1.7, marginBottom: "0.75rem" }}>
+                  The department has following well equipped laboratories which provide practical instruction to undergraduate students and facilities for post-graduate training, research work and consultancy.
+                </p>
+                <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "0.4rem", color: "#334155", fontSize: "0.94rem" }}>
+                  <li>Problem Solving and Programming Through C Lab</li>
+                  <li>Object Oriented Programming Through JAVA Lab</li>
+                  <li>Data Structures Lab</li>
+                  <li>Design &amp; Analysis of Algorithms Lab</li>
+                  <li>Database Management Systems Lab</li>
+                  <li>Computer Organization and Architecture Lab</li>
+                  <li>Data Science using Python Lab</li>
+                  <li>Web Technologies Lab</li>
+                  <li>Operating Systems Lab</li>
+                  <li>Computer Networks Lab</li>
+                  <li>Software Engineering Lab</li>
+                </ul>
+              </div>
+
+              {/* Contact */}
+              <div style={{ padding: "1.5rem", background: "#fff", borderRadius: "14px", border: "1px solid #e2e8f0" }}>
+                <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.65rem" }}>
+                  Contact
+                </h3>
+                <p style={{ color: "#334155", lineHeight: 1.7, margin: 0 }}>
+                  The Head of the Department<br />
+                  Department Building of CSE,<br />
+                  RGUKT RKValley (Idupulapaya),<br />
+                  Vempalli Mandalam,<br />
+                  Kadapa District,<br />
+                  Andhra Pradesh - 516330
+                </p>
+              </div>
+            </div>
+          )}
 
           {/* Section 1: Faculty */}
           {(activeSection === "faculty" || !activeSection) && (

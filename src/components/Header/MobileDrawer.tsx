@@ -108,7 +108,7 @@ export default function MobileDrawer() {
               <Link href="/examinations" className="drawer-link" onClick={closeMobileDrawer}>Examinations</Link>
             </li>
             <li className="drawer-item">
-              <Link href="/placements" className="drawer-link" onClick={closeMobileDrawer}>Placements (CDPC)</Link>
+              <Link href="/placements" className="drawer-link" onClick={closeMobileDrawer}>EITP &amp; CDPC</Link>
             </li>
             <li className="drawer-item">
               <button onClick={() => toggleAccordion("research")} className="drawer-link" style={{ width: "100%" }}>

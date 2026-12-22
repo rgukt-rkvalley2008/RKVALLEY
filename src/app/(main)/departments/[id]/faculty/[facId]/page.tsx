@@ -2,7 +2,7 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { RGUKT_DATA } from "@/data/rguktData";
-import { getDepartmentFaculty } from "@/data/facultyData";
+import { getDepartmentFaculty, cseHodProfile } from "@/data/facultyData";
 import { DEPARTMENT_SECTIONS } from "@/data/departmentSections";
 import FacultyProfileClient from "./FacultyProfileClient";
 import { ArrowRight } from "lucide-react";
@@ -56,6 +56,10 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
     }
   }
   
+  if (!faculty && targetId === 'cse' && rawId === 'fac-hod') {
+    faculty = cseHodProfile;
+  }
+
   if (!faculty) return notFound();
 
   return (
@@ -122,12 +126,14 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
             <div style={{ flex: 1, minWidth: "300px" }}>
               <span
                 style={{
-                  background: "var(--accent-gold)",
-                  color: "var(--primary-dark)",
-                  fontSize: "0.8rem",
-                  fontWeight: 800,
-                  padding: "0.3rem 0.6rem",
-                  borderRadius: "6px",
+                  background: "rgba(255, 255, 255, 0.16)",
+                  color: "#ffffff",
+                  border: "1px solid rgba(255, 255, 255, 0.3)",
+                  fontSize: "0.75rem",
+                  fontWeight: 700,
+                  padding: "0.3rem 0.75rem",
+                  borderRadius: "9999px",
+                  letterSpacing: "0.06em",
                   textTransform: "uppercase",
                   display: "inline-block",
                   marginBottom: "0.75rem"
@@ -135,11 +141,11 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
               >
                 {faculty.isHod ? "Head of the Department" : faculty.designation}
               </span>
-              <h1 style={{ margin: "0 0 0.25rem 0", fontSize: "2rem", fontWeight: 800, color: "#ffffff" }}>
+              <h1 style={{ margin: "0 0 0.35rem 0", fontSize: "2rem", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.01em" }}>
                 {faculty.name}
               </h1>
-              <p style={{ margin: 0, fontSize: "1rem", color: "#f8fafc" }}>
-                {faculty.qualification} • <em>{faculty.almaMater}</em>
+              <p style={{ margin: 0, fontSize: "1rem", color: "rgba(255, 255, 255, 0.9)", lineHeight: 1.5 }}>
+                {faculty.qualification} • <em style={{ opacity: 0.9 }}>{faculty.almaMater}</em>
               </p>
             </div>
           </div>

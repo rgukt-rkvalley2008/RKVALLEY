@@ -4,6 +4,7 @@ export interface DepartmentSection {
 }
 
 export const DEPARTMENT_SECTIONS: DepartmentSection[] = [
+  { id: "home", label: "Home" },
   { id: "faculty", label: "Faculty" },
   { id: "staff", label: "Staff" },
   { id: "curricula", label: "Curricula" },
@@ -13,6 +14,7 @@ export const DEPARTMENT_SECTIONS: DepartmentSection[] = [
 ];
 
 export const VALID_DEPARTMENT_SECTION_IDS = [
+  "home",
   "faculty",
   "staff",
   "curricula",

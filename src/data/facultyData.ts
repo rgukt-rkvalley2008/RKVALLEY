@@ -426,7 +426,9 @@ export const getDepartmentFaculty = (dept: Department): FacultyProfile[] => {
   }
 
   const list: FacultyProfile[] = [
-    {
+    dept.id === "cse"
+      ? cseHodProfile
+      : {
       id: "fac-hod",
       name: dept.hod,
       designation: "Head of the Department & Associate Professor",
@@ -458,4 +460,54 @@ export const getDepartmentFaculty = (dept: Department): FacultyProfile[] => {
     }
   ];
   return list;
+};
+
+export const cseHodProfile: FacultyProfile = {
+  id: "fac-hod",
+  name: "Dr. Penugonda Ravi Kumar",
+  designation: "Head of the Department & Assistant Professor",
+  qualification: "Ph.D (University of AIZU, Japan); M.E (IISc Bangalore)",
+  almaMater: "The University of AIZU, Japan / IISc Bangalore",
+  specialization: "Big Data Analysis, Data Mining, Machine Learning & Time Series Classification",
+  email: "raviua138@rguktrkv.ac.in",
+  phone: "+91 8560 287834 (Ext. HOD)",
+  cabin: "Department Building of CSE, RGUKT RK Valley",
+  experience: "12+ Years Academic & Research Experience",
+  publicationsCount: 24,
+  patentsCount: 2,
+  researchAreas: [
+    "Big Data Analysis",
+    "Data Mining",
+    "Machine Learning",
+    "Classification of Time Series Data",
+    "Association Rule Mining",
+  ],
+  coursesTaught: [
+    "Data Mining",
+    "Formal Languages and Automata Theory",
+    "Compiler Design",
+    "Pattern Recognition",
+    "Database Systems",
+  ],
+  officeHours: "Mon-Fri: 10:00 AM - 5:00 PM",
+  bio: "I currently hold the position of Assistant Professor in the Computer Science and Engineering department at Rajiv Gandhi University of Knowledge Technologies (also known as IIIT – RK Valley), in Andhra Pradesh, India, on a regular basis. I earned my Ph.D. in Computer Science and Engineering from The University of AIZU, Japan, M.E. in Computer Science and Automation from IISc Bangalore, and B.Tech. in CSE from S.V. University College of Engineering, Tirupati. My research focuses on data mining, air pollution and traffic congestion data analytics, recommender systems, and time series classification.",
+  gender: "m",
+  isHod: true,
+  image: "/images/leadership/penugonda-ravi-kumar.jpg",
+  educationDetails: "PhD (Computer Science and Engineering) — The University of AIZU, Aizu-wakamatsu, Japan (2020-2023)\nM.E (Computer Science and Automation) — Indian Institute of Science, Bangalore (2011-2013)\nB. Tech (Computer Science and Engineering) — S.V. University College of Engineering, Tirupati (2006-2010)",
+  teachingExperience: "Assistant Professor (regular basis) in RGUKT- RK Valley campus since 28th January 2017 to till date. Courses covered: Data Mining, Formal Languages and Automata Theory, and Compiler Design.\nLecturer (contractual basis) in RGUKT- RK Valley campus from 3rd July, 2013 to 27th January, 2017.",
+  administrativePositions: "Head of the Department, CSE\nIT Infrastructure Coordinator (14-09-2023 to till date; 01-07-2018 to 16-09-2020)\nAssociate IT Infrastructure Coordinator (2016–2018)\nM. Tech Central Coordinator (2014–2016)\nBranch Examination Coordinator (2013–2014)",
+  journalPapers: "1. P. Likhitha, P. Ravikumar, D. Saxena, R. U. Kiran and Y. Watanobe, \"k-PFPMiner: Top-k Periodic Frequent Patterns in Big Temporal Databases,\" IEEE Access, vol. 11, pp. 119033-119044, 2023.\n2. Pamalla, V., Rage, U.K., Penugonda, R. et al. \"A fundamental approach to discover closed periodic-frequent patterns in very large temporal databases.\" Appl Intell 53, 27344–27373 (2023).\n3. Uday Kiran, R., Veena, P., Ravikumar, P. et al. \"HDSHUI-miner: a novel algorithm for discovering spatial high-utility itemsets in high-dimensional spatiotemporal databases.\" Appl Intell 53, 8536–8561 (2023).\n4. H. N. Dao, P. Ravikumar et al., \"Finding Stable Periodic-Frequent Itemsets in Big Columnar Databases,\" IEEE Access, vol. 11, pp. 12504-12524, 2023.\n5. Kiran RU, Veena P, Ravikumar P et al. \"Efficient Discovery of Partial Periodic Patterns in Large Temporal Databases.\" Electronics, 2022; 11(10):1523.\n6. Watanobe, Y., Rahman, M.M., Matsumoto, T., Rage, U.K., Ravikumar, P. \"Online judge system: Requirements, architecture, and experiences.\" IJSEKE 32(06), 917–946 (2022).\n7. Ravikumar P et al. \"Efficient Discovery of Periodic-Frequent Patterns in Columnar Temporal Databases.\" Electronics, 2021; 10(12):1478.\n8. Veena Pamalla, Uday Kiran Rage, Ravikumar Penugonda et al. \"3P-ECLAT: Mining partial periodic patterns in columnar temporal databases.\" Applied Intelligence.",
+  conferencePapers: "1. Palla Likhitha, Penugonda Ravikumar et al. \"Discovering Top-k Periodic-Frequent Patterns in Very Large Temporal Databases.\" BDA 2022, Springer, pp. 200–210.\n2. Ravikumar, P. et al. \"Towards Efficient Discovery of Partial Periodic Patterns in Columnar Temporal Databases.\" ACIIDS 2022, LNCS vol 13758.\n3. P. Ravikumar et al. \"Discovering Geo-referenced Periodic-Frequent Patterns in Geo-referenced Time Series Databases.\" IEEE DSAA 2022, pp. 1-10.\n4. Hong N. Dao, Penugonda Ravikumar et al. \"Towards Efficient Discovery of Stable Periodic Patterns in Big Columnar Temporal Databases.\" IEA/AIE 2022, LNCS vol 13343.\n5. Veena, Pamalla, Ravikumar, Penugonda et al. \"Discovering Fuzzy Geo-referenced Periodic-Frequent Patterns.\" FUZZ-IEEE 2022.\n6. P. Ravikumar et al. \"A Novel Parameter-Free Energy Efficient Fuzzy Nearest Neighbor Classifier for Time Series Data.\" FUZZ-IEEE 2021.\n7. Likhitha, P., Ravikumar, P. et al. \"Discovering Closed Periodic-Frequent Patterns in Very Large Temporal Databases.\" IEEE BigData 2020.\n8. P. Ravikumar and V. S. Devi, \"Weighted feature-based classification of time series data.\" IEEE CIDM 2014.",
+  extendedBioHtml: `<p style="margin-bottom:1rem;"><a href="https://www.rguktrkv.ac.in/pdfdoc/RAVIP_Profile.pdf" target="_blank" rel="noopener noreferrer" style="color:var(--primary-maroon);font-weight:700;">Click here for full PDF profile ↗</a></p>
+<h4 style="color: var(--primary-dark); margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 700;">Books &amp; Book Chapters</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1rem;">
+  <li>Machine Learning and Artificial Intelligence Application — Dr. G. Preethi, Mr. Monelli Ayyavaraiah, Dr. Penugonda Ravi Kumar</li>
+  <li>Discovering Fuzzy Periodic Patterns in Quantitative Temporal Databases — Springer, Singapore (2021)</li>
+</ul>
+<h4 style="color: var(--primary-dark); margin-top: 1rem; margin-bottom: 0.5rem; font-weight: 700;">Patents Applied</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem;">
+  <li>Application No. 202241076114 A: "ENSEMBLE CLASSIFICATION BASED COVID-19 DIAGNOSIS FROM CHEST X-RAYS AND CT IMAGES" (Published 13/01/2023, India)</li>
+  <li>"TIME SERIES CLASSIFYING DEVICE, TIME SERIES CLASSIFYING PROGRAM, AND TIME SERIES CLASSIFYING METHOD" (University of AIZU)</li>
+</ul>`,
 };
