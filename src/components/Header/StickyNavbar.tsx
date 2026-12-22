@@ -133,7 +133,7 @@ export default function StickyNavbar() {
             {/* Institute Dropdown */}
             <li 
               className={`nav-item ${isActive("/about") ? "active" : ""} ${pinnedDropdown === "institute" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
+              onMouseEnter={() => { setPinnedDropdown(null); setForceClosed(false); }}
             >
               <Link href="/about" className="nav-link" onClick={(e) => handleDropdownClick(e, "institute")}>
                 Institute
@@ -172,7 +172,7 @@ export default function StickyNavbar() {
             {/* Administration */}
             <li 
               className={`nav-item ${isActive("/administration") ? "active" : ""} ${pinnedDropdown === "administration" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
+              onMouseEnter={() => { setPinnedDropdown(null); setForceClosed(false); }}
             >
               <Link href="/administration" className="nav-link" onClick={(e) => handleDropdownClick(e, "administration")}>
                 Administration
@@ -248,7 +248,7 @@ export default function StickyNavbar() {
             {/* Academics Mega Menu */}
             <li 
               className={`nav-item ${isActive("/academics") ? "active" : ""} ${pinnedDropdown === "academics" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
+              onMouseEnter={() => { setPinnedDropdown(null); setForceClosed(false); }}
             >
               <Link href="/academics" className="nav-link" onClick={(e) => handleDropdownClick(e, "academics")}>
                 Academics
@@ -263,8 +263,8 @@ export default function StickyNavbar() {
                 <Link href="/academics/academic-audit-reports" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Academic Audit Reports
                 </Link>
-                <Link href="/academics/faculty-ethics" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
-                  Faculty Ethics
+                <Link href="/academics/academic-calendar" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
+                  Academic Calendar
                 </Link>
                 <Link href="/academics/academic-programmes" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Academic Programmes
@@ -272,9 +272,24 @@ export default function StickyNavbar() {
                 <Link href="/academics/academic-regulations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Academic Regulations
                 </Link>
-                <Link href="/academics/academic-calendar" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
-                  Academic Calendar
-                </Link>
+                <div className="nested-dropdown-container" style={{ position: "relative" }}>
+                  <Link href="/admissions" className="dropdown-link" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }} onClick={() => setPinnedDropdown(null)}>
+                    Admissions
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                  </Link>
+                  <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, marginLeft: "-12px", paddingLeft: "28px", zIndex: 100 }}>
+                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0", width: "240px", minWidth: "unset", gridTemplateColumns: "1fr", padding: "1.1rem" }}>
+                      <div>
+                        <div className="mega-column-title">Admissions</div>
+                        <ul className="mega-menu-list">
+                          <li><Link href="/admissions" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>UG Admissions</Link></li>
+                          <li><Link href="/admissions" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>PG Admissions</Link></li>
+                          <li><Link href="/admissions" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Ph.D Admissions</Link></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <Link href="/curriculum" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Curricula
                 </Link>
@@ -290,7 +305,7 @@ export default function StickyNavbar() {
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
                   </Link>
                   <div className="nested-menu-content" style={{ position: "absolute", left: "100%", top: 0, display: "none", paddingLeft: "10px", zIndex: 100 }}>
-                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0" }}>
+                    <div className="mega-menu" style={{ background: "#fff", borderRadius: "8px", boxShadow: "0 10px 25px rgba(0,0,0,0.15)", border: "1px solid #e2e8f0", width: "680px", minWidth: "unset", maxWidth: "calc(100vw - 560px)", gridTemplateColumns: "minmax(0, 1.35fr) minmax(0, 1fr)", gap: "1rem", padding: "1.1rem", whiteSpace: "normal", overflow: "hidden" }}>
                       <div>
                       <div className="mega-column-title">Engineering Disciplines</div>
                       <ul className="mega-menu-list">
@@ -326,24 +341,23 @@ export default function StickyNavbar() {
                   </div>
                 </div>
               </div>
+                <Link href="/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
+                  Examination Circulars
+                </Link>
                 <Link href="/academics/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
                   Examinations
                 </Link>
-                <Link href="/examinations" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
-                  Examination Circulars
+                <Link href="/academics/faculty-ethics" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>
+                  Faculty Ethics
                 </Link>
               </div>
             </li>
 
-            {/* Admissions */}
-            <li className={`nav-item ${isActive("/admissions") ? "active" : ""}`}>
-              <Link href="/admissions" className="nav-link" onClick={() => setPinnedDropdown(null)}>Admissions</Link>
-            </li>
 
             {/* Students */}
             <li 
               className={`nav-item ${isActive("/students") || isActive("/library") ? "active" : ""} ${pinnedDropdown === "students" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
+              onMouseEnter={() => { setPinnedDropdown(null); setForceClosed(false); }}
             >
               <Link href="/students" className="nav-link" onClick={(e) => handleDropdownClick(e, "students")}>
                 Students
@@ -372,7 +386,7 @@ export default function StickyNavbar() {
             {/* Research */}
             <li 
               className={`nav-item ${isActive("/research") ? "active" : ""} ${pinnedDropdown === "research" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
+              onMouseEnter={() => { setPinnedDropdown(null); setForceClosed(false); }}
             >
               <Link href="/research" className="nav-link" onClick={(e) => handleDropdownClick(e, "research")}>
                 Research
@@ -399,7 +413,7 @@ export default function StickyNavbar() {
             {/* Tenders & Careers */}
             <li 
               className={`nav-item ${isActive("/tenders") || isActive("/careers") ? "active" : ""} ${pinnedDropdown === "tenders" ? "pinned" : ""}`}
-              onMouseEnter={() => setPinnedDropdown(null)}
+              onMouseEnter={() => { setPinnedDropdown(null); setForceClosed(false); }}
             >
               <Link href="/tenders" className="nav-link" onClick={(e) => handleDropdownClick(e, "tenders")}>
                 Tenders
