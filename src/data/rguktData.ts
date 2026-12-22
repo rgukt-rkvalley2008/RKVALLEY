@@ -176,129 +176,191 @@ export const RGUKT_DATA = {
     {
       id: "ao",
       title: "Administrative Officer",
-      name: "Dr. Penugonda Ravi Kumar",
-      qualifications: "Administrative Officer(I/c), Assistant Professor in Department of CSE Engg",
+      name: "Dr. Ratna Kumari. Ch",
+      qualifications: "Assistant Professor, Department of Computer Science and Engineering | PhD, M.Tech (University of Hyderabad)",
       designation: "Administrative Officer(I/c)",
-      image: "/images/governing-council/Dr_Penugonda_Ravi_Kumar.jpg",
-      message: "Dr. Penugonda Ravi Kumar brings a strong blend of academic excellence in CSE and robust administrative capability to the institution.",
-      profile: `<p>I currently hold the position of Assistant Professor in the Computer Science and Engineering department at Rajiv Gandhi University of Knowledge Technologies (also known as IIIT – RK Valley), in Andhra Pradesh, India, on a regular basis. My academic journey has been diverse and enriching. I earned my Ph.D. in Computer Science and Engineering from The University of AIZU, situated in Aizu-Wakamatsu, Fukushima, Japan. Prior to that, I achieved my Master of Engineering degree in Computer Science from the prestigious Indian Institute of Science in Bangalore, Karnataka, India. My foundational education in Computer Science and Engineering took place at Sri Venkateswara University College of Engineering, where I earned my bachelor's degree.</p>
-<p style="margin-top: 1rem;">My research interests span various domains within computer science, with a focus on cutting-edge areas such as data mining, air pollution data analytics, traffic congestion data analytics, recommender systems, and time series classification. I am dedicated to exploring innovative solutions to real-world problems through my research endeavors.</p>
-<p style="margin-top: 1rem;">Over the course of my academic career, I have contributed significantly to the scholarly community. My research findings have been disseminated through publications in esteemed journals like IEEE Access, Applied Intelligence, and Electronics. Additionally, I have presented my work at prominent international conferences, including IEEE International Conference on Fuzzy Systems (FUZZ-IEEE), IEEE International Conference on Big Data (IEEE BigData), IEEE International Conference on Data Science and Advanced Analytics (DSAA), Asian Conference on Intelligent Information and Database Systems (ACIIDS), IEEE Symposium on Computational Intelligence and Data Mining (CIDM), International Conference on Industrial, Engineering and Other Applications of Applied Intelligent Systems (IEA/AIE), International Conference on Database and Expert Systems Applications (DEXA), International Conference on Soft Computing and Machine Intelligence (ISCMI), and Big Data Analytics (BDA).</p>
-<p style="margin-top: 1rem;">My commitment to advancing knowledge and contributing to the academic community remains steadfast, and I look forward to furthering my research and educational endeavors.</p>
+      image: "/images/leadership/ratna-kumari.jpg",
+      message: "Dr. Ratna Kumari. Ch brings extensive academic leadership in Computer Science and Engineering along with rich administrative experience at RGUKT RK Valley.",
+      profile: `<p><strong>Assistant Professor</strong> &mdash; Department of Computer Science and Engineering, RGUKT RK Valley.</p>
+<p style="margin-top: 0.75rem;">
+  <strong>Education:</strong> PhD, M.Tech (University of Hyderabad)<br />
+  <strong>Department:</strong> Computer Science and Engineering<br />
+  <strong>Email:</strong> <a href="mailto:ratnamala3784@gmail.com" style="color: var(--primary-maroon); text-decoration: none; font-weight: 600;">ratnamala3784@gmail.com</a>
+</p>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Follow Me</h4>
+<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem;">
+  <a href="https://scholar.google.co.in/citations?user=SSjzdzgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; padding: 0.45rem 0.9rem; border-radius: 8px; background: #fdf2f4; border: 1px solid #fecdd3; color: var(--primary-maroon); font-weight: 600; font-size: 0.88rem; text-decoration: none;">Google Scholar (h-index: 6, Citations: 143)</a>
+  <a href="https://www.scopus.com/authid/detail.uri?authorId=57052904000" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; padding: 0.45rem 0.9rem; border-radius: 8px; background: #fdf2f4; border: 1px solid #fecdd3; color: var(--primary-maroon); font-weight: 600; font-size: 0.88rem; text-decoration: none;">Scopus Author ID: 57052904000</a>
+  <a href="https://dblp.org/pid/190/2210.html" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; padding: 0.45rem 0.9rem; border-radius: 8px; background: #fdf2f4; border: 1px solid #fecdd3; color: var(--primary-maroon); font-weight: 600; font-size: 0.88rem; text-decoration: none;">DBLP</a>
+</div>
 
 <h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Education</h4>
-<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.8rem;">
+<table style="width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.88rem;">
   <thead style="background: #f8fafc; text-align: left;">
     <tr>
-      <th style="width: 30%; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;">Course</th>
-      <th style="width: 55%; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;">College/University</th>
-      <th style="width: 15%; padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0;">Year of Passing</th>
+      <th style="width: 14%; padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;">Year</th>
+      <th style="width: 46%; padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0;">Degree</th>
+      <th style="width: 40%; padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0;">Institution</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">PhD (Computer Science and Engineering)</td>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">The University of AIZU, Aizu-wakamatsu, Japan.</td>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top;">2020-2023</td>
+      <td style="padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">2024</td>
+      <td style="padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">Doctor of Philosophy (Ph.D) in Computer Science and Engineering</td>
+      <td style="padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top;">JNTUH, Hyderabad</td>
     </tr>
     <tr>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">M.E (Computer Science and Automation)</td>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">Indian Institute of Science, Bangalore. (Top most university in India. QS World Ranking # 184)</td>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top;">2011-2013</td>
+      <td style="padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">2009</td>
+      <td style="padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">Master of Technology in Computer Science</td>
+      <td style="padding: 0.55rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top;">University of Hyderabad</td>
     </tr>
     <tr>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">B. Tech (Computer Science and Engineering)</td>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; vertical-align: top;">S.V. University College of Engineering, Tirupati.</td>
-      <td style="padding: 0.5rem 0.75rem; border-bottom: 1px solid #e2e8f0; vertical-align: top;">2006-2010</td>
+      <td style="padding: 0.55rem 0.75rem; border-right: 1px solid #e2e8f0; vertical-align: top;">2005</td>
+      <td style="padding: 0.55rem 0.75rem; border-right: 1px solid #e2e8f0; vertical-align: top;">Bachelor of Technology in Computer Science and Information Technology</td>
+      <td style="padding: 0.55rem 0.75rem; vertical-align: top;">JNTUH, Hyderabad</td>
     </tr>
   </tbody>
 </table>
 
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Research Interest</h4>
-<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li>Big Data Analysis</li>
-  <li>Data Mining</li>
-  <li>Machine Learning</li>
-  <li>Classification of Time Series Data</li>
-  <li>Association Rule Mining</li>
-</ul>
-
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Journal Publications</h4>
-<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li style="margin-bottom: 0.5rem;">P. Likhitha, P. Ravikumar, D. Saxena, R. U. Kiran and Y. Watanobe, "k-PFPMiner: Top-k Periodic Frequent Patterns in Big Temporal Databases," in IEEE Access, vol. 11, pp. 119033-119044, 2023, doi: 10.1109/ACCESS.2023.3325839.</li>
-  <li style="margin-bottom: 0.5rem;">Pamalla, V., Rage, U.K., Penugonda, R. et al. A fundamental approach to discover closed periodic-frequent patterns in very large temporal databases. Appl Intell 53, 27344–27373 (2023).</li>
-  <li style="margin-bottom: 0.5rem;">Uday Kiran, R., Veena, P., Ravikumar, P. et al. HDSHUI-miner: a novel algorithm for discovering spatial high-utility itemsets in high-dimensional spatiotemporal databases. Appl Intell 53, 8536–8561 (2023).</li>
-  <li style="margin-bottom: 0.5rem;">H. N. Dao, P. Ravikumar, P. Likhitha, U. K. Rage, Y. Watanobe and I. Paik, "Finding Stable Periodic-Frequent Itemsets in Big Columnar Databases," in IEEE Access, vol. 11, pp. 12504-12524, 2023, doi: 10.1109/ACCESS.2023.3241313.</li>
-  <li style="margin-bottom: 0.5rem;">Kiran RU, Veena P, Ravikumar P, Saideep C, Zettsu K, Shang H, Toyoda M, Kitsuregawa M, Reddy PK. Efficient Discovery of Partial Periodic Patterns in Large Temporal Databases. Electronics. 2022; 11(10):1523.</li>
-  <li style="margin-bottom: 0.5rem;">Watanobe, Y., Rahman, M.M., Matsumoto, T., Rage, U.K., Ravikumar, P.: Online judge system: Requirements, architecture, and experiences. International Journal of Software Engineering and Knowledge Engineering 32(06), 917–946 (2022)</li>
-  <li style="margin-bottom: 0.5rem;">Ravikumar P, Likhitha P, Venus Vikranth Raj B, Uday Kiran R, Watanobe Y, Zettsu K. Efficient Discovery of Periodic-Frequent Patterns in Columnar Temporal Databases. Electronics. 2021; 10(12):1478.</li>
-  <li style="margin-bottom: 0.5rem;">Veena Pamalla, Uday Kiran Rage, Ravikumar Penugonda, Likhitha Palla, Yutaka Watanobe, Sadanori Ito, Koji Zettsu, Masashi Toyoda, and Venus vikranth raj Bathala. "3P-ECLAT: Mining partial periodic patterns in columnar temporal databases." Appllied Intelligence (Accepted and waiting for publishing)</li>
-</ul>
-
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Conference Publications</h4>
-<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li style="margin-bottom: 0.5rem;">Palla Likhitha, Penugonda Ravikumar, Rage Uday Kiran, and Yutaka Watanobe. 2023. Discovering Top-k Periodic-Frequent Patterns in Very Large Temporal Databases. In Big Data Analytics: 10th International Conference, BDA 2022.</li>
-  <li style="margin-bottom: 0.5rem;">Ravikumar, P. et al. (2022). Towards Efficient Discovery of Partial Periodic Patterns in Columnar Temporal Databases. In: Intelligent Information and Database Systems. ACIIDS 2022.</li>
-  <li style="margin-bottom: 0.5rem;">P. Ravikumar, R. U. Kiran, P. Likhitha, T. Chandrasekhar, Y. Watanobe and K. Zettsu, "Discovering Geo-referenced Periodic-Frequent Patterns in Geo-referenced Time Series Databases," 2022 IEEE 9th International Conference on Data Science and Advanced Analytics (DSAA), Shenzhen, China, 2022, pp. 1-10.</li>
-  <li style="margin-bottom: 0.5rem;">Hong N. Dao, Penugonda Ravikumar, P. Likitha, Bathala Venus Vikranth Raj, R. Uday Kiran, Yutaka Watanobe & Incheon Paik, Towards Efficient Discovery of Stable Periodic Patterns in Big Columnar Temporal Databases. IEA/AIE 2022.</li>
-  <li style="margin-bottom: 0.5rem;">Veena, Pamalla and Ravikumar, Penugonda and Kwangwari, Kundai and Kiran, R. Uday and Goda, Kazuo and Watanobe, Yutaka and Zettsu, Koji, "Discovering Fuzzy Geo-referenced Periodic-Frequent Patterns in Geo-referenced Time Series Databases," 2022 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE), Padua, Italy, 2022, pp. 1-8.</li>
-  <li style="margin-bottom: 0.5rem;">P. Ravikumar et al., "A Novel Parameter-Free Energy Efficient Fuzzy Nearest Neighbor Classifier for Time Series Data," 2021 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE), Luxembourg, Luxembourg, 2021, pp. 1-6.</li>
-  <li style="margin-bottom: 0.5rem;">Penugonda Ravikumar, Palla, L., Rage, U.K., Watanobe, Y., Zettsu, K. (2021). Towards Efficient Discovery of Periodic-Frequent Patterns in Columnar Temporal Databases. IEA/AIE 2021.</li>
-  <li style="margin-bottom: 0.5rem;">Bommisetty, S.C., Penugonda, R., Rage, U.K., Dao, M.S., Zettsu, K. (2021). Discovering Spatial High Utility Itemsets in High-Dimensional Spatiotemporal Databases. IEA/AIE 2021.</li>
-  <li style="margin-bottom: 0.5rem;">Watanobe, Y., Rahman, M.M., Rage, U.K., Penugonda, R. (2021). Online Automatic Assessment System for Program Code: Architecture and Experiences. IEA/AIE 2021.</li>
-  <li style="margin-bottom: 0.5rem;">Dao, H. N., Ravikumar, P., Likitha, P., Raj, B. V. V., Kiran, R. U., Watanobe, Y., & Paik, I. (2022). Towards efficient discovery of stable periodic patterns in big columnar temporal databases. International Conference on Industrial, Engineering and Other Applications of Applied Intelligent Systems, 831–843.</li>
-  <li style="margin-bottom: 0.5rem;">So Nakamura, R. Uday Kiran, P. Likhitha, P. Ravikumar, Yutaka Watanobe, Minh Son Dao, Koji Zettsu & Masashi Toyoda. Efficient Discovery of Partial Periodic-Frequent Patterns in Temporal Databases. DEXA 2021.</li>
-  <li style="margin-bottom: 0.5rem;">Likhitha, P. and Ravikumar, P. and Uday Kiran, R. and Hayamizu, Yuto and Goda, Kazuo and Toyoda, Masashi and Zettsu, Koji and Shrivastava, Sourabh, "Discovering Closed Periodic-Frequent Patterns in Very Large Temporal Databases," 2020 IEEE International Conference on Big Data (Big Data), Atlanta, GA, USA, 2020, pp. 4700-4709.</li>
-  <li style="margin-bottom: 0.5rem;">Kiran, R. Uday and Saideep, C. and Ravikumar, Penugonda and Zettsu, Koji and Toyoda, Masashi and Kitsuregawa, Masaru and Reddy, P. Krishna, "Discovering Fuzzy Periodic-Frequent Patterns in Quantitative Temporal Databases," 2020 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE), Glasgow, UK, 2020, pp. 1-8.</li>
-  <li style="margin-bottom: 0.5rem;">P. Ravikumar and V. S. Devi, "Weighted feature-based classification of time series data," 2014 IEEE Symposium on Computational Intelligence and Data Mining (CIDM), Orlando, FL, USA, 2014, pp. 222-228.</li>
-  <li style="margin-bottom: 0.5rem;">P. Ravikumar and V. S. Devi, "Fast Classification of Time Series Data," 2014 International Conference on Soft Computing and Machine Intelligence, New Delhi, India, 2014, pp. 42-45.</li>
-  <li style="margin-bottom: 0.5rem;">P. Ravikumar and V. Susheela Devi, "Fuzzy classification of time series data," 2013 IEEE International Conference on Fuzzy Systems (FUZZ-IEEE), Hyderabad, India, 2013, pp. 1-6.</li>
-</ul>
-
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">List of Books Published</h4>
-<p style="margin-bottom: 1.5rem;">Machine Learning and Artificial Intelligence Application - Dr. G. Preethi, Mr. Monelli Ayyavaraiah, Dr. Penugonda Ravi Kumar</p>
-
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">List of Book Chapters Published</h4>
-<p style="margin-bottom: 1.5rem;">Veena, P., Uday Kiran, R., Ravikumar, P., Aggrawal, S. (2021). Discovering Fuzzy Periodic Patterns in Quantitative Temporal Databases. In: Kiran, R.U., Fournier-Viger, P., Luna, J.M., Lin, J.CW., Mondal, A. (eds) Periodic Pattern Mining. Springer, Singapore.</p>
-
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">List of Patents Applied</h4>
-<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li style="margin-bottom: 0.5rem;">I have applied for a patent with Application No.202241076114 A and title of the invention is "ENSEMBLE CLASSIFICATION BASED COVID-19 DIAGNOSIS FROM CHEST X-RAYS AND CT IMAGES" and this application is published at The Patent Office Journal No. 02/2023 dated 13/01/2023, India.</li>
-  <li style="margin-bottom: 0.5rem;">I have applied for a patent during my studies at the University of AIZU and title of the invention is "TIME SERIES CLASSIFYING DEVICE, TIME SERIES CLASSIFYING PROGRAM, AND TIME SERIES CLASSIFYING METHOD".</li>
-</ul>
-
 <h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Teaching Experience</h4>
 <ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li style="margin-bottom: 0.5rem;">Assistant Professor (regular basis) in RGUKT- RK Valley campus since 28th January 2017 to till date, Courses covered includes Data Mining, Formal Languages and Automata Theory, and Compiler Design.</li>
-  <li style="margin-bottom: 0.5rem;">Worked as a Lecturer (contractual basis) in RGUKT- RK Valley campus from 3rdJuly, 2013 to 27th January, 2017. Courses covered: Formal Languages and Automata Theory, Pattern Recognition and its applications, Database systems, Data Mining and Compiler Design.</li>
+  <li style="margin-bottom: 0.5rem;">Currently working as Assistant Professor in the Department of Computer Science and Engineering, RGUKT RK Valley since Jul 2016</li>
+  <li style="margin-bottom: 0.5rem;">Assistant Professor (Regular) in Department of Computer Science and Engineering, UCEK, JNTUK, Kakinada from Jan 2013 to Jul 2016</li>
+  <li style="margin-bottom: 0.5rem;">Lecturer in the Department of Computer Science and Engineering, RGUKT RK Valley from Nov 2010 to Jan 2013</li>
 </ul>
 
-<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Professional Development Activities</h4>
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Details of Journal Publications</h4>
 <ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li style="margin-bottom: 0.5rem;"><strong>2017-18 ::</strong> Attended Faculty Development Programme (FDP) on Hadoop Big Data Analytics ASSAGOA, One day National Conference on Remote Sensing Application, Orientation Programme in JNTU HRDC - Hyderabad, and Refresher course on Entrepreneurship in SVUHRDC -Tirupati</li>
-  <li style="margin-bottom: 0.5rem;"><strong>2016-17 ::</strong> Attended Faculty Development Programme (FDP) on AWS in JNTU pulivendula, and IBM Business Analytics FDP SRKR Bhimvaram.</li>
-  <li style="margin-bottom: 0.5rem;"><strong>2015-16 ::</strong> Presented several papers in international Conference Emerging Trends on Engineering, SVUCE, Tirupathi.</li>
-  <li style="margin-bottom: 0.5rem;"><strong>2014-15 ::</strong> Presented two papers in IEEE Symposium Series on Computational Intelligence and Data Mining(SSCI-CIDM 2014), and International Conference on Soft Computing & Machine Intelligence(ISCMI-2014)</li>
-  <li style="margin-bottom: 0.5rem;"><strong>2013-14 ::</strong> Presented a paper in IEEE International Conference on Fuzzy systems (FUZZ-IEEE2013)</li>
+  <li style="margin-bottom: 0.5rem;">HydroTransNet: A Transformer-Based Model for Enhanced Water Quality Prediction, <em>Mathematical Modelling of Engineering Problems</em>, 12(4), 2025 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Model for Fake News Detection Using AI Technique, <em>International Journal of Safety and Security Engineering</em>, 2023, 13(1), pp. 121-128 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Resource Based Attacks Security Using RPL Protocol in Internet of Things, <em>Ingenierie des Systemes d'Information</em>, 2022, 27(1), pp. 165-170 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">An Effective Optimization of Time and Cost Estimation for Prefabrication Construction Management Using Artificial Neural Networks, <em>Revue d'Intelligence Artificielle</em>, 2022, 36(1), pp. 115-123 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Towards the Construction of Reed-Muller Code Based Symmetric Key FHE, <em>Ingenierie des Systemes d'Information</em>, 2021, 26(6), pp. 585-590 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Hybrid approach for detection of objects from images using fisher vector and PSO based CNN, <em>Ingenierie des Systemes d'Information</em>, 2021, 26(5), pp. 483-489</li>
+  <li style="margin-bottom: 0.5rem;">A modified symmetric key fully homomorphic encryption scheme based on Read-Muller Code, <em>Baghdad Science</em>, 2021, 18, pp. 899-906 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">A novel fast searching algorithm based on least square regression, <em>Revue d'Intelligence Artificielle</em>, 2021, 35(1), pp. 93-98 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Additively LWE Based Homomorphic Encryption for Compact Devices with Enhanced Security, <em>Int. J. Netw. Secur.</em>, 21(3): 378-383 (2019) [DBLP]</li>
+  <li style="margin-bottom: 0.5rem;">Word Reordering using Rule Based Parser in Machine Translation, <em>International Journal of Advanced Research in Computer Science</em>, Volume 6, No. 3, May 2015 (Special Issue), ISSN No. 0976-5697 [UGC Referred]</li>
+  <li style="margin-bottom: 0.5rem;">Confidential Data Aggregation in Wireless Sensor Networks Using Coding Theory, <em>International Journal on Recent and Innovation Trends in Computing and Communication</em>, ISSN: 2321-8169, Volume: 4 Issue: 9, pp. 84-85</li>
+  <li style="margin-bottom: 0.5rem;">Adoption of cloud computing in education and learning, <em>International Journal of Advanced Research in Computer and Communication Engineering</em>, 2.10 (2013): 4160-4163</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Details of Conference Publications</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.5rem;">Deep Learning-based Segmentation and Computer Vision-based Ultrasound Imagery Techniques, <em>Fifth International Conference on Electrical, Computer and Communication Technologies (ICECCT)</em>, 1-4, 2023 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">A Smart Recommendation System for Medicine using Intelligent NLP Techniques, <em>International Conference on Automation, Computing and Renewable Systems (ICACRS 2022)</em> - Proceedings, 2022, pp. 1081-1084, IEEE [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Homomorphic Encryption: Review and Applications, <em>Lecture Notes on Data Engineering and Communications Technologies</em>, Springer, 2020, 37, pp. 273-281 [Scopus]</li>
+  <li style="margin-bottom: 0.5rem;">Reed-Muller Code Based Symmetric Key Fully Homomorphic Encryption Scheme, <em>International Conference in Information Systems Security (ICISS)</em>, Springer, 2016: 499-508</li>
+  <li style="margin-bottom: 0.5rem;">A novel compression technique for DNA sequence compaction, <em>IEEE Xplore</em>, 2017, pp. 1351-1354, 7955660</li>
+  <li style="margin-bottom: 0.5rem;">Secure Image processing using LWE based Homomorphic encryption, <em>2015 IEEE International Conference on Electrical, Computer and Communication Technologies (ICECCT)</em></li>
+  <li style="margin-bottom: 0.5rem;">Proficient LWE-based encryption using CAN compression algorithm, <em>2015 Conference on Power, Control, Communication and Computational Technologies for Sustainable Growth (PCCCTSG)</em>, IEEE, 2015, pp. 304-307, doi: 10.1109/PCCCTSG.2015.7503951</li>
+  <li style="margin-bottom: 0.5rem;">An efficient LWE-based additively homomorphic encryption with shorter public keys, <em>Progress in Intelligent Computing Techniques: Theory, Practice, and Applications: Proceedings of ICACNI 2016</em>, Volume 2, Springer Singapore, 2018</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Research Guidance</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li>Guiding 2 PhD Scholars (1 Full Time and 1 Part Time)</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Funded Projects Handled</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.5rem;">Establishment of IDEA Lab, RGUKT RK Valley funded by AICTE &ndash; 90 Lakhs</li>
+  <li style="margin-bottom: 0.5rem;">RGUKT Innovative Project - Development of Campus maintenance system funded by RGUKT in 2022, 0.6 Lakhs</li>
 </ul>
 
 <h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Administrative Responsibilities</h4>
-<p style="margin-bottom: 0.5rem;">As a faculty at RGUKT- RK Valley, I have carried out several additional administrative responsibilities along with teaching. My past and current responsibilities at RGUKT RK valley are listed below:</p>
 <ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li>IT Infrastructure in-charge from 01-10-2015 to 01-07-2016</li>
-  <li>Associate IT Infrastructure Coordinator from 20-07-2016 to 27-01-2017</li>
-  <li>Branch Examination Coordinator from 03-07-2013 to 22-07-2014</li>
-  <li>M. Tech Central Coordinator from 23-06-2014 to 22-06-2016</li>
-  <li>Department of Disciplinary committee from 2013 to till date.</li>
-  <li>Associate IT Infrastructure Coordinator from 28-01-2017 to 30-06-2018.</li>
-  <li>IT Infrastructure Coordinator from 01-07-2018 to 16-09-2020.</li>
-  <li>IT Infrastructure Coordinator from 14-09-2023 to till date.</li>
+  <li style="margin-bottom: 0.4rem;">BoS Chair Person for curriculum revision of B.Tech Computer Science and Engineering, RGUKT, 2025</li>
+  <li style="margin-bottom: 0.4rem;">Head of the Department of Computer Science and Engineering, RGUKT, RK Valley &ndash; May 2025 to till date</li>
+  <li style="margin-bottom: 0.4rem;">Research &amp; Development Coordinator, RGUKT RK Valley &ndash; Dec 2024 to till date</li>
+  <li style="margin-bottom: 0.4rem;">Co-Coordinator, AICTE &ndash; IDEA Lab, RGUKT, RK Valley, Feb 2024 to till date</li>
+  <li style="margin-bottom: 0.4rem;">Dean of Academics, RGUKT RK Valley - May 2022 to Oct 2024</li>
+  <li style="margin-bottom: 0.4rem;">Admission Convenor - 2024, RGUKT RKV and Ongole campus 6 Years Integrated B.Tech Course</li>
+  <li style="margin-bottom: 0.4rem;">BoS Member for curriculum revision of B.Tech Computer Science and Engineering and Information Technology (PUC) RGUKT, 2020</li>
+  <li style="margin-bottom: 0.4rem;">BoS Member for curriculum revision of B.Tech Computer Science and Engineering and Information Technology (PUC) RGUKT, 2023</li>
+  <li style="margin-bottom: 0.4rem;">BoS Member for curriculum development of M.Tech in Artificial Intelligence and Machine Learning, RGUKT, 2021</li>
+  <li style="margin-bottom: 0.4rem;">Dean of Student Welfare, RGUKT RK Valley - Sep 2016 to Aug 2018</li>
+  <li style="margin-bottom: 0.4rem;">Administrative Officer, RGUKT RK Valley - Aug 2018 to Nov 2019</li>
+  <li style="margin-bottom: 0.4rem;">Head of the Department of Computer Science and Engineering, RGUKT, RK Valley, Aug 2021 to May 2022</li>
+  <li style="margin-bottom: 0.4rem;">NSS Program Officer, RGUKT RK Valley</li>
+  <li style="margin-bottom: 0.4rem;">Head of the Department of Computer Science and Engineering, RGUKT, RK Valley - Nov 2010 to Jan 2013</li>
+  <li style="margin-bottom: 0.4rem;">IT Infra Coordinator, RGUKT, RK Valley - Dec 2010 to Jan 2013</li>
+  <li style="margin-bottom: 0.4rem;">Admission Convenor - 2022, RGUKT RKV and Ongole campus 6 Years Integrated B.Tech Course</li>
+  <li style="margin-bottom: 0.4rem;">Admission Convenor - 2023, RGUKT RKV and Ongole campus 6 Years Integrated B.Tech Course</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Achievements / Awards</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.4rem;">Received Savitri Bhai Phule National best teacher award - 2025, SPLTO, Andhra Pradesh</li>
+  <li style="margin-bottom: 0.4rem;">Received the Mahila Dhatri Puraskar 2025 on the occasion of Women's Day 2025, awarded by the Vivekananda Foundation, Kadapa District</li>
+  <li style="margin-bottom: 0.4rem;"><a href="https://nptel.ac.in/localchapter/lcstars/2258/sem224" target="_blank" rel="noopener noreferrer" style="color: var(--primary-maroon); text-decoration: underline; font-weight: 600;">NPTEL Discipline Star in Jul-Dec 2024</a></li>
+  <li style="margin-bottom: 0.4rem;">UGC NET Qualified in Computer Science</li>
+  <li style="margin-bottom: 0.4rem;">Qualified GATE 2012 in Computer Science and Engineering</li>
+  <li style="margin-bottom: 0.4rem;">Qualified GATE 2007 in Information Technology</li>
+  <li style="margin-bottom: 0.4rem;">AP SET - 2012 Qualified in Computer Science</li>
+  <li style="margin-bottom: 0.4rem;">Best M.Tech Project award by University of Hyderabad</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Courses Taught</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li>Artificial Intelligence and Neural Networks (PG M.Tech - AIML)</li>
+  <li>Cryptography and Network Security</li>
+  <li>Computer Organization and Architecture</li>
+  <li>Advanced Data Structures (to PG M.Tech - AIML)</li>
+  <li>Natural Language Processing (to PG M.Tech - AIML)</li>
+  <li>Computer Vision (to PG M.Tech - AIML)</li>
+  <li>Database Management Systems</li>
+  <li>Data Structures</li>
+  <li>Formal Languages and Automata Theory</li>
+  <li>Operating Systems</li>
+  <li>Advanced Data Structures and Algorithms (to PG M.Tech - Computer Science in JNTUK)</li>
+  <li>Advanced Data Structures and Algorithms (to PG M.Tech - Information Technology in JNTUK)</li>
+  <li>Mobile Computing (to PG M.Tech - Information Technology in JNTUK)</li>
+  <li>Mobile Computing (to PG MCA in JNTUK)</li>
+  <li>Digital Image Processing</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Professional Developmental Activities</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.4rem;">ATAL AICTE IDEA LAB, Basic Faculty Development Program (FDP), 29th April - 3rd May 2025 at Visvesvaraya Technological University, Center for Post Graduation Studies, Muddenahalli, Chikballapur District, Karnataka</li>
+  <li style="margin-bottom: 0.4rem;">FDP: 12-Week NPTEL Online Course Deep Learning for Natural Language Processing Analysis, IIT Madras, in 2025</li>
+  <li style="margin-bottom: 0.4rem;">FDP: 12-Week NPTEL Online Course on Introduction to Algorithms and Analysis, IIT Madras, in 2024</li>
+  <li style="margin-bottom: 0.4rem;">FDP: 12-Week NPTEL Online Course on Machine Learning, IIT Kharagpur, in 2023</li>
+  <li style="margin-bottom: 0.4rem;">FDP: 12-Week NPTEL Online Course on Computer Organization and Architecture, IIT Kharagpur, in 2020</li>
+  <li style="margin-bottom: 0.4rem;">ATAL - Online FDP on Data Science, conducted by UCEK, JNTUK, in 2020</li>
+  <li style="margin-bottom: 0.4rem;">2-Week Refresher Course on Internet of Things, JNTUH, in 2020</li>
+  <li style="margin-bottom: 0.4rem;">2-Week Faculty Development Program, Dy Patil College of Engg. &amp; Tech, Kolhapur, in 2020</li>
+  <li style="margin-bottom: 0.4rem;">1-Week International FDP on ICT tools, in 2020</li>
+  <li style="margin-bottom: 0.4rem;">1-Week FDP on LATEX training program, Sanjay Ghodawat University and IIT Bombay, in 2020</li>
+  <li style="margin-bottom: 0.4rem;">2-Week Faculty Development Program, Teaching Learning Centre, University of Delhi, 2020</li>
+  <li style="margin-bottom: 0.4rem;">FDP: 12-Week NPTEL Online Course on Cryptography and Network Security, IIT Kharagpur, in 2019</li>
+  <li style="margin-bottom: 0.4rem;">FDP: 12-Week NPTEL Online Course on Problem Solving through C, IIT Kharagpur, in 2019</li>
+  <li style="margin-bottom: 0.4rem;">Attended Springer International Conference on Information Systems Security - 2014 (ICISS-2014) at IDBRT, Hyderabad in 2014</li>
+  <li style="margin-bottom: 0.4rem;">Presented a paper in Springer International Conference on Information Systems Security - 2016 (ICISS-2016), Springer, at MIT, Jaipur</li>
+  <li style="margin-bottom: 0.4rem;">Presented a paper in Springer International Conference on Advances in Data Science and Management: Proceedings of ICDSM 2019, Springer, Gandhi Institute for Education and Technology, Bhubaneswar</li>
+  <li style="margin-bottom: 0.4rem;">Presented a paper in IEEE International Conference on Signal Processing, Communication, Power, and Embedded System (SCOPES) 2016, Odisha</li>
+  <li style="margin-bottom: 0.4rem;">Presented a paper in Springer International Conference on Progress in Intelligent Computing Techniques: Theory, Practice, and Applications: Proceedings of ICACNI, 2016, NIT, Rourkela, Odisha</li>
+  <li style="margin-bottom: 0.4rem;">Presented a paper in IEEE International Conference on Electrical, Computer and Communication Technologies (ICECCT), 2016, Coimbatore</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Research Interests</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li>Quantum Computing</li>
+  <li>Information Security and Privacy</li>
+  <li>Machine Learning and Computer Vision</li>
+</ul>
+
+<h4 style="color: var(--primary-dark); margin-top: 2rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Books Published</h4>
+<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
+  <li style="margin-bottom: 0.5rem;">A Comprehensive Concepts of Computer Networks and Network Security &mdash; <a href="https://amzn.eu/d/3I3VKeH" target="_blank" rel="noopener noreferrer" style="color: var(--primary-maroon); text-decoration: underline; font-weight: 600;">https://amzn.eu/d/3I3VKeH</a></li>
+  <li style="margin-bottom: 0.5rem;">Introduction to Image Processing - A Complete Guide for Beginners &mdash; <a href="https://amzn.eu/d/g4kpaXy" target="_blank" rel="noopener noreferrer" style="color: var(--primary-maroon); text-decoration: underline; font-weight: 600;">https://amzn.eu/d/g4kpaXy</a></li>
 </ul>`,
       extendedProfile: {
-        link: "https://www.rguktrkv.ac.in/pdfdoc/RAVIP_Profile.pdf",
+        link: "",
         contact: {
           phone: "08588-283687",
-          email: "ao@rguktrkv.ac.in"
+          email: "ratnamala3784@gmail.com"
         },
         peshi: [
           {
