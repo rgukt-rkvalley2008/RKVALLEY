@@ -418,10 +418,10 @@ export const RGUKT_DATA = {
     {
       id: "doa",
       title: "Dean of Academics",
-      name: "Mr. Daundkar Ramesh Kailas",
-      qualifications: "Assistant Professor in Civil",
+      name: "Dr. S. Mahaboob Jilani",
+      qualifications: "",
       designation: "Dean of Academics",
-      image: "/images/Mr_Daundkar_Ramesh_Kailas.jpg",
+      image: "/images/leadership/dean-academics.jpg",
       message: "",
       profile: `<h4 style="color: var(--primary-dark); margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Education</h4>
 <ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
@@ -442,16 +442,10 @@ export const RGUKT_DATA = {
         },
         peshi: [
           {
-            name: "Dr. H.M.S. Mostafa Mazarbhuiya",
-            role: "Associate Dean, Assistant Professor in the dept. of Mechanical Engineering",
-            email: "ada@rguktrkv.ac.in",
-            image: "/images/Dr_HMS_Mostafa_Mazarbhuiya.jpg",
-            profileLink: "/departments/me/faculty/fac-hms-mostafa-mazarbhuiya"
-          },
-          {
             name: "Mr. K.S. Khaja Hussain",
             role: "Associate Dean, Assistant Professor in the dept. of EEE",
-            email: "ada@rguktrkv.ac.in"
+            email: "ada@rguktrkv.ac.in",
+            image: "/images/leadership/khaja-hussain.jpeg"
           },
           {
             name: "Dr. Bukke Eswara Naik",
@@ -554,7 +548,7 @@ export const RGUKT_DATA = {
   administration: [
     { role: "Director", name: "Prof. G. Vijaya Prakash", email: "director@rguktrkv.ac.in", phone: "08588-283603" },
     { role: "Administrative Officer (AO)", name: "Sri B. Venkata Rami Reddy", email: "ao@rguktrkv.ac.in", phone: "08560-287839" },
-    { role: "Dean of Academics", name: "Mr. Daundkar Ramesh Kailas", email: "da@rguktrkv.ac.in", phone: "08588-283683" },
+    { role: "Dean of Academics", name: "Dr. S. Mahaboob Jilani", email: "da@rguktrkv.ac.in", phone: "08588-283683" },
     { role: "Dean of Student Welfare (DSW)", name: "Dr. V. Rajesh", email: "dsw@rguktrkv.ac.in", phone: "08560-287842" },
     { role: "Dean of Research & Development", name: "Dr. K. Ramanjaneyulu", email: "dean.rnd@rguktrkv.ac.in", phone: "08560-287843" },
     { role: "Finance Officer (i/c)", name: "Dr. G. Ramesh", email: "fo@rguktrkv.ac.in", phone: "08588-283681" },

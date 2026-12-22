@@ -422,55 +422,6 @@ export const getDepartmentFaculty = (dept: Department): FacultyProfile[] => {
         isHod: true,
         image: "/images/vin.jpeg"
       },
-      {
-        id: "fac-hms-mostafa-mazarbhuiya",
-        name: "Dr. Hussain Mahamed Sahed Mostafa Mazarbhuiya",
-        designation: "Assistant Professor",
-        qualification: "Ph.D",
-        almaMater: "NIT Silchar",
-        specialization: "CFD & Renewable Energy",
-        email: "mazarbhuiya@rguktrkv.ac.in",
-        phone: "08588-283640",
-        cabin: "Mechanical Engineering Department",
-        experience: "5+ Years",
-        publicationsCount: 7,
-        patentsCount: 0,
-        researchAreas: [
-          "Blade Aerodynamics",
-          "Vertical Axis Wind Turbine",
-          "Renewable Energy",
-          "CFD"
-        ],
-        coursesTaught: [
-          "Renewable Energy Resources",
-          "Management Science & Productivity",
-          "Manufacturing Processes",
-          "Kinematics of Machinery",
-          "Dynamics of Machinery",
-          "Metal Cutting and Machine Tools",
-          "Mechanical Technology"
-        ],
-        officeHours: "Mon-Fri: 10:00 AM - 5:00 PM",
-        bio: "Dr. Hussain Mahamed Sahed Mostafa Mazarbhuiya completed his B. Tech. in Mechanical Engineering from Jawaharlal Nehru Technological University Hyderabad in 2011, M. Tech. in CAD-CAM & Automation from National Institute of Technology Silchar in 2015 and Ph. D. in Mechanical Engineering from National Institute of Technology Silchar in 2020. At present he is working as an Assistant Professor (Contract) in the Mechanical Engineering Department at Rajiv Gandhi University of Knowledge Technologies-A.P., R K Valley Campus. He has published several papers in reputed Journals and presented in numerous conferences. His research area includes computational as well as experimental investigations in the broad domains of vertical axis wind turbines design and development.",
-        gender: "m",
-        isHod: false,
-        image: "/images/Dr_HMS_Mostafa_Mazarbhuiya.jpg",
-        educationDetails: "Ph. D. in Mechanical Engineering: National Institute of Technology Silchar\nM. Tech in CAD-CAM & Automation: National Institute of Technology Silchar\nB. Tech. in Mechanical Engineering: Jawaharlal Nehru Technological University Hyderabad",
-        teachingExperience: "Experience @ RK Valley: 5 years, 2 months, and 5 days (Date of Join: 09-July-2021)",
-        administrativePositions: "Associate Dean of Academics (w.e.f. 30-04-2026)",
-        journalPapers: "[1] Mazarbhuiya HMSM, Biswas A, Sharma KK. Performance investigations of modified asymmetric blade H-Darrieus VAWT rotors. Journal of Renewable and Sustainable Energy 10, 033302 (2018). (SCIE).\n[2] Mazarbhuiya HMSM, Biswas A, Sharma KK. Blade thickness effect on the aerodynamic performance of an asymmetric NACA six series blade vertical axis wind turbine in low wind speed. International Journal of Green Energy, 17:2, 171-179 (2020). (SCIE).\n[3] Mazarbhuiya HMSM, Biswas A, Sharma KK. Low wind speed aerodynamics of asymmetric blade H-Darrieus wind turbine- its desired blade pitch for performance improvement in the built environment. Journal of the Brazilian Society of Mechanical Sciences and Engineering, 42, 326 (2020). (SCIE).\n[4] Mazarbhuiya HMSM, Biswas A, Sharma KK. Effect of blade attachments on the performance of an asymmetric blade H-Darrieus turbine at low wind speed. Energy Sources, Part A: Recovery, Utilization, and Environmental Effects. (SCIE).\n[5] Mazarbhuiya HMSM, Biswas A, Sharma KK. A 2D numerical simulation of blade twist effect on the aerodynamic performance of an asymmetric blade vertical axis wind turbine in low wind speed. EAI Endorsed Transactions on Energy Web, 7:28 (2020). (SCOPUS).\n[6] Mazarbhuiya HMSM, Sengupta AR, Biswas A, Sharma KK. Wind tunnel investigation of blade pitch effect for performance improvement of an asymmetric bladed H-Darrieus VAWT under low wind speed condition. International Journal of Ambient Energy, 45:1, 1-12, (2023). (SCOPUS)\n[7] Maddela SK and Mazarbhuiya HMSM, A thin wall machining for electric vehicles: A Review on Precise, Efficient and Sustainable Approach. Endorsed Transactions on Energy Web, 12(2025). (SCOPUS)",
-        conferencePapers: "[1] Mazarbhuiya HMSM, Biswas A, Sharma KK. Performance Prediction of Asymmetrical Bladed H-Darrieus VAWT Rotors in Low Wind Speed Condition using CFD. AIP Conference Proceedings 1952, 020040 (2018). (SCOPUS).\n[2] Mazarbhuiya HMSM, Biswas A, Sharma KK. Experimental Investigation on the Performance of Varying Thickness H-Darrieus Rotor. IOP Conference Series: Journal of Physics: Conference Series 1172 (2019) 012082. (SCOPUS).\n[3] Mazarbhuiya HMSM and Pandey KM. Steady State Structural Analysis of High Pressure Gas Turbine Blade using Finite Element Analysis. IOP Conference Series: Material Science and Engineering 2017; 225: 012113. (SCOPUS).\n[4] Mazarbhuiya HMSM, Biswas A and Sharma KK. Performance Improvement of Turbine Blade using Flow Control Techniques: A Review. Recent Advances in Mechanical Engineering, 823-828 (2021). (SCOPUS).\n[5] Kumar Y, Sengupta AR, Biswas A, Mazarbhuiya HMSM, Gupta R. CFD Analysis of the Performance of an H-Darrieus Wind Turbine Having Cavity Blades. Recent Advances in Mechanical Engineering, 711-719 (2021). (SCOPUS).",
-        extendedBioHtml: `
-<h4 style="color: var(--primary-dark); margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Laboratory Handled</h4>
-<ul style="list-style-type: disc; margin-left: 1.5rem; margin-bottom: 1.5rem;">
-  <li>Computer Aided Engineering Lab</li>
-  <li>Metal Cutting and Machine Tools Lab</li>
-  <li>Workshop Practice</li>
-  <li>Computer Aided Machine Drawing Lab</li>
-  <li>Engineering Graphics and Computer Drafting Lab</li>
-</ul>
-`
-      }
     ];
   }
 
