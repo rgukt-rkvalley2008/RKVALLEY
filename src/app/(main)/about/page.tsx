@@ -1,17 +1,32 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function AboutPage() {
+  const contentRef = useRef<HTMLElement>(null);
+
+  const handleSectionClick = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    const container = contentRef.current;
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    if (container && window.innerWidth > 768) {
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 16;
+      container.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
   const sectionStyle = {
     background: "#ffffff",
     border: "1px solid #e2e8f0",
     borderRadius: "8px",
     padding: "2rem",
     boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
-    marginBottom: "2rem"
+    marginBottom: "2rem",
+    scrollMarginTop: "96px"
   };
 
   const headingStyle = {
@@ -38,22 +53,65 @@ export default function AboutPage() {
 
   return (
     <div className="page-view-container">
+      <style>{`
+        .about-split-layout {
+          display: flex;
+          gap: 2.5rem;
+          align-items: flex-start;
+        }
+        .about-sticky-sidebar {
+          flex: 0 0 280px;
+          position: sticky;
+          top: 90px;
+          align-self: flex-start;
+          height: fit-content;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          padding: 1.5rem;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+          z-index: 10;
+        }
+        .about-scroll-content {
+          flex: 1 1 0;
+          min-width: 0;
+          width: 100%;
+          height: calc(100vh - 120px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+        @media (max-width: 768px) {
+          .about-split-layout {
+            flex-direction: column;
+            gap: 1.5rem;
+          }
+          .about-sticky-sidebar {
+            position: static;
+            flex: none;
+            width: 100%;
+          }
+          .about-scroll-content {
+            height: auto;
+            overflow-y: visible;
+          }
+        }
+      `}</style>
       <div style={{ padding: "0 2rem", width: "100%", maxWidth: "1600px", margin: "0 auto" }}>
-        <div className="page-content-layout">
-          {/* Index Sidebar */}
-          <aside style={{ alignSelf: "start", position: "sticky", top: "30vh", height: "fit-content", background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "12px", padding: "1.5rem", boxShadow: "0 4px 15px rgba(0,0,0,0.02)" }}>
+        <div className="about-split-layout">
+          {/* Static Index Sidebar */}
+          <aside className="about-sticky-sidebar">
             <h4 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--primary-dark)", marginBottom: "1rem", borderBottom: "2px solid #f1f5f9", paddingBottom: "0.75rem" }}>On this page</h4>
             <ul className="about-sidebar-nav">
-              <li><a href="#founding" className="about-sidebar-link">Founding of RGUKT</a></li>
-              <li><a href="#why-rgukt" className="about-sidebar-link">Why RGUKT?</a></li>
-              <li><a href="#educational-objectives" className="about-sidebar-link">Educational Objectives</a></li>
-              <li><a href="#university-objectives" className="about-sidebar-link">Objectives of the University</a></li>
-              <li><a href="#management" className="about-sidebar-link">Management</a></li>
+              <li><a href="#founding" onClick={(e) => handleSectionClick(e, "founding")} className="about-sidebar-link">Founding of RGUKT</a></li>
+              <li><a href="#why-rgukt" onClick={(e) => handleSectionClick(e, "why-rgukt")} className="about-sidebar-link">Why RGUKT?</a></li>
+              <li><a href="#educational-objectives" onClick={(e) => handleSectionClick(e, "educational-objectives")} className="about-sidebar-link">Educational Objectives</a></li>
+              <li><a href="#university-objectives" onClick={(e) => handleSectionClick(e, "university-objectives")} className="about-sidebar-link">Objectives of the University</a></li>
+              <li><a href="#management" onClick={(e) => handleSectionClick(e, "management")} className="about-sidebar-link">Management</a></li>
             </ul>
           </aside>
 
-          {/* Main Content */}
-          <article className="page-main-body" style={{ margin: "0 auto", width: "100%" }}>
+          {/* Independently Scrollable Main Content */}
+          <article ref={contentRef} className="page-main-body about-scroll-content">
             <h2 style={{ color: "var(--primary-dark)", marginBottom: "1.5rem", fontSize: "1.8rem", fontWeight: 800 }}>About RGUKT</h2>
 
             <div style={sectionStyle} id="founding">
