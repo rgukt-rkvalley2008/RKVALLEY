@@ -534,10 +534,10 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                           style={{
                             position: "relative",
                             width: "100%",
-                            aspectRatio: "4 / 4.2",
+                            aspectRatio: "4 / 3",
                             background: warden.image
                               ? "#f1f5f9"
-                              : "#f8fafc",
+                              : "linear-gradient(135deg, #fdf2f4 0%, #f1f5f9 100%)",
                             overflow: "hidden",
                             display: "flex",
                             alignItems: "center",
@@ -548,7 +548,7 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             <ImagePopup
                               src={warden.image}
                               alt={warden.name}
-                              width={360}
+                              width={320}
                               containerStyle={{ width: "100%", height: "100%" }}
                               imageStyle={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                             />
@@ -556,69 +556,62 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             <div
                               aria-hidden="true"
                               style={{
-                                width: "72px",
-                                height: "72px",
+                                width: "60px",
+                                height: "60px",
                                 borderRadius: "50%",
-                                background: "#e2e8f0",
-                                color: "#334155",
+                                background: "var(--primary-maroon)",
+                                color: "#ffffff",
                                 fontFamily: "var(--font-heading)",
-                                fontSize: "1.4rem",
-                                fontWeight: 700,
+                                fontSize: "1.25rem",
+                                fontWeight: 800,
                                 letterSpacing: "0.02em",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
+                                boxShadow: "0 6px 16px rgba(122, 0, 25, 0.2)",
                               }}
                             >
                               {warden.initials}
                             </div>
                           )}
+
+                          <span
+                            style={{
+                              position: "absolute",
+                              top: "10px",
+                              left: "10px",
+                              fontSize: "0.68rem",
+                              fontWeight: 700,
+                              letterSpacing: "0.04em",
+                              textTransform: "uppercase",
+                              padding: "0.2rem 0.55rem",
+                              borderRadius: "9999px",
+                              background: warden.hostelTag === "Girls Hostel" ? "rgba(122, 0, 25, 0.9)" : "rgba(15, 23, 42, 0.85)",
+                              color: "#ffffff",
+                            }}
+                          >
+                            {warden.hostelTag}
+                          </span>
                         </div>
 
                         <div
                           style={{
                             flex: 1,
-                            padding: "1rem 1.1rem 1.1rem",
-                            borderTop: "1px solid #e2e8f0",
+                            padding: "0.75rem 0.9rem 0.85rem",
+                            borderTop: "3px solid var(--primary-maroon)",
                             display: "flex",
                             flexDirection: "column",
                             textAlign: "center",
-                            gap: "0.25rem",
+                            gap: "0.2rem",
                           }}
                         >
-                          <div style={{ color: "#64748b", fontSize: "0.75rem", fontWeight: 600, lineHeight: 1.35 }}>
-                            {warden.hostelTag} &bull; {warden.roleTitle}
+                          <div style={{ color: "var(--primary-maroon)", fontSize: "0.75rem", fontWeight: 700, lineHeight: 1.35 }}>
+                            {warden.roleTitle}
                           </div>
-                          <h4 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.02rem", fontWeight: 800, lineHeight: 1.3, margin: "0.1rem 0 0 0" }}>
+                          <h4 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "0.95rem", fontWeight: 800, lineHeight: 1.3, margin: "0.1rem 0 0 0" }}>
                             {warden.name}
+                            {warden.qualification ? ` (${warden.qualification})` : ""}
                           </h4>
-                          {warden.qualification && (
-                            <div style={{ color: "#475569", fontSize: "0.8rem", fontWeight: 600 }}>
-                              {warden.qualification}
-                            </div>
-                          )}
-                          <div style={{ color: "#64748b", fontSize: "0.82rem", lineHeight: 1.4, marginTop: "0.1rem" }}>
-                            {warden.position} &bull; {warden.department}
-                          </div>
-
-                          <div
-                            style={{
-                              marginTop: "auto",
-                              paddingTop: "0.75rem",
-                              borderTop: "1px solid #f1f5f9",
-                              fontSize: "0.8rem",
-                              color: "#475569",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              gap: "0.35rem",
-                            }}
-                          >
-                            <Phone size={13} style={{ color: "var(--primary-maroon)", flexShrink: 0 }} />
-                            <a href={`tel:${warden.phone.replace(/[^0-9+]/g, "")}`} style={{ color: "#334155", fontWeight: 600, textDecoration: "none" }}>
-                              {warden.phone}
-                            </a>
-                          </div>
                         </div>
                       </article>
                     ))}
