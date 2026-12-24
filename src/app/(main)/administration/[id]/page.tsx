@@ -414,8 +414,8 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
-                      gap: "2rem",
+                      gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+                      gap: "1rem",
                       alignItems: "stretch",
                     }}
                   >
@@ -515,20 +515,17 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                           display: "flex",
                           flexDirection: "column",
                           background: "#ffffff",
-                          borderRadius: "14px",
+                          borderRadius: "8px",
                           overflow: "hidden",
                           border: "1px solid #e2e8f0",
-                          boxShadow: "0 8px 24px -10px rgba(15, 23, 42, 0.12)",
                         }}
                       >
                         <div
                           style={{
                             position: "relative",
                             width: "100%",
-                            aspectRatio: "3 / 4",
-                            background: warden.image
-                              ? "#f1f5f9"
-                              : "linear-gradient(135deg, #fdf2f4 0%, #f1f5f9 100%)",
+                            height: "160px",
+                            background: warden.image ? "#f1f5f9" : "#f8fafc",
                             overflow: "hidden",
                             display: "flex",
                             alignItems: "center",
@@ -588,12 +585,12 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                         <div
                           style={{
                             flex: 1,
-                            padding: "0.75rem 0.9rem 0.85rem",
-                            borderTop: "3px solid var(--primary-maroon)",
+                            padding: "0.6rem 0.75rem",
+                            borderTop: "1px solid #e2e8f0",
                             display: "flex",
                             flexDirection: "column",
                             textAlign: "center",
-                            gap: "0.2rem",
+                            gap: "0.15rem",
                           }}
                         >
                           <div style={{ color: "var(--primary-maroon)", fontSize: "0.75rem", fontWeight: 700, lineHeight: 1.35 }}>
