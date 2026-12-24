@@ -172,9 +172,34 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
           </div>
 
           {/* Actions */}
+          <style>{`
+            .faculty-btn-secondary {
+              transition: all 0.2s ease;
+            }
+            .faculty-btn-secondary:hover {
+              background: #f8fafc !important;
+              border-color: #cbd5e1 !important;
+              transform: translateY(-1px);
+            }
+            .faculty-btn-primary {
+              transition: all 0.2s ease;
+            }
+            .faculty-btn-primary:hover {
+              filter: brightness(1.12);
+              transform: translateY(-1px);
+              box-shadow: 0 4px 12px rgba(90, 0, 18, 0.2);
+            }
+            .faculty-btn-primary svg {
+              transition: transform 0.2s ease;
+            }
+            .faculty-btn-primary:hover svg {
+              transform: translateX(3px);
+            }
+          `}</style>
           <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem", borderTop: "1px solid #e2e8f0", paddingTop: "1.25rem" }}>
             <Link
               href={`/departments/${dept.id}`}
+              className="faculty-btn-secondary"
               style={{
                 fontSize: "0.875rem",
                 fontWeight: 500,
@@ -190,6 +215,7 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
             </Link>
             <a
               href={`mailto:${faculty.email}?subject=Inquiry from RGUKT RK Valley Portal`}
+              className="faculty-btn-primary"
               style={{
                 fontSize: "0.875rem",
                 fontWeight: 500,
