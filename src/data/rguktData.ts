@@ -526,81 +526,77 @@ export const RGUKT_DATA = {
     },
     {
       id: "dosw",
-      title: "Dean of Students Welfare",
-      name: "Mr. G. Venkatesh",
-      qualifications: "Assistant Professor in Civil Engineering",
-      designation: "Dean of Students Welfare",
-      image: "/images/Mr._G._Venkatesh.jpg",
+      title: "Students' Welfare Office",
+      name: "Mrs. Deepika Bala & Mr. P. Venkata Ramana Reddy",
+      qualifications: "Dean Student Welfare (Girls) & Dean Student Welfare (Boys)",
+      designation: "Students' Welfare Office",
+      image: "/images/dsw/deepika-bala.jpg",
       message: "",
-      profile: `<p>The Dean of Students Welfare acts as a guide, mentor, and problem solver for the students. The office primarily handles student accommodation, discipline, cultural activities, and general well-being on campus.</p>
-<h4 style="color: var(--primary-dark); margin-top: 1.5rem; margin-bottom: 0.75rem; font-size: 1.15rem; font-weight: 700;">Hostel Administration</h4>
-<p style="margin-bottom: 1.5rem;">The Students' Welfare Office manages both Boys and Girls hostels, ensuring a safe, hygienic, and conducive environment for academic pursuits. Wardens and caretakers are appointed for each block to address student needs round the clock.</p>`,
+      profile: "",
       extendedProfile: {
         contact: {
-          phone: "08588-283654",
+          phone: "08588-283687",
           email: "dsw@rguktrkv.ac.in"
         },
-        address: "The Dean, Students' Welfare, G007, Ground Floor, Academic Block - 1, IIIT-RK Valley, RGUKT-AP, Idupulapaya (Vill), Vempally (Mdl), YSR Kadapa District, Andhra Pradesh -516 330.",
+        address: "The Dean Students' Welfare,\nFirst Floor, Academic Block - 2,\nRoom No : 12\nIIIT-RK Valley, RGUKT-AP,\nIdupulapaya (Vill), Vempally (Mdl),\nYSR Kadapa District,\nAndhra Pradesh -516 330",
         peshi: [
           {
-            name: "Mr. M. Imran",
-            role: "Assistant Coordinator, Mentor in the dept. of IT, Boys Hostels, Warden for Penna Hostel",
-            image: "/images/Mr._M._Imran.jpg"
+            name: "Mrs. Deepika Bala",
+            role: "Dean Student Welfare (Girls), M.Sc (SVU Tirupathi), Lecturer, Dept. of Physics",
+            email: "dsw@rguktrkv.ac.in",
+            image: "/images/dsw/deepika-bala.jpg"
           },
           {
-            name: "Dr. K. Ramu",
-            role: "Warden (North Block), Mentor in Telugu",
-            email: "k.ramu@rguktrkv.ac.in",
-            image: "/images/ramu.jpg"
+            name: "Mr. P. Venkata Ramana Reddy",
+            role: "Dean Student Welfare (Boys), Physical Director, Dept. of Physical Education",
+            email: "dsw@rguktrkv.ac.in",
+            image: "/images/dsw/venkata-ramana-reddy.jpg"
           },
           {
-            name: "Mr. B. Ramesh",
-            role: "Warden (South Block), Mentor in IT, Warden for Papagni Hostel",
-            email: "bramesh@rguktrkv.ac.in",
-            image: "/images/Mr._B._Ramesh.jpg"
+            name: "Dr. G. Tirupati Reddy",
+            role: "Associate Dean of Students Welfare, M.Sc, B.Ed, Ph.D, Mentor, Dept. of Biology",
+            email: "dsw@rguktrkv.ac.in",
+            image: "/images/dsw/tirupati-reddy.jpg"
           },
           {
-            name: "Dr. Balagovind Tiwari",
-            role: "Warden (North Block), Assistant Professor in Physics",
-            email: "balagovindtiwari@rguktrkv.ac.in",
-            image: "/images/2102710.jpg"
+            name: "Dr. D. Prabhavathi",
+            role: "Associate Dean of Students Welfare, M.A., M.Phil., Ph.D (UOH), Mentor, Dept. of Telugu",
+            email: "dsw@rguktrkv.ac.in",
+            image: "/images/dsw/prabhavathi.jpg"
           },
           {
-            name: "Dr. D. Konappa",
-            role: "Warden (South Block), Assistant Librarian, Warden for Rho & Theta Hostel (OLD Campus)",
-            email: "drkonappa@rguktrkv.ac.in",
-            image: "/images/2137302.jpg"
+            name: "Dr. Vimala Perisis Thyagaraj",
+            role: "Warden GH-3 Prefab (Rho and Theta), Ph.D, Warden, Dept. of DSW"
           },
           {
-            name: "Mr. K. Pavan Kumar Reddy",
-            role: "Warden, Mentor in Mathematics, Girls Hostels, Warden for Kundu Hostel, Warden for Chitravati Hostel",
-            email: "kpavankumarreddy@rguktrkv.ac.in",
-            image: "/images/2082405.jpg"
+            name: "Mrs. M. Anitha",
+            role: "Warden for GH-1 Prefab (Alpha and Beta), M.Tech, Assistant Professor, Dept. of Electronics and Communication Engg",
+            image: "/images/dsw/anitha.jpg"
           },
           {
-            name: "Mrs. Vimala Persis",
-            role: "Warden",
-            email: "warden@rguktrkv.ac.in"
+            name: "Mrs. P. Girija",
+            role: "Warden GH-2 Prefab (Gamma and Delta), M.Sc, Guest Faculty, Dept. of Physics"
           },
           {
-            name: "Mrs. Sreelakshmi",
-            role: "Music (Vocal) Trainer, Warden for Alpha and Beta Hostel (OLD Campus), Warden for Gama Hostel (OLD Campus)"
+            name: "Ms. Aruna Santhi Kanki",
+            role: "Warden for GH-1 Kundu, M.Tech, Assistant Professor, Dept. of Mechanical Engineering"
           },
           {
-            name: "Ms. S. Sreedevi",
-            role: "Warden, Mentor in IT",
-            email: "s.sridevi@rguktrkv.ac.in",
-            image: "/images/2098031.jpg"
+            name: "Ms. Swapna Pedakota",
+            role: "Warden for GH-2 Chitravathi, M.Tech, Assistant Professor, Dept. of Computer Science and Engineering"
           },
           {
-            name: "Dr. T. Suvarna",
-            role: "Warden, Mentor in Biology, Warden for Delta Hostel (OLD Campus)",
-            email: "t.suvarna@rguktrkv.ac.in",
-            image: "/images/2091106.jpg"
+            name: "Dr. Gangi Reddy Chavva",
+            role: "Warden for BH-1 Front Side, M.Sc., Ph.D, Assistant Professor, Dept. of Mathematics",
+            image: "/images/dsw/gangi-reddy.jpg"
           },
           {
-            name: "Dr. Suda Ankamma",
-            role: "Warden, Assistant Professor"
+            name: "Mr. B Anand Kumar",
+            role: "Warden for BH-1 Back Side, Mentor, Dept. of Information Technology"
+          },
+          {
+            name: "D Lokanadham",
+            role: "Warden for BH-2 Back Side, Guest Faculty, Dept. of Telugu"
           }
         ]
       }

@@ -143,14 +143,13 @@ export default function StickyNavbar() {
               </Link>
               <div className="dropdown-menu mega-menu" style={{ width: "600px" }}>
                 <div>
-                  <div className="mega-column-title">About & Administration</div>
+                  <div className="mega-column-title">About</div>
                   <ul className="mega-menu-list">
                     <li><Link href="/about" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>About RGUKT</Link></li>
                     <li><Link href="/institute/vision-mission" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Vision and Mission</Link></li>
                     <li><Link href="/institute/best-practices" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Best Practices</Link></li>
                     <li><Link href="/institute/organization-chart" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Organization Chart</Link></li>
                     <li><Link href="/institute/strategy-document" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Strategy Document</Link></li>
-                    <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
                     <li><a href="https://www.rguktrkv.ac.in/pdfdoc/AnnualReport.pdf" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Annual Report</a></li>
                     <li><a href="https://convo6.rgukt.in/" target="_blank" rel="noopener noreferrer" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Convocation</a></li>
                   </ul>
@@ -191,6 +190,7 @@ export default function StickyNavbar() {
                       <div>
                         <div className="mega-column-title">Boards &amp; Councils</div>
                         <ul className="mega-menu-list">
+                          <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
                           <li><Link href="/administration/academic-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Academic Council</Link></li>
                           <li>
                             <a
@@ -234,9 +234,9 @@ export default function StickyNavbar() {
                 </div>
                 <Link href="/administration/director" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director</Link>
                 <Link href="/administration/ao" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Administrative Officer</Link>
+                <Link href="/administration/doa" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Academics</Link>
                 <Link href="/administration/fo" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Finance Officer</Link>
                 <Link href="/administration/establishment" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Establishment Section</Link>
-                <Link href="/administration/doa" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Academics</Link>
                 <Link href="/administration/dosw" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Students Welfare</Link>
                 <Link href="/administration/coe" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Controller of Examinations</Link>
                 <Link href="/contact" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication Directory</Link>
