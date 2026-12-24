@@ -270,11 +270,10 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                         <article
                           key={`${member.roleTitle}-${member.name}`}
                           style={{
-                            background: "#f8fafc",
-                            borderRadius: "14px",
+                            background: "#ffffff",
+                            borderRadius: "10px",
                             border: "1px solid #e2e8f0",
-                            borderLeft: "4px solid var(--primary-maroon)",
-                            padding: "1.35rem",
+                            padding: "1.25rem",
                             display: "flex",
                             flexWrap: "wrap",
                             gap: "1.25rem",
@@ -283,13 +282,12 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                         >
                           <div
                             style={{
-                              width: "126px",
-                              height: "154px",
-                              borderRadius: "12px",
+                              width: "110px",
+                              height: "136px",
+                              borderRadius: "8px",
                               overflow: "hidden",
-                              border: "2px solid #ffffff",
-                              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
-                              background: "#e2e8f0",
+                              border: "1px solid #e2e8f0",
+                              background: "#f8fafc",
                               flexShrink: 0,
                             }}
                           >
@@ -308,12 +306,12 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                                 display: "inline-block",
                                 alignSelf: "flex-start",
                                 fontSize: "0.72rem",
-                                fontWeight: 700,
+                                fontWeight: 600,
                                 letterSpacing: "0.04em",
                                 textTransform: "uppercase",
-                                color: "var(--primary-maroon)",
-                                background: "#fdf2f4",
-                                border: "1px solid #fecdd3",
+                                color: "#334155",
+                                background: "#f1f5f9",
+                                border: "1px solid #e2e8f0",
                                 padding: "0.2rem 0.6rem",
                                 borderRadius: "6px",
                                 marginBottom: "0.15rem",
