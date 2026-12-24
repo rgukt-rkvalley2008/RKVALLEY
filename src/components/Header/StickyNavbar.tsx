@@ -143,7 +143,7 @@ export default function StickyNavbar() {
               </Link>
               <div className="dropdown-menu mega-menu" style={{ width: "600px" }}>
                 <div>
-                  <div className="mega-column-title">About & Administration</div>
+                  <div className="mega-column-title">About</div>
                   <ul className="mega-menu-list">
                     <li><Link href="/about" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>About RGUKT</Link></li>
                     <li><Link href="/institute/vision-mission" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Vision and Mission</Link></li>
@@ -234,9 +234,9 @@ export default function StickyNavbar() {
                 </div>
                 <Link href="/administration/director" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Director</Link>
                 <Link href="/administration/ao" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Administrative Officer</Link>
+                <Link href="/administration/doa" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Academics</Link>
                 <Link href="/administration/fo" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Finance Officer</Link>
                 <Link href="/administration/establishment" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Establishment Section</Link>
-                <Link href="/administration/doa" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Academics</Link>
                 <Link href="/administration/dosw" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Students Welfare</Link>
                 <Link href="/administration/coe" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Controller of Examinations</Link>
                 <Link href="/contact" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication Directory</Link>

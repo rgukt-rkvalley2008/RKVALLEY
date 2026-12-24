@@ -4,7 +4,7 @@ import Breadcrumb from "@/components/Common/Breadcrumb";
 import PlaceholderLink from "@/components/Common/PlaceholderLink";
 import ImagePopup from "@/components/Common/ImagePopup";
 import RkvDirectorSlider from "@/components/Leadership/RkvDirectorSlider";
-import { Users } from "lucide-react";
+import { Users, Mail, Phone, MapPin, Building2, ShieldCheck, Home } from "lucide-react";
 import { RGUKT_DATA } from "@/data/rguktData";
 
 export function generateStaticParams() {
@@ -39,42 +39,672 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
       />
 
       <div className="container">
-        <div className="page-content-layout" style={id !== 'dosw' ? { gridTemplateColumns: "1fr" } : undefined}>
-          {id === 'dosw' && (
-            <aside className="page-sidebar" aria-label="Section Navigation">
-              <h4 className="sidebar-menu-title">Students' Welfare</h4>
-              <ul className="sidebar-nav-list">
-                {[
-                  "About Dean",
-                  "Activities of Students' Welfare",
-                  "Events",
-                  "Departments",
-                  "Contact Details",
-                  "Achievements",
-                  "Initiations of Students' Welfare",
-                  "Grievance Cell"
-                ].map((item, idx) => (
-                  <li key={idx}>
-                    {idx === 0 ? (
-                      <div className="sidebar-link active" style={{ cursor: "pointer" }}>
-                        {item}
-                      </div>
-                    ) : (
-                      <PlaceholderLink
-                        href="#"
-                        title={item}
-                        className="sidebar-link"
-                        style={{ display: "block" }}
-                      />
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </aside>
-          )}
-
+        <div className="page-content-layout" style={{ gridTemplateColumns: "1fr" }}>
           <article className="page-main-body">
-            {id === 'cao' ? (
+            {id === 'dosw' ? (
+              <div style={{ marginTop: "0.5rem", marginBottom: "2.5rem", fontFamily: "var(--font-body)" }}>
+                {/* Hero Overview Card */}
+                <section
+                  style={{
+                    background: "#ffffff",
+                    borderRadius: "16px",
+                    border: "1px solid #e2e8f0",
+                    borderTop: "4px solid var(--primary-maroon)",
+                    boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
+                    padding: "2rem 2.25rem",
+                    marginBottom: "2rem",
+                  }}
+                >
+                  <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "1.25rem" }}>
+                    <div style={{ flex: "1 1 360px", minWidth: 0 }}>
+                      <span
+                        style={{
+                          display: "inline-block",
+                          fontSize: "0.75rem",
+                          fontWeight: 700,
+                          letterSpacing: "0.06em",
+                          textTransform: "uppercase",
+                          color: "var(--primary-maroon)",
+                          background: "#fdf2f4",
+                          border: "1px solid #fecdd3",
+                          padding: "0.28rem 0.75rem",
+                          borderRadius: "9999px",
+                          marginBottom: "0.75rem",
+                        }}
+                      >
+                        Administration &bull; RGUKT RK Valley
+                      </span>
+                      <h2
+                        style={{
+                          fontFamily: "var(--font-heading)",
+                          color: "var(--primary-dark)",
+                          fontSize: "clamp(1.65rem, 2.8vw, 2.15rem)",
+                          fontWeight: 800,
+                          lineHeight: 1.2,
+                          letterSpacing: "-0.02em",
+                          margin: "0 0 0.65rem 0",
+                        }}
+                      >
+                        Students&apos; Welfare Office
+                      </h2>
+                      <p style={{ color: "#475569", fontSize: "0.98rem", lineHeight: 1.65, margin: 0, maxWidth: "62ch" }}>
+                        Office of the Deans of Students&apos; Welfare, Associate Deans, and Hostel Wardens overseeing student residential life across Girls&apos; and Boys&apos; hostels at IIIT-RK Valley.
+                      </p>
+                    </div>
+
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(3, minmax(76px, 1fr))",
+                        gap: "0.75rem",
+                        alignSelf: "center",
+                      }}
+                    >
+                      {[
+                        { value: "2", label: "Deans" },
+                        { value: "2", label: "Assoc. Deans" },
+                        { value: "8", label: "Wardens" },
+                      ].map((stat) => (
+                        <div
+                          key={stat.label}
+                          style={{
+                            background: "#f8fafc",
+                            border: "1px solid #e2e8f0",
+                            borderRadius: "12px",
+                            padding: "0.75rem 0.9rem",
+                            textAlign: "center",
+                          }}
+                        >
+                          <div style={{ fontFamily: "var(--font-heading)", color: "var(--primary-maroon)", fontSize: "1.45rem", fontWeight: 800, lineHeight: 1.1 }}>
+                            {stat.value}
+                          </div>
+                          <div style={{ color: "#64748b", fontSize: "0.74rem", fontWeight: 600, marginTop: "0.2rem", whiteSpace: "nowrap" }}>
+                            {stat.label}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: "1rem 2rem",
+                      marginTop: "1.5rem",
+                      paddingTop: "1.25rem",
+                      borderTop: "1px solid #e2e8f0",
+                      fontSize: "0.9rem",
+                      color: "#334155",
+                    }}
+                  >
+                    <a href="mailto:dsw@rguktrkv.ac.in" style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "var(--primary-maroon)", fontWeight: 600, textDecoration: "none" }}>
+                      <Mail size={16} />
+                      dsw@rguktrkv.ac.in
+                    </a>
+                    <a href="tel:08588283687" style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "#0f172a", fontWeight: 600, textDecoration: "none" }}>
+                      <Phone size={16} style={{ color: "var(--primary-maroon)" }} />
+                      08588-283687
+                    </a>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "#475569", fontWeight: 500 }}>
+                      <Building2 size={16} style={{ color: "var(--primary-maroon)" }} />
+                      Academic Block-2, First Floor, Room No : F-12
+                    </span>
+                  </div>
+                </section>
+
+                {/* Deans & Associate Deans Featured Sections */}
+                {[
+                  {
+                    sectionTitle: "Deans of Students' Welfare",
+                    icon: <ShieldCheck size={18} />,
+                    members: [
+                      {
+                        roleTitle: "Dean Student Welfare (Girls)",
+                        name: "Mrs. Deepika Bala",
+                        initials: "DB",
+                        qualification: "M.Sc (SVU Tirupathi)",
+                        position: "Lecturer",
+                        department: "Dept. of Physics",
+                        email: "dsw@rguktrkv.ac.in",
+                        phone: "08588-283687",
+                        office: "Academic Block-2, First Floor, Room No : F-12",
+                        image: "/images/dsw/deepika-bala.jpg",
+                      },
+                      {
+                        roleTitle: "Dean Student Welfare (Boys)",
+                        name: "Mr. P. Venkata Ramana Reddy",
+                        initials: "VR",
+                        qualification: "",
+                        position: "Physical Director",
+                        department: "Dept. of Physical Education",
+                        email: "dsw@rguktrkv.ac.in",
+                        phone: "08588-283687",
+                        office: "Academic Block-2, First Floor, Room No : F-12",
+                        image: "/images/dsw/venkata-ramana-reddy.jpg",
+                      },
+                    ],
+                  },
+                  {
+                    sectionTitle: "Associate Deans of Students' Welfare",
+                    icon: <Users size={18} />,
+                    members: [
+                      {
+                        roleTitle: "Associate Dean of Students Welfare",
+                        name: "Dr. G. Tirupati Reddy",
+                        initials: "TR",
+                        qualification: "M.Sc, B.Ed, Ph.D",
+                        position: "Mentor",
+                        department: "Dept. of Biology",
+                        email: "dsw@rguktrkv.ac.in",
+                        phone: "08588-283687",
+                        office: "Academic Block-2, First Floor, Room No : F-12",
+                        image: "/images/dsw/tirupati-reddy.jpg",
+                      },
+                      {
+                        roleTitle: "Associate Dean of Students Welfare",
+                        name: "Dr. D. Prabhavathi",
+                        initials: "DP",
+                        qualification: "M.A., M.Phil., Ph.D (UOH)",
+                        position: "Mentor",
+                        department: "Dept. of Telugu",
+                        email: "dsw@rguktrkv.ac.in",
+                        phone: "08588-283687",
+                        office: "Academic Block-2, First Floor, Room No : F-12",
+                        image: "/images/dsw/prabhavathi.jpg",
+                      },
+                    ],
+                  },
+                ].map((group) => (
+                  <section
+                    key={group.sectionTitle}
+                    style={{
+                      background: "#ffffff",
+                      borderRadius: "16px",
+                      border: "1px solid #e2e8f0",
+                      boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
+                      padding: "2rem 2.25rem",
+                      marginBottom: "2rem",
+                    }}
+                  >
+                    <h3
+                      style={{
+                        fontFamily: "var(--font-heading)",
+                        color: "var(--primary-maroon)",
+                        fontSize: "1.4rem",
+                        fontWeight: 700,
+                        margin: "0 0 1.5rem 0",
+                        paddingBottom: "0.85rem",
+                        borderBottom: "1px solid #e2e8f0",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "0.75rem",
+                      }}
+                    >
+                      <span
+                        style={{
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          width: "36px",
+                          height: "36px",
+                          borderRadius: "10px",
+                          background: "#f8ecee",
+                          color: "var(--primary-maroon)",
+                          flexShrink: 0,
+                        }}
+                      >
+                        {group.icon}
+                      </span>
+                      {group.sectionTitle}
+                    </h3>
+
+                    <div
+                      style={{
+                        display: "grid",
+                        gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))",
+                        gap: "1.5rem",
+                      }}
+                    >
+                      {group.members.map((member) => (
+                        <article
+                          key={`${member.roleTitle}-${member.name}`}
+                          style={{
+                            background: "#f8fafc",
+                            borderRadius: "14px",
+                            border: "1px solid #e2e8f0",
+                            borderLeft: "4px solid var(--primary-maroon)",
+                            padding: "1.35rem",
+                            display: "flex",
+                            flexWrap: "wrap",
+                            gap: "1.25rem",
+                            alignItems: "flex-start",
+                          }}
+                        >
+                          <div
+                            style={{
+                              width: "126px",
+                              height: "154px",
+                              borderRadius: "12px",
+                              overflow: "hidden",
+                              border: "2px solid #ffffff",
+                              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
+                              background: "#e2e8f0",
+                              flexShrink: 0,
+                            }}
+                          >
+                            <ImagePopup
+                              src={member.image}
+                              alt={member.name}
+                              width={320}
+                              containerStyle={{ width: "100%", height: "100%" }}
+                              imageStyle={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
+                            />
+                          </div>
+
+                          <div style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: "0.3rem" }}>
+                            <span
+                              style={{
+                                display: "inline-block",
+                                alignSelf: "flex-start",
+                                fontSize: "0.72rem",
+                                fontWeight: 700,
+                                letterSpacing: "0.04em",
+                                textTransform: "uppercase",
+                                color: "var(--primary-maroon)",
+                                background: "#fdf2f4",
+                                border: "1px solid #fecdd3",
+                                padding: "0.2rem 0.6rem",
+                                borderRadius: "6px",
+                                marginBottom: "0.15rem",
+                              }}
+                            >
+                              {member.roleTitle}
+                            </span>
+
+                            <h4
+                              style={{
+                                fontFamily: "var(--font-heading)",
+                                color: "var(--primary-dark)",
+                                fontSize: "1.18rem",
+                                fontWeight: 800,
+                                lineHeight: 1.3,
+                                margin: 0,
+                              }}
+                            >
+                              {member.name}
+                            </h4>
+
+                            {member.qualification && (
+                              <div style={{ color: "#475569", fontSize: "0.86rem", fontWeight: 600 }}>
+                                {member.qualification}
+                              </div>
+                            )}
+
+                            <div style={{ color: "#334155", fontSize: "0.9rem", lineHeight: 1.45 }}>
+                              {member.position} &bull; {member.department}
+                            </div>
+
+                            <div
+                              style={{
+                                marginTop: "0.55rem",
+                                paddingTop: "0.65rem",
+                                borderTop: "1px solid #e2e8f0",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "0.32rem",
+                                fontSize: "0.84rem",
+                                color: "#334155",
+                              }}
+                            >
+                              <a href={`mailto:${member.email}`} style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 600 }}>
+                                <Mail size={14} style={{ flexShrink: 0 }} />
+                                {member.email}
+                              </a>
+                              <a href={`tel:${member.phone.replace(/[^0-9+]/g, "")}`} style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", color: "#0f172a", textDecoration: "none", fontWeight: 600 }}>
+                                <Phone size={14} style={{ flexShrink: 0, color: "var(--primary-maroon)" }} />
+                                {member.phone}
+                              </a>
+                              <span style={{ display: "inline-flex", alignItems: "flex-start", gap: "0.45rem", color: "#475569", lineHeight: 1.4 }}>
+                                <MapPin size={14} style={{ flexShrink: 0, marginTop: "2px", color: "var(--primary-maroon)" }} />
+                                {member.office}
+                              </span>
+                            </div>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                ))}
+
+                {/* Hostel Wardens Vertical Portrait Grid (matches Governing Council / Academic Council cards) */}
+                <section
+                  style={{
+                    background: "#ffffff",
+                    borderRadius: "16px",
+                    border: "1px solid #e2e8f0",
+                    boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
+                    padding: "2rem 2.25rem",
+                    marginBottom: "2rem",
+                  }}
+                >
+                  <h3
+                    style={{
+                      fontFamily: "var(--font-heading)",
+                      color: "var(--primary-maroon)",
+                      fontSize: "1.4rem",
+                      fontWeight: 700,
+                      margin: "0 0 1.5rem 0",
+                      paddingBottom: "0.85rem",
+                      borderBottom: "1px solid #e2e8f0",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "0.75rem",
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "inline-flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: "36px",
+                        height: "36px",
+                        borderRadius: "10px",
+                        background: "#f8ecee",
+                        color: "var(--primary-maroon)",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Home size={18} />
+                    </span>
+                    Hostel Wardens
+                  </h3>
+
+                  <div
+                    style={{
+                      display: "grid",
+                      gridTemplateColumns: "repeat(auto-fill, minmax(235px, 1fr))",
+                      gap: "1.5rem",
+                      alignItems: "stretch",
+                    }}
+                  >
+                    {[
+                      {
+                        roleTitle: "Warden GH-3 Prefab (Rho and Theta)",
+                        hostelTag: "Girls Hostel",
+                        name: "Dr. Vimala Perisis Thyagaraj",
+                        initials: "VT",
+                        qualification: "Ph.D",
+                        position: "Warden",
+                        department: "Dept. of DSW",
+                        phone: "08588-283687",
+                        image: "",
+                      },
+                      {
+                        roleTitle: "Warden for GH-1 Prefab (Alpha and Beta)",
+                        hostelTag: "Girls Hostel",
+                        name: "Mrs. M. Anitha",
+                        initials: "MA",
+                        qualification: "M.Tech",
+                        position: "Assistant Professor",
+                        department: "Dept. of Electronics and Communication Engg",
+                        phone: "08588-283687",
+                        image: "/images/dsw/anitha.jpg",
+                      },
+                      {
+                        roleTitle: "Warden GH-2 Prefab (Gamma and Delta)",
+                        hostelTag: "Girls Hostel",
+                        name: "Mrs. P. Girija",
+                        initials: "PG",
+                        qualification: "M.Sc",
+                        position: "Guest Faculty",
+                        department: "Dept. of Physics",
+                        phone: "08588-283687",
+                        image: "",
+                      },
+                      {
+                        roleTitle: "Warden for GH-1 Kundu",
+                        hostelTag: "Girls Hostel",
+                        name: "Ms. Aruna Santhi Kanki",
+                        initials: "AK",
+                        qualification: "M.Tech",
+                        position: "Assistant Professor",
+                        department: "Dept. of Mechanical Engineering",
+                        phone: "08588-283687",
+                        image: "",
+                      },
+                      {
+                        roleTitle: "Warden for GH-2 Chitravathi",
+                        hostelTag: "Girls Hostel",
+                        name: "Ms. Swapna Pedakota",
+                        initials: "SP",
+                        qualification: "M.Tech",
+                        position: "Assistant Professor",
+                        department: "Dept. of Computer Science and Engineering",
+                        phone: "08588-283687",
+                        image: "",
+                      },
+                      {
+                        roleTitle: "Warden for BH-1 Front Side",
+                        hostelTag: "Boys Hostel",
+                        name: "Dr. Gangi Reddy Chavva",
+                        initials: "GR",
+                        qualification: "M.Sc., Ph.D",
+                        position: "Assistant Professor",
+                        department: "Dept. of Mathematics",
+                        phone: "08588-283687",
+                        image: "/images/dsw/gangi-reddy.jpg",
+                      },
+                      {
+                        roleTitle: "Warden for BH-1 Back Side",
+                        hostelTag: "Boys Hostel",
+                        name: "Mr. B Anand Kumar",
+                        initials: "AK",
+                        qualification: "",
+                        position: "Mentor",
+                        department: "Dept. of Information Technology",
+                        phone: "08588-283687",
+                        image: "",
+                      },
+                      {
+                        roleTitle: "Warden for BH-2 Back Side",
+                        hostelTag: "Boys Hostel",
+                        name: "D Lokanadham",
+                        initials: "DL",
+                        qualification: "",
+                        position: "Guest Faculty",
+                        department: "Dept. of Telugu",
+                        phone: "08588-283687",
+                        image: "",
+                      },
+                    ].map((warden) => (
+                      <article
+                        key={`${warden.roleTitle}-${warden.name}`}
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          background: "#ffffff",
+                          borderRadius: "14px",
+                          overflow: "hidden",
+                          border: "1px solid #e2e8f0",
+                          boxShadow: "0 8px 24px -10px rgba(15, 23, 42, 0.12)",
+                        }}
+                      >
+                        <div
+                          style={{
+                            position: "relative",
+                            width: "100%",
+                            aspectRatio: "4 / 4.2",
+                            background: warden.image
+                              ? "#f1f5f9"
+                              : "linear-gradient(135deg, #fdf2f4 0%, #f1f5f9 100%)",
+                            overflow: "hidden",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          }}
+                        >
+                          {warden.image ? (
+                            <ImagePopup
+                              src={warden.image}
+                              alt={warden.name}
+                              width={360}
+                              containerStyle={{ width: "100%", height: "100%" }}
+                              imageStyle={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
+                            />
+                          ) : (
+                            <div
+                              aria-hidden="true"
+                              style={{
+                                width: "78px",
+                                height: "78px",
+                                borderRadius: "50%",
+                                background: "var(--primary-maroon)",
+                                color: "#ffffff",
+                                fontFamily: "var(--font-heading)",
+                                fontSize: "1.6rem",
+                                fontWeight: 800,
+                                letterSpacing: "0.02em",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                boxShadow: "0 8px 20px rgba(122, 0, 25, 0.22)",
+                              }}
+                            >
+                              {warden.initials}
+                            </div>
+                          )}
+
+                          <span
+                            style={{
+                              position: "absolute",
+                              top: "10px",
+                              left: "10px",
+                              fontSize: "0.68rem",
+                              fontWeight: 700,
+                              letterSpacing: "0.04em",
+                              textTransform: "uppercase",
+                              padding: "0.2rem 0.55rem",
+                              borderRadius: "9999px",
+                              background: warden.hostelTag === "Girls Hostel" ? "rgba(122, 0, 25, 0.9)" : "rgba(15, 23, 42, 0.85)",
+                              color: "#ffffff",
+                            }}
+                          >
+                            {warden.hostelTag}
+                          </span>
+                        </div>
+
+                        <div
+                          style={{
+                            flex: 1,
+                            padding: "1rem 1.1rem 1.1rem",
+                            borderTop: "3px solid var(--primary-maroon)",
+                            display: "flex",
+                            flexDirection: "column",
+                            textAlign: "center",
+                            gap: "0.25rem",
+                          }}
+                        >
+                          <div style={{ color: "var(--primary-maroon)", fontSize: "0.78rem", fontWeight: 700, lineHeight: 1.35 }}>
+                            {warden.roleTitle}
+                          </div>
+                          <h4 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.02rem", fontWeight: 800, lineHeight: 1.3, margin: "0.1rem 0 0 0" }}>
+                            {warden.name}
+                          </h4>
+                          {warden.qualification && (
+                            <div style={{ color: "#475569", fontSize: "0.8rem", fontWeight: 600 }}>
+                              {warden.qualification}
+                            </div>
+                          )}
+                          <div style={{ color: "#64748b", fontSize: "0.82rem", lineHeight: 1.4, marginTop: "0.1rem" }}>
+                            {warden.position} &bull; {warden.department}
+                          </div>
+
+                          <div
+                            style={{
+                              marginTop: "auto",
+                              paddingTop: "0.75rem",
+                              borderTop: "1px solid #f1f5f9",
+                              fontSize: "0.8rem",
+                              color: "#475569",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              gap: "0.35rem",
+                            }}
+                          >
+                            <Phone size={13} style={{ color: "var(--primary-maroon)", flexShrink: 0 }} />
+                            <a href={`tel:${warden.phone.replace(/[^0-9+]/g, "")}`} style={{ color: "#334155", fontWeight: 600, textDecoration: "none" }}>
+                              {warden.phone}
+                            </a>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+
+                {/* Office Address & Contact Card */}
+                <section
+                  style={{
+                    background: "#ffffff",
+                    borderRadius: "16px",
+                    border: "1px solid #e2e8f0",
+                    borderLeft: "4px solid var(--primary-maroon)",
+                    boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
+                    padding: "2rem 2.25rem",
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+                    gap: "2rem",
+                  }}
+                >
+                  <div>
+                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-maroon)", fontSize: "1.2rem", fontWeight: 700, margin: "0 0 0.85rem 0", display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "32px", height: "32px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)" }}>
+                        <MapPin size={16} />
+                      </span>
+                      Office Address
+                    </h3>
+                    <address style={{ fontStyle: "normal", color: "#334155", fontSize: "0.95rem", lineHeight: 1.75 }}>
+                      The Dean Students&apos; Welfare,<br />
+                      First Floor, Academic Block - 2,<br />
+                      Room No : 12<br />
+                      IIIT-RK Valley, RGUKT-AP,<br />
+                      Idupulapaya (Vill), Vempally (Mdl),<br />
+                      YSR Kadapa District,<br />
+                      Andhra Pradesh -516 330
+                    </address>
+                  </div>
+
+                  <div>
+                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-maroon)", fontSize: "1.2rem", fontWeight: 700, margin: "0 0 0.85rem 0", display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "32px", height: "32px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)" }}>
+                        <Phone size={16} />
+                      </span>
+                      Direct Contact
+                    </h3>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.95rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                        <Mail size={16} style={{ color: "var(--primary-maroon)", flexShrink: 0 }} />
+                        <a href="mailto:dsw@rguktrkv.ac.in" style={{ color: "var(--primary-maroon)", fontWeight: 600, textDecoration: "none" }}>
+                          dsw@rguktrkv.ac.in
+                        </a>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
+                        <Phone size={16} style={{ color: "var(--primary-maroon)", flexShrink: 0 }} />
+                        <a href="tel:08588283687" style={{ color: "#0f172a", fontWeight: 600, textDecoration: "none" }}>
+                          08588-283687
+                        </a>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "flex-start", gap: "0.6rem", color: "#475569" }}>
+                        <Building2 size={16} style={{ color: "var(--primary-maroon)", flexShrink: 0, marginTop: "3px" }} />
+                        <span>Dean Students Welfare Office, Academic Block-2, First Floor, Room No : F-12</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            ) : id === 'cao' ? (
               <div style={{ marginBottom: "3rem", marginTop: "1rem" }}>
                 <div style={{ marginBottom: "1.5rem", borderBottom: "1px solid #e2e8f0", paddingBottom: "0.75rem" }}>
                   <h2 style={{ color: "var(--primary-maroon)", fontSize: "1.75rem", fontWeight: 700, margin: 0 }}>
