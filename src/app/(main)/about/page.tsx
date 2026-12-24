@@ -6,27 +6,27 @@ import Image from "next/image";
 
 export default function AboutPage() {
   const sectionStyle = {
-    background: "#ffffff", 
-    border: "1px solid #e2e8f0", 
-    borderRadius: "8px", 
-    padding: "2rem", 
+    background: "#ffffff",
+    border: "1px solid #e2e8f0",
+    borderRadius: "8px",
+    padding: "2rem",
     boxShadow: "0 2px 8px rgba(0,0,0,0.03)",
     marginBottom: "2rem"
   };
 
   const headingStyle = {
-    color: "var(--primary-maroon)", 
-    marginBottom: "1rem", 
-    fontSize: "1.4rem", 
-    fontWeight: 700, 
-    borderBottom: "2px solid #f1f5f9", 
+    color: "var(--primary-maroon)",
+    marginBottom: "1rem",
+    fontSize: "1.4rem",
+    fontWeight: 700,
+    borderBottom: "2px solid #f1f5f9",
     paddingBottom: "0.5rem"
   };
 
   const textStyle = {
-    color: "#334155", 
-    fontSize: "1.05rem", 
-    lineHeight: 1.8, 
+    color: "#334155",
+    fontSize: "1.05rem",
+    lineHeight: 1.8,
     marginBottom: "1.5rem"
   };
 
@@ -56,14 +56,11 @@ export default function AboutPage() {
           {/* Main Content */}
           <article className="page-main-body" style={{ margin: "0 auto", width: "100%" }}>
             <h2 style={{ color: "var(--primary-dark)", marginBottom: "1.5rem", fontSize: "1.8rem", fontWeight: 800 }}>About RGUKT</h2>
-            
+
             <div style={sectionStyle} id="founding">
               <h3 style={headingStyle}>Founding of RGUKT</h3>
               <p style={textStyle}>
-                The idea to create RGUKT germinated in April 2007, at a meeting between Prof. D.Raj Reddy and Prof. K.C. Reddy who then took idea to the then Chief Minister of Andhra Pradesh, Dr. Y.S.Rajashekar Reddy. Dr. YSR by then was not happy with the opportunities available to the rural youth and wanted to start a University modeled on IIIT to exclusively concentrate on rural youth in imparting technology oriented higher education for bettering their employment potential.
-              </p>
-              <p style={textStyle}>
-                A Task Force was created under the Chairmanship of Prof. K.C. Reddy, the then chairman APSCHE which recommended for establishing a technological University to benefit rural youth.
+                The idea to create RGUKT germinated in April 2007 to start a University modeled on IIIT to exclusively concentrate on rural youth in imparting technology oriented higher education for bettering their employment potential.
               </p>
               <p style={textStyle}>
                 In March of 2008, the AP Government created RGUKT with three campuses through an Act of the Legislature as a full-fledged university which would initially admit approximately the top 1% of the rural students into the three residential campuses located at RK Valley, Basara and Nuzvid.
@@ -101,12 +98,12 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <Image 
-              src="/images/campus-image.png" 
-              alt="RGUKT Campus" 
-              width={1200} 
-              height={500} 
-              style={{ width: "100%", height: "350px", borderRadius: "12px", marginBottom: "2rem", boxShadow: "0 8px 24px rgba(0,0,0,0.08)", objectFit: "cover", objectPosition: "center" }} 
+            <Image
+              src="/images/campus-image.png"
+              alt="RGUKT Campus"
+              width={1200}
+              height={500}
+              style={{ width: "100%", height: "350px", borderRadius: "12px", marginBottom: "2rem", boxShadow: "0 8px 24px rgba(0,0,0,0.08)", objectFit: "cover", objectPosition: "center" }}
             />
 
             <div style={sectionStyle} id="educational-objectives">
@@ -154,17 +151,58 @@ export default function AboutPage() {
 
             <div style={sectionStyle} id="management">
               <h3 style={headingStyle}>Management of the University</h3>
-              <p style={textStyle}>
-                The management of the university is headed by the distinguished academician and able academic administrator, Prof. M. Vijaya Kumar as the Vice-Chancellor (FAC) chartering the university on the indelible legacy left by the earlier Vice-Chancellors Prof. V. Raj Kumar and Prof. V. Ramachandra Raju.
-              </p>
-              <p style={textStyle}>
-                The leaderships of the university is successful in finding benevolent, learner centered and committed academicians to head the four campus institutes of the university:
-              </p>
               <ul style={listStyle}>
-                <li>Prof. Matli Chandrasekhar, Director, RGUKT Nuzvid campus</li>
-                <li>Prof. A V S S Kumara Swami Gupta, Director, RGUKT RK Valley campus</li>
-                <li>Prof. Bhaskar Patel, Director, RGUKT Ongole campus</li>
-                <li>Prof. K. V. G. D. Balaji, Director, RGUKT Srikakulam campus</li>
+                <li>
+                  <a
+                    href="https://rguktn.ac.in/administration/director/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--primary-maroon)", textDecoration: "underline", fontWeight: 600 }}
+                  >
+                    Prof. S.S.S.V. Gopala Raju
+                  </a>
+                  , Director (Incharge), RGUKT Nuzvid
+                </li>
+                <li>
+                  <Link
+                    href="/administration/director"
+                    style={{ color: "var(--primary-maroon)", textDecoration: "underline", fontWeight: 600 }}
+                  >
+                    Prof. G. Vijaya Prakash
+                  </Link>
+                  , Director, RGUKT RK Valley
+                </li>
+                <li>
+                  <a
+                    href="https://rguktong.ac.in/instituteinfo.php?data=director"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--primary-maroon)", textDecoration: "underline", fontWeight: 600 }}
+                  >
+                    Prof. Amarendra Kumar Sandra
+                  </a>
+                  , Director (Incharge), RGUKT Ongole
+                </li>
+                <li>
+                  <a
+                    href="https://rguktsklm.ac.in/the-institute/administration/director"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--primary-maroon)", textDecoration: "underline", fontWeight: 600 }}
+                  >
+                    Prof. Giridhar Madras
+                  </a>
+                  , Director, RGUKT Srikakulam
+                </li>
+                <li>
+                  <Link
+                    href="/administration/chancellor"
+                    style={{ color: "var(--primary-maroon)", textDecoration: "underline", fontWeight: 600 }}
+                  >
+                    Prof. Maddali Lakshmi Narayana Rao
+                  </Link>
+                  , Chancellor (FAC) &amp; Vice-Chancellor, RGUKT-AP
+                </li>
               </ul>
             </div>
 

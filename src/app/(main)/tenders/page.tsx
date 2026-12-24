@@ -38,7 +38,6 @@ export default function TendersPage() {
             <h4 className="sidebar-menu-title">Explore Section</h4>
             <ul className="sidebar-nav-list">
               <li><Link href="/tenders" className="sidebar-link active">Active Tenders</Link></li>
-              <li><Link href="/careers" className="sidebar-link">Careers & Recruitment</Link></li>
               <li><Link href="/about" className="sidebar-link">Institute Details</Link></li>
             </ul>
           </aside>
