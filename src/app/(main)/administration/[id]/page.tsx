@@ -423,8 +423,10 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                   <div
                     style={{
                       display: "grid",
-                      gridTemplateColumns: "repeat(auto-fill, minmax(235px, 1fr))",
-                      gap: "1.5rem",
+                      gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+                      gap: "1rem",
+                      maxWidth: "880px",
+                      margin: "0 auto",
                       alignItems: "stretch",
                     }}
                   >
