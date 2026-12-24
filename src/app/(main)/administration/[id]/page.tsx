@@ -534,9 +534,9 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                           style={{
                             position: "relative",
                             width: "100%",
-                            height: "150px",
+                            aspectRatio: "3 / 4",
                             background: warden.image
-                              ? "#f8fafc"
+                              ? "#f1f5f9"
                               : "linear-gradient(135deg, #fdf2f4 0%, #f1f5f9 100%)",
                             overflow: "hidden",
                             display: "flex",
@@ -550,7 +550,7 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                               alt={warden.name}
                               width={320}
                               containerStyle={{ width: "100%", height: "100%" }}
-                              imageStyle={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center" }}
+                              imageStyle={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                             />
                           ) : (
                             <div
