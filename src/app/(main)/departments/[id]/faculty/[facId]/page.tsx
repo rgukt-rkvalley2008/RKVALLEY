@@ -65,135 +65,117 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
   return (
     <div className="container" style={{ padding: "3rem 1rem", minHeight: "80vh" }}>
       <div style={{ width: "100%", margin: "0 auto" }}>
-        {/* Breadcrumb Navigation */}
-        <div style={{ marginBottom: "2rem", fontSize: "0.9rem" }}>
-          <Link href="/departments" style={{ color: "#64748b", textDecoration: "none" }}>Departments</Link>
-          <span style={{ margin: "0 0.5rem", color: "#cbd5e1" }}>/</span>
-          <Link href={`/departments/${dept.id}`} style={{ color: "#64748b", textDecoration: "none" }}>{dept.name}</Link>
-          <span style={{ margin: "0 0.5rem", color: "#cbd5e1" }}>/</span>
-          <span style={{ color: "var(--primary-dark)", fontWeight: 600 }}>{faculty.name}</span>
-        </div>
-
-        {/* Profile Card */}
-        <div
-          style={{
-            background: "#ffffff",
-            borderRadius: "10px",
-            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
-            border: "1px solid #e2e8f0",
-            overflow: "hidden"
-          }}
-        >
+        {/* Profile Content (Director Profile Layout) */}
+        <div style={{ background: "transparent", padding: "0" }}>
           {/* Header Section */}
-          <div
-            style={{
-              background: "#ffffff",
-              color: "#0f172a",
-              padding: "2rem",
-              display: "flex",
-              alignItems: "center",
-              gap: "1.5rem",
-              flexWrap: "wrap",
-              borderBottom: "1px solid #e2e8f0"
-            }}
-          >
-            {/* Avatar */}
-            <div
-              style={{
-                width: "112px",
-                height: "144px",
-                borderRadius: "8px",
-                border: "1px solid #e2e8f0",
-                background: faculty.image ? `url(${faculty.image}) center top / cover no-repeat` : "#f8fafc",
-                color: "#64748b",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: "2.5rem",
-                flexShrink: 0
-              }}
-            >
-              {!faculty.image && (
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                  <circle cx="12" cy="7" r="4"></circle>
-                </svg>
-              )}
+          <div style={{ marginBottom: "2rem" }}>
+            <h2 style={{ color: "var(--primary-dark)", marginBottom: "0.1rem", fontSize: "2rem", fontWeight: 800, letterSpacing: "-0.5px" }}>
+              {faculty.name}
+            </h2>
+            <p style={{ color: "#64748b", fontSize: "0.95rem", fontWeight: 600, marginBottom: "1rem" }}>
+              {faculty.qualification}{faculty.almaMater ? ` • ${faculty.almaMater}` : ""}
+            </p>
+
+            <div style={{ display: "inline-block", background: "#f8fafc", padding: "0.5rem 1rem", borderRadius: "8px", borderLeft: "4px solid var(--primary-maroon)" }}>
+              <div style={{ color: "var(--primary-maroon)", fontSize: "0.95rem", fontWeight: 700, marginBottom: "0.15rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                {faculty.isHod ? "Head of the Department" : faculty.designation}
+              </div>
+              <div style={{ color: "#475569", fontSize: "0.85rem" }}>
+                Department of {dept.name}
+              </div>
             </div>
 
-            <div style={{ flex: 1, minWidth: "260px" }}>
-              <span
-                style={{
-                  background: "#f1f5f9",
-                  color: "#334155",
-                  border: "1px solid #e2e8f0",
-                  fontSize: "0.75rem",
-                  fontWeight: 600,
-                  padding: "0.25rem 0.65rem",
-                  borderRadius: "6px",
-                  letterSpacing: "0.04em",
-                  textTransform: "uppercase",
-                  display: "inline-block",
-                  marginBottom: "0.6rem"
-                }}
-              >
-                {faculty.isHod ? "Head of the Department" : faculty.designation}
-              </span>
-              <h1 style={{ margin: "0 0 0.35rem 0", fontSize: "1.75rem", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.01em" }}>
-                {faculty.name}
-              </h1>
-              <p style={{ margin: 0, fontSize: "0.95rem", color: "#475569", lineHeight: 1.5 }}>
-                {faculty.qualification} • <span style={{ color: "#64748b" }}>{faculty.almaMater}</span>
-              </p>
-            </div>
+            <hr style={{ border: "none", borderTop: "1px solid #e2e8f0", marginTop: "2rem" }} />
           </div>
 
-          {/* Body Section */}
-          <div style={{ padding: "2rem" }}>
-            {/* Quick Details Grid */}
-            <div style={{ background: "#f8fafc", padding: "1.25rem 1.5rem", borderRadius: "8px", border: "1px solid #e2e8f0", marginBottom: "2rem" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.25rem" }}>
-                <div>
-                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Official Email</strong>
-                  <a href={`mailto:${faculty.email}`} style={{ color: "#0f172a", textDecoration: "underline", textUnderlineOffset: "3px", fontSize: "0.95rem" }}>
+          {/* About & Profile Section */}
+          <div style={{ marginBottom: "3rem", position: "relative" }}>
+            <h3 style={{ color: "var(--accent-royal)", marginBottom: "1rem", fontSize: "1.4rem", fontWeight: 700 }}>
+              About {faculty.name}
+            </h3>
+
+            <div style={{ display: "block" }}>
+              <div style={{ float: "right", marginLeft: "2rem", marginBottom: "1rem", width: "250px", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+                {faculty.image ? (
+                  <img
+                    src={faculty.image}
+                    alt={faculty.name}
+                    style={{ width: "100%", height: "auto", borderRadius: "12px", objectFit: "cover", boxShadow: "0 4px 15px rgba(0,0,0,0.1)", marginBottom: "1rem" }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "280px",
+                      borderRadius: "12px",
+                      background: "#f8fafc",
+                      border: "1px solid #e2e8f0",
+                      color: "#64748b",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      marginBottom: "1rem"
+                    }}
+                  >
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                  </div>
+                )}
+              </div>
+
+              {/* Dynamic Detailed Profile Rendered on Client */}
+              <FacultyProfileClient initialFaculty={faculty} />
+            </div>
+            <div style={{ clear: "both" }}></div>
+          </div>
+
+          {/* Contact & Quick Details */}
+          <div style={{ marginBottom: "3rem" }}>
+            <h3 style={{ color: "var(--primary-dark)", marginBottom: "1.5rem", fontSize: "1.5rem", fontWeight: 700 }}>
+              Contact &amp; Office Details
+            </h3>
+            <div style={{ maxWidth: "560px", background: "#fff", borderRadius: "12px", border: "1px solid #e2e8f0", boxShadow: "0 4px 6px -1px rgba(0,0,0,0.05)", overflow: "hidden" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", padding: "1.1rem 1.5rem", borderBottom: "1px solid #f1f5f9" }}>
+                <div style={{ color: "#64748b", fontWeight: 600, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>Official Email</div>
+                <div style={{ color: "var(--primary-maroon)", fontWeight: 700, fontSize: "0.95rem", textAlign: "right" }}>
+                  <a href={`mailto:${faculty.email}`} style={{ textDecoration: "none", color: "inherit" }}>
                     {faculty.email}
                   </a>
                 </div>
-                <div>
-                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Office / Cabin</strong>
-                  <span style={{ color: "#475569", fontSize: "0.95rem" }}>{faculty.cabin}</span>
-                </div>
-                <div>
-                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Research Publications</strong>
-                  <span style={{ color: "#475569", fontSize: "0.95rem" }}>{faculty.publicationsCount}+ Scopus / SCI Papers</span>
-                </div>
-                <div>
-                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Office Consultation Hours</strong>
-                  <span style={{ color: "#475569", fontSize: "0.95rem" }}>{faculty.officeHours}</span>
-                </div>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", padding: "1.1rem 1.5rem", borderBottom: "1px solid #f1f5f9" }}>
+                <div style={{ color: "#64748b", fontWeight: 600, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>Office / Cabin</div>
+                <div style={{ color: "#0f172a", fontWeight: 600, fontSize: "0.95rem", textAlign: "right" }}>{faculty.cabin}</div>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", padding: "1.1rem 1.5rem", borderBottom: "1px solid #f1f5f9" }}>
+                <div style={{ color: "#64748b", fontWeight: 600, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>Research Publications</div>
+                <div style={{ color: "#0f172a", fontWeight: 600, fontSize: "0.95rem", textAlign: "right" }}>{faculty.publicationsCount}+ Scopus / SCI Papers</div>
+              </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem", padding: "1.1rem 1.5rem" }}>
+                <div style={{ color: "#64748b", fontWeight: 600, fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.5px" }}>Consultation Hours</div>
+                <div style={{ color: "#0f172a", fontWeight: 600, fontSize: "0.95rem", textAlign: "right" }}>{faculty.officeHours}</div>
               </div>
             </div>
-            
-            {/* Dynamic Detailed Profile Rendered on Client */}
-            <FacultyProfileClient initialFaculty={faculty} />
+          </div>
 
-            {/* Actions */}
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: "1rem", borderTop: "1px solid #e2e8f0", paddingTop: "1.5rem" }}>
-              <Link
-                href={`/departments/${dept.id}`}
-                className="btn btn-secondary"
-                style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
-              >
-                Back to Department
-              </Link>
-              <a
-                href={`mailto:${faculty.email}?subject=Inquiry from RGUKT RK Valley Portal`}
-                className="btn btn-primary"
-                style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
-              >
-                Send Email to Faculty <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
-              </a>
-            </div>
+          {/* Actions */}
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: "1rem", borderTop: "1px solid #e2e8f0", paddingTop: "1.5rem" }}>
+            <Link
+              href={`/departments/${dept.id}`}
+              className="btn btn-secondary"
+              style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
+            >
+              Back to Department
+            </Link>
+            <a
+              href={`mailto:${faculty.email}?subject=Inquiry from RGUKT RK Valley Portal`}
+              className="btn btn-primary"
+              style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
+            >
+              Send Email to Faculty <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
+            </a>
           </div>
         </div>
       </div>

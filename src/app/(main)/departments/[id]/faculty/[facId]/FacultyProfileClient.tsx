@@ -24,9 +24,9 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
     const lines = text.split('\n').filter(line => line.trim() !== '');
     if (lines.length === 0) return null;
     return (
-      <ul style={{ paddingLeft: "1.5rem", margin: 0, fontSize: "1rem", color: "#475569", display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+      <ul style={{ paddingLeft: "1.25rem", margin: 0, fontSize: "0.95rem", color: "#334155", lineHeight: 1.65, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
         {lines.map((line, idx) => (
-          <li key={idx}>{line.trim()}</li>
+          <li key={idx} style={{ paddingLeft: "0.25rem" }}>{line.trim().replace(/^\d+\.\s*/, '')}</li>
         ))}
       </ul>
     );
@@ -35,12 +35,12 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
   const renderSection = (title: string, data: string) => {
     if (!data) return null;
     return (
-      <div style={{ marginBottom: "2rem" }}>
-        <h4 style={{ color: "var(--primary-dark)", fontSize: "1.2rem", marginBottom: "0.75rem" }}>
+      <section style={{ marginBottom: "2rem" }}>
+        <h4 style={{ color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.85rem", paddingBottom: "0.4rem", borderBottom: "1px solid #e2e8f0", letterSpacing: "-0.01em" }}>
           {title}
         </h4>
         {renderList(data)}
-      </div>
+      </section>
     );
   };
 
@@ -48,20 +48,20 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
     <>
       {/* Bio */}
       {profile.bio && (
-        <div style={{ marginBottom: "2rem" }}>
-          <h4 style={{ color: "var(--primary-dark)", fontSize: "1.2rem", marginBottom: "0.75rem" }}>
+        <section style={{ marginBottom: "2rem" }}>
+          <h4 style={{ color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.85rem", paddingBottom: "0.4rem", borderBottom: "1px solid #e2e8f0", letterSpacing: "-0.01em" }}>
             Academic Biography
           </h4>
-          <p style={{ fontSize: "1rem", color: "#475569", lineHeight: 1.6, margin: 0 }}>
+          <p style={{ fontSize: "0.95rem", color: "#334155", lineHeight: 1.7, margin: 0, textAlign: "justify" }}>
             {profile.bio}
           </p>
-        </div>
+        </section>
       )}
 
       {/* Research Areas */}
       {profile.specialization && (
-        <div style={{ marginBottom: "2rem" }}>
-          <h4 style={{ color: "var(--primary-dark)", fontSize: "1.2rem", marginBottom: "0.75rem" }}>
+        <section style={{ marginBottom: "2rem" }}>
+          <h4 style={{ color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, marginBottom: "0.85rem", paddingBottom: "0.4rem", borderBottom: "1px solid #e2e8f0", letterSpacing: "-0.01em" }}>
             Specialization & Research Domains
           </h4>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
@@ -69,10 +69,10 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
               <span
                 key={idx}
                 style={{
-                  background: "#f1f5f9",
+                  background: "#f8fafc",
                   color: "#334155",
-                  fontSize: "0.9rem",
-                  padding: "0.4rem 0.8rem",
+                  fontSize: "0.85rem",
+                  padding: "0.35rem 0.75rem",
                   borderRadius: "6px",
                   fontWeight: 600,
                   border: "1px solid #e2e8f0"
@@ -82,7 +82,7 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
               </span>
             ))}
           </div>
-        </div>
+        </section>
       )}
 
       {/* Structured Fields */}
