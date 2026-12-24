@@ -12,7 +12,9 @@ function sanitizeHtml(html: string): string {
     .replace(/<(script|iframe|object|embed|style|form|svg|math)[^>]*>[\s\S]*?<\/\1>/gi, "")
     .replace(/<(script|iframe|object|embed|meta|link|base|svg|math)[^>]*\/?>/gi, "")
     .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/(?:javascript|vbscript|data\s*:\s*text\/html)\s*:/gi, "");
+    .replace(/(?:javascript|vbscript|data\s*:\s*text\/html)\s*:/gi, "")
+    .replace(/<p[^>]*>\s*<a[^>]*href=["'][^"']+\.pdf[^"']*["'][^>]*>[\s\S]*?<\/a>\s*<\/p>/gi, "")
+    .replace(/<a[^>]*href=["'][^"']+\.pdf[^"']*["'][^>]*>[\s\S]*?<\/a>/gi, "");
 }
 
 export default function FacultyProfileClient({ initialFaculty }: FacultyProfileClientProps) {

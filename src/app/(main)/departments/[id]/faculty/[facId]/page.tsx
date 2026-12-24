@@ -100,7 +100,7 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
                   <img
                     src={faculty.image}
                     alt={faculty.name}
-                    style={{ width: "100%", height: "auto", borderRadius: "12px", objectFit: "cover", boxShadow: "0 4px 15px rgba(0,0,0,0.1)", marginBottom: "1rem" }}
+                    style={{ width: "100%", height: "auto", borderRadius: "12px", objectFit: "cover", boxShadow: "0 4px 15px rgba(0,0,0,0.1)", marginBottom: "0.75rem" }}
                   />
                 ) : (
                   <div
@@ -114,7 +114,7 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      marginBottom: "1rem"
+                      marginBottom: "0.75rem"
                     }}
                   >
                     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -123,6 +123,21 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
                     </svg>
                   </div>
                 )}
+                {(() => {
+                  const pdfMatch = faculty.extendedBioHtml?.match(/href=["']([^"']+\.pdf[^"']*)["']/i);
+                  const pdfUrl = (faculty as any).pdfLink || (pdfMatch ? pdfMatch[1] : null);
+                  if (!pdfUrl) return null;
+                  return (
+                    <a
+                      href={pdfUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ color: "var(--accent-royal)", fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", marginTop: "0.25rem" }}
+                    >
+                      Click here for full PDF profile ↗
+                    </a>
+                  );
+                })()}
               </div>
 
               {/* Dynamic Detailed Profile Rendered on Client */}
