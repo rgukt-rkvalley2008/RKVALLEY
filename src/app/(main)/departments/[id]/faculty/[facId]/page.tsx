@@ -172,20 +172,39 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
           </div>
 
           {/* Actions */}
-          <div style={{ display: "flex", justifyContent: "flex-end", gap: "1rem", borderTop: "1px solid #e2e8f0", paddingTop: "1.5rem" }}>
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: "0.75rem", borderTop: "1px solid #e2e8f0", paddingTop: "1.25rem" }}>
             <Link
               href={`/departments/${dept.id}`}
-              className="btn btn-secondary"
-              style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
+              style={{
+                fontSize: "0.875rem",
+                fontWeight: 500,
+                padding: "0.5rem 1rem",
+                borderRadius: "6px",
+                border: "1px solid #e2e8f0",
+                background: "#ffffff",
+                color: "#334155",
+                textDecoration: "none"
+              }}
             >
               Back to Department
             </Link>
             <a
               href={`mailto:${faculty.email}?subject=Inquiry from RGUKT RK Valley Portal`}
-              className="btn btn-primary"
-              style={{ fontSize: "0.9rem", padding: "0.6rem 1.2rem", textDecoration: "none" }}
+              style={{
+                fontSize: "0.875rem",
+                fontWeight: 500,
+                padding: "0.5rem 1rem",
+                borderRadius: "6px",
+                border: "1px solid #0f172a",
+                background: "#0f172a",
+                color: "#ffffff",
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.4rem"
+              }}
             >
-              Send Email to Faculty <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
+              Send Email to Faculty <ArrowRight size={15} />
             </a>
           </div>
         </div>
