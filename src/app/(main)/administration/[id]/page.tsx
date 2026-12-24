@@ -537,7 +537,7 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             aspectRatio: "4 / 4.2",
                             background: warden.image
                               ? "#f1f5f9"
-                              : "linear-gradient(135deg, #fdf2f4 0%, #f1f5f9 100%)",
+                              : "#f8fafc",
                             overflow: "hidden",
                             display: "flex",
                             alignItems: "center",
@@ -556,57 +556,38 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             <div
                               aria-hidden="true"
                               style={{
-                                width: "78px",
-                                height: "78px",
+                                width: "72px",
+                                height: "72px",
                                 borderRadius: "50%",
-                                background: "var(--primary-maroon)",
-                                color: "#ffffff",
+                                background: "#e2e8f0",
+                                color: "#334155",
                                 fontFamily: "var(--font-heading)",
-                                fontSize: "1.6rem",
-                                fontWeight: 800,
+                                fontSize: "1.4rem",
+                                fontWeight: 700,
                                 letterSpacing: "0.02em",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                boxShadow: "0 8px 20px rgba(122, 0, 25, 0.22)",
                               }}
                             >
                               {warden.initials}
                             </div>
                           )}
-
-                          <span
-                            style={{
-                              position: "absolute",
-                              top: "10px",
-                              left: "10px",
-                              fontSize: "0.68rem",
-                              fontWeight: 700,
-                              letterSpacing: "0.04em",
-                              textTransform: "uppercase",
-                              padding: "0.2rem 0.55rem",
-                              borderRadius: "9999px",
-                              background: warden.hostelTag === "Girls Hostel" ? "rgba(122, 0, 25, 0.9)" : "rgba(15, 23, 42, 0.85)",
-                              color: "#ffffff",
-                            }}
-                          >
-                            {warden.hostelTag}
-                          </span>
                         </div>
 
                         <div
                           style={{
                             flex: 1,
                             padding: "1rem 1.1rem 1.1rem",
-                            borderTop: "3px solid var(--primary-maroon)",
+                            borderTop: "1px solid #e2e8f0",
                             display: "flex",
                             flexDirection: "column",
                             textAlign: "center",
                             gap: "0.25rem",
                           }}
                         >
-                          <div style={{ color: "var(--primary-maroon)", fontSize: "0.78rem", fontWeight: 700, lineHeight: 1.35 }}>
-                            {warden.roleTitle}
+                          <div style={{ color: "#64748b", fontSize: "0.75rem", fontWeight: 600, lineHeight: 1.35 }}>
+                            {warden.hostelTag} &bull; {warden.roleTitle}
                           </div>
                           <h4 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.02rem", fontWeight: 800, lineHeight: 1.3, margin: "0.1rem 0 0 0" }}>
                             {warden.name}
