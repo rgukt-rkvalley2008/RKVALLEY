@@ -419,9 +419,9 @@ export default function ContactPage() {
             </div>
 
             <div style={{ marginTop: "2rem", padding: "1.5rem", background: "#f8fafc", border: "1px dashed #cbd5e1", borderRadius: "8px", textAlign: "center" }}>
-              <a href="https://www.rguktrkv.ac.in/Institute.php?view=CD" target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", padding: "0.75rem 1.5rem", background: "var(--primary-maroon)", color: "#fff", fontWeight: 600, borderRadius: "6px", textDecoration: "none", transition: "background 0.2s" }} onMouseOver={(e) => e.currentTarget.style.background = "var(--primary-dark)"} onMouseOut={(e) => e.currentTarget.style.background = "var(--primary-maroon)"}>
+              <Link href="/administration/communication-directory" style={{ display: "inline-block", padding: "0.75rem 1.5rem", background: "var(--primary-maroon)", color: "#fff", fontWeight: 600, borderRadius: "6px", textDecoration: "none", transition: "background 0.2s" }} onMouseOver={(e) => e.currentTarget.style.background = "var(--primary-dark)"} onMouseOut={(e) => e.currentTarget.style.background = "var(--primary-maroon)"}>
                 View Full Communication Directory
-              </a>
+              </Link>
             </div>
 
           </article>

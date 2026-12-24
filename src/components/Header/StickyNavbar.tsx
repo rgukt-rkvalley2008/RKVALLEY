@@ -239,7 +239,7 @@ export default function StickyNavbar() {
                 <Link href="/administration/establishment" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Establishment Section</Link>
                 <Link href="/administration/dosw" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Dean of Students Welfare</Link>
                 <Link href="/administration/coe" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Controller of Examinations</Link>
-                <Link href="/contact" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication Directory</Link>
+                <Link href="/administration/communication-directory" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Communication Directory</Link>
               </div>
             </li>
 
