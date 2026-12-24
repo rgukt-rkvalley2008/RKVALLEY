@@ -414,21 +414,11 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                   <style>{`
                     .hostel-wardens-grid {
                       display: grid;
-                      grid-template-columns: repeat(5, minmax(0, 1fr));
-                      gap: 0.9rem;
+                      grid-template-columns: repeat(2, minmax(0, 1fr));
+                      gap: 1rem;
                       align-items: stretch;
                     }
-                    @media (max-width: 1023px) {
-                      .hostel-wardens-grid {
-                        grid-template-columns: repeat(3, minmax(0, 1fr));
-                      }
-                    }
-                    @media (max-width: 639px) {
-                      .hostel-wardens-grid {
-                        grid-template-columns: repeat(2, minmax(0, 1fr));
-                      }
-                    }
-                    @media (max-width: 419px) {
+                    @media (max-width: 767px) {
                       .hostel-wardens-grid {
                         grid-template-columns: 1fr;
                       }
@@ -438,7 +428,7 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                     }
                     .hostel-warden-card:hover {
                       transform: translateY(-2px);
-                      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.09) !important;
+                      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
                       border-color: #cbd5e1 !important;
                     }
                   `}</style>
@@ -537,22 +527,24 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                         key={`${warden.roleTitle}-${warden.name}`}
                         className="hostel-warden-card"
                         style={{
-                          display: "flex",
-                          flexDirection: "column",
                           background: "#ffffff",
                           borderRadius: "10px",
-                          overflow: "hidden",
                           border: "1px solid #e2e8f0",
-                          boxShadow: "0 2px 8px rgba(15, 23, 42, 0.05)",
+                          padding: "1rem",
+                          display: "flex",
+                          gap: "1rem",
+                          alignItems: "center",
                         }}
                       >
                         <div
                           style={{
-                            position: "relative",
-                            width: "100%",
-                            aspectRatio: "3 / 4",
-                            background: "#f8fafc",
+                            width: "84px",
+                            height: "104px",
+                            borderRadius: "8px",
                             overflow: "hidden",
+                            border: "1px solid #e2e8f0",
+                            background: "#f8fafc",
+                            flexShrink: 0,
                             display: "flex",
                             alignItems: "center",
                             justifyContent: "center",
@@ -562,70 +554,44 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             <ImagePopup
                               src={warden.image}
                               alt={warden.name}
-                              width={320}
-                              containerStyle={{ width: "100%", height: "100%" }}
-                              imageStyle={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
+                              width={240}
+                              containerStyle={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center" }}
+                              imageStyle={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center center" }}
                             />
                           ) : (
                             <div
                               aria-hidden="true"
                               style={{
-                                width: "48px",
-                                height: "48px",
+                                width: "44px",
+                                height: "44px",
                                 borderRadius: "50%",
                                 background: "var(--primary-maroon)",
                                 color: "#ffffff",
                                 fontFamily: "var(--font-heading)",
-                                fontSize: "1.05rem",
+                                fontSize: "0.95rem",
                                 fontWeight: 800,
                                 letterSpacing: "0.02em",
                                 display: "flex",
                                 alignItems: "center",
                                 justifyContent: "center",
-                                boxShadow: "0 4px 10px rgba(122, 0, 25, 0.18)",
                               }}
                             >
                               {warden.initials}
                             </div>
                           )}
-
-                          <span
-                            style={{
-                              position: "absolute",
-                              top: "7px",
-                              left: "7px",
-                              fontSize: "0.62rem",
-                              fontWeight: 700,
-                              letterSpacing: "0.04em",
-                              textTransform: "uppercase",
-                              padding: "0.15rem 0.45rem",
-                              borderRadius: "9999px",
-                              background: warden.hostelTag === "Girls Hostel" ? "rgba(122, 0, 25, 0.9)" : "rgba(15, 23, 42, 0.85)",
-                              color: "#ffffff",
-                            }}
-                          >
-                            {warden.hostelTag}
-                          </span>
                         </div>
 
-                        <div
-                          style={{
-                            flex: 1,
-                            padding: "0.55rem 0.65rem 0.65rem",
-                            borderTop: "1px solid #e2e8f0",
-                            display: "flex",
-                            flexDirection: "column",
-                            textAlign: "center",
-                            gap: "0.15rem",
-                          }}
-                        >
-                          <div style={{ color: "var(--primary-maroon)", fontSize: "0.7rem", fontWeight: 700, lineHeight: 1.3, overflowWrap: "anywhere" }}>
+                        <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                          <div style={{ fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.03em", textTransform: "uppercase", color: "var(--primary-maroon)", overflowWrap: "anywhere" }}>
                             {warden.roleTitle}
                           </div>
-                          <h4 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "0.86rem", fontWeight: 800, lineHeight: 1.28, margin: "0.05rem 0 0 0", overflowWrap: "anywhere" }}>
+                          <h4 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "0.98rem", fontWeight: 800, lineHeight: 1.3, margin: 0, overflowWrap: "anywhere" }}>
                             {warden.name}
                             {warden.qualification ? ` (${warden.qualification})` : ""}
                           </h4>
+                          <div style={{ fontSize: "0.78rem", color: "#64748b", fontWeight: 500 }}>
+                            {warden.hostelTag}
+                          </div>
                         </div>
                       </article>
                     ))}
