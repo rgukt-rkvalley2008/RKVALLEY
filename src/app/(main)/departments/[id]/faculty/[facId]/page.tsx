@@ -78,8 +78,8 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
         <div
           style={{
             background: "#ffffff",
-            borderRadius: "12px",
-            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.05)",
+            borderRadius: "10px",
+            boxShadow: "0 1px 3px rgba(0, 0, 0, 0.04)",
             border: "1px solid #e2e8f0",
             overflow: "hidden"
           }}
@@ -87,65 +87,63 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
           {/* Header Section */}
           <div
             style={{
-              background: "rgba(90, 0, 18, 0.85)",
-              color: "#ffffff",
-              padding: "2.5rem 2rem",
-              position: "relative",
+              background: "#ffffff",
+              color: "#0f172a",
+              padding: "2rem",
               display: "flex",
               alignItems: "center",
               gap: "1.5rem",
               flexWrap: "wrap",
-              borderBottom: "none"
+              borderBottom: "1px solid #e2e8f0"
             }}
           >
             {/* Avatar */}
             <div
               style={{
-                width: "120px",
-                height: "160px",
-                borderRadius: "16px",
-                border: "2px solid var(--accent-gold)",
-                background: faculty.image ? `url(${faculty.image}) center top / cover no-repeat` : "#ffffff",
-                color: "var(--primary-maroon)",
+                width: "112px",
+                height: "144px",
+                borderRadius: "8px",
+                border: "1px solid #e2e8f0",
+                background: faculty.image ? `url(${faculty.image}) center top / cover no-repeat` : "#f8fafc",
+                color: "#64748b",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: "3rem",
-                flexShrink: 0,
-                boxShadow: "0 4px 15px rgba(0,0,0,0.2)"
+                fontSize: "2.5rem",
+                flexShrink: 0
               }}
             >
               {!faculty.image && (
-                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
               )}
             </div>
 
-            <div style={{ flex: 1, minWidth: "300px" }}>
+            <div style={{ flex: 1, minWidth: "260px" }}>
               <span
                 style={{
-                  background: "rgba(255, 255, 255, 0.16)",
-                  color: "#ffffff",
-                  border: "1px solid rgba(255, 255, 255, 0.3)",
+                  background: "#f1f5f9",
+                  color: "#334155",
+                  border: "1px solid #e2e8f0",
                   fontSize: "0.75rem",
-                  fontWeight: 700,
-                  padding: "0.3rem 0.75rem",
-                  borderRadius: "9999px",
-                  letterSpacing: "0.06em",
+                  fontWeight: 600,
+                  padding: "0.25rem 0.65rem",
+                  borderRadius: "6px",
+                  letterSpacing: "0.04em",
                   textTransform: "uppercase",
                   display: "inline-block",
-                  marginBottom: "0.75rem"
+                  marginBottom: "0.6rem"
                 }}
               >
                 {faculty.isHod ? "Head of the Department" : faculty.designation}
               </span>
-              <h1 style={{ margin: "0 0 0.35rem 0", fontSize: "2rem", fontWeight: 800, color: "#ffffff", letterSpacing: "-0.01em" }}>
+              <h1 style={{ margin: "0 0 0.35rem 0", fontSize: "1.75rem", fontWeight: 700, color: "#0f172a", letterSpacing: "-0.01em" }}>
                 {faculty.name}
               </h1>
-              <p style={{ margin: 0, fontSize: "1rem", color: "rgba(255, 255, 255, 0.9)", lineHeight: 1.5 }}>
-                {faculty.qualification} • <em style={{ opacity: 0.9 }}>{faculty.almaMater}</em>
+              <p style={{ margin: 0, fontSize: "0.95rem", color: "#475569", lineHeight: 1.5 }}>
+                {faculty.qualification} • <span style={{ color: "#64748b" }}>{faculty.almaMater}</span>
               </p>
             </div>
           </div>
@@ -153,25 +151,25 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
           {/* Body Section */}
           <div style={{ padding: "2rem" }}>
             {/* Quick Details Grid */}
-            <div style={{ background: "#f8fafc", padding: "1.5rem", borderRadius: "8px", border: "1px solid #e2e8f0", marginBottom: "2rem" }}>
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.25rem" }}>
+            <div style={{ background: "#f8fafc", padding: "1.25rem 1.5rem", borderRadius: "8px", border: "1px solid #e2e8f0", marginBottom: "2rem" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.25rem" }}>
                 <div>
-                  <strong style={{ color: "#0f172a", display: "block", marginBottom: "0.25rem" }}>Official Email:</strong>
-                  <a href={`mailto:${faculty.email}`} style={{ color: "var(--primary-maroon)", textDecoration: "none", fontWeight: 500 }}>
+                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Official Email</strong>
+                  <a href={`mailto:${faculty.email}`} style={{ color: "#0f172a", textDecoration: "underline", textUnderlineOffset: "3px", fontSize: "0.95rem" }}>
                     {faculty.email}
                   </a>
                 </div>
                 <div>
-                  <strong style={{ color: "#0f172a", display: "block", marginBottom: "0.25rem" }}>Office / Cabin:</strong>
-                  <span style={{ color: "#475569" }}>{faculty.cabin}</span>
+                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Office / Cabin</strong>
+                  <span style={{ color: "#475569", fontSize: "0.95rem" }}>{faculty.cabin}</span>
                 </div>
                 <div>
-                  <strong style={{ color: "#0f172a", display: "block", marginBottom: "0.25rem" }}>Research Publications:</strong>
-                  <span style={{ color: "#475569" }}>{faculty.publicationsCount}+ Scopus / SCI Papers</span>
+                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Research Publications</strong>
+                  <span style={{ color: "#475569", fontSize: "0.95rem" }}>{faculty.publicationsCount}+ Scopus / SCI Papers</span>
                 </div>
                 <div>
-                  <strong style={{ color: "#0f172a", display: "block", marginBottom: "0.25rem" }}>Office Consultation Hours:</strong>
-                  <span style={{ color: "#475569" }}>{faculty.officeHours}</span>
+                  <strong style={{ color: "#0f172a", fontSize: "0.85rem", fontWeight: 600, display: "block", marginBottom: "0.2rem" }}>Office Consultation Hours</strong>
+                  <span style={{ color: "#475569", fontSize: "0.95rem" }}>{faculty.officeHours}</span>
                 </div>
               </div>
             </div>
