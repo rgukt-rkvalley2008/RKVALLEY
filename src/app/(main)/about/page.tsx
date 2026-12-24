@@ -48,7 +48,6 @@ export default function AboutPage() {
               <li><a href="#why-rgukt" className="about-sidebar-link">Why RGUKT?</a></li>
               <li><a href="#educational-objectives" className="about-sidebar-link">Educational Objectives</a></li>
               <li><a href="#university-objectives" className="about-sidebar-link">Objectives of the University</a></li>
-              <li><a href="#leadership" className="about-sidebar-link">Present Leadership</a></li>
               <li><a href="#management" className="about-sidebar-link">Management</a></li>
             </ul>
           </aside>
@@ -137,15 +136,6 @@ export default function AboutPage() {
                 <li>To make special provisions for integrated courses including Humanities, Social Sciences and other interdisciplinary areas to impart broad-based education including soft skills.</li>
                 <li>To function as a resource center for knowledge management and entrepreneurship development in the emerging technologies.</li>
                 <li>To establish close linkage with industry to make teaching and research at the institutes relevant to the needs of the economy, at national and global levels.</li>
-              </ul>
-            </div>
-
-            <div style={sectionStyle} id="leadership">
-              <h3 style={headingStyle}>Present Leadership</h3>
-              <ul style={listStyle}>
-                <li>Prof. Raj Reddy continues to be the chief mentor guiding the university.</li>
-                <li>Prof. K.C. Reddy, one of the architects and founding Vice-Chancellor of the university, returned to the University as its Chancellor in 2019. His farsighted vision, dynamic leadership and commitment to empower rural youth created a vibrant learning environment for meeting more successfully the mission of the University.</li>
-                <li>Prof. N. Balakrishnan, IISc Banglore, Dr. Sudha Murthy, Chairperson, Infosys Foundation, Prof. K. N. Satyanarayana, Director, IIT Tirupathi, Prof. P.J.Narayanan, Director, IIIT Hyderabad as learned members on the Governing council and eminent educationists on the Academic council including Prof. B. S. Murthy, Director IIT Hyderabad, Prof. Kavi Mahesh, Director, IIIT Dharwad and Dr.Vijaya Chandru, INAE distinguished Technologist, besides prominent industry experts have been guiding and supporting in framing academic policies of the university.</li>
               </ul>
             </div>
 

@@ -150,7 +150,6 @@ export default function StickyNavbar() {
                     <li><Link href="/institute/best-practices" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Best Practices</Link></li>
                     <li><Link href="/institute/organization-chart" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Organization Chart</Link></li>
                     <li><Link href="/institute/strategy-document" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Strategy Document</Link></li>
-                    <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
                     <li><a href="https://www.rguktrkv.ac.in/pdfdoc/AnnualReport.pdf" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Annual Report</a></li>
                     <li><a href="https://convo6.rgukt.in/" target="_blank" rel="noopener noreferrer" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Convocation</a></li>
                   </ul>
@@ -191,6 +190,7 @@ export default function StickyNavbar() {
                       <div>
                         <div className="mega-column-title">Boards &amp; Councils</div>
                         <ul className="mega-menu-list">
+                          <li><Link href="/institute/governing-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Governing Council</Link></li>
                           <li><Link href="/administration/academic-council" className="dropdown-link" onClick={() => setPinnedDropdown(null)}>Academic Council</Link></li>
                           <li>
                             <a
