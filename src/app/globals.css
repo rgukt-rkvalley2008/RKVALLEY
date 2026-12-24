@@ -6,8 +6,16 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+/* Hide inner element scrollbars while keeping the browser's outer page scrollbar */
 html {
   scroll-behavior: smooth;
+}
+*:not(html):not(body) {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*:not(html):not(body)::-webkit-scrollbar {
+  display: none;
 }
 
 :root {
