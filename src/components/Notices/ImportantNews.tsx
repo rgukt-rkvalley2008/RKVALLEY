@@ -57,8 +57,6 @@ export default function ImportantNews() {
     );
   }
 
-  if (newsItems.length === 0) return null;
-
   const formatNewsDate = (dateStr: string): string => {
     if (!dateStr) return "Important News";
     try {
@@ -104,6 +102,19 @@ export default function ImportantNews() {
           )}
         </div>
 
+        {newsItems.length === 0 ? (
+          <div style={{
+            padding: "2rem 1.5rem",
+            textAlign: "center",
+            background: "#ffffff",
+            borderRadius: "10px",
+            border: "1px solid #e2e8f0",
+            color: "#64748b",
+            fontSize: "0.95rem"
+          }}>
+            No latest news available at the moment.
+          </div>
+        ) : (
         <div className="important-news-grid">
           {newsItems.map((news) => {
             const newsDate = new Date(news.date).getTime();
@@ -197,6 +208,7 @@ export default function ImportantNews() {
           );
           })}
         </div>
+        )}
       </div>
 
       <NoticeDetailModal
