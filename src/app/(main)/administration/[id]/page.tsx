@@ -602,42 +602,34 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                 <section
                   style={{
                     background: "#ffffff",
-                    borderRadius: "16px",
+                    borderRadius: "10px",
                     border: "1px solid #e2e8f0",
-                    borderLeft: "4px solid var(--primary-maroon)",
-                    boxShadow: "0 10px 30px -8px rgba(15, 23, 42, 0.08)",
-                    padding: "2rem 2.25rem",
+                    padding: "1.5rem",
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
-                    gap: "2rem",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
+                    gap: "1.5rem",
                   }}
                 >
                   <div>
-                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-maroon)", fontSize: "1.2rem", fontWeight: 700, margin: "0 0 0.85rem 0", display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "32px", height: "32px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)" }}>
-                        <MapPin size={16} />
-                      </span>
+                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, margin: "0 0 0.65rem 0", paddingBottom: "0.45rem", borderBottom: "1px solid #e2e8f0", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                      <MapPin size={16} style={{ color: "var(--primary-maroon)" }} />
                       Office Address
                     </h3>
-                    <address style={{ fontStyle: "normal", color: "#334155", fontSize: "0.95rem", lineHeight: 1.75 }}>
+                    <address style={{ fontStyle: "normal", color: "#475569", fontSize: "0.9rem", lineHeight: 1.65 }}>
                       The Dean Students&apos; Welfare,<br />
-                      First Floor, Academic Block - 2,<br />
-                      Room No : 12<br />
+                      First Floor, Academic Block - 2, Room No : 12<br />
                       IIIT-RK Valley, RGUKT-AP,<br />
                       Idupulapaya (Vill), Vempally (Mdl),<br />
-                      YSR Kadapa District,<br />
-                      Andhra Pradesh -516 330
+                      YSR Kadapa District, Andhra Pradesh - 516 330
                     </address>
                   </div>
 
                   <div>
-                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-maroon)", fontSize: "1.2rem", fontWeight: 700, margin: "0 0 0.85rem 0", display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "32px", height: "32px", borderRadius: "8px", background: "#f8ecee", color: "var(--primary-maroon)" }}>
-                        <Phone size={16} />
-                      </span>
+                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, margin: "0 0 0.65rem 0", paddingBottom: "0.45rem", borderBottom: "1px solid #e2e8f0", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                      <Phone size={16} style={{ color: "var(--primary-maroon)" }} />
                       Direct Contact
                     </h3>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.95rem" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", fontSize: "0.9rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                         <Mail size={16} style={{ color: "var(--primary-maroon)", flexShrink: 0 }} />
                         <a href="mailto:dsw@rguktrkv.ac.in" style={{ color: "var(--primary-maroon)", fontWeight: 600, textDecoration: "none" }}>
