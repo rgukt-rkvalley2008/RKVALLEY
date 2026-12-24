@@ -90,10 +90,6 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
 
           {/* About & Profile Section */}
           <div style={{ marginBottom: "3rem", position: "relative" }}>
-            <h3 style={{ color: "var(--accent-royal)", marginBottom: "1rem", fontSize: "1.4rem", fontWeight: 700 }}>
-              About {faculty.name}
-            </h3>
-
             <div style={{ display: "block" }}>
               <div style={{ float: "right", marginLeft: "2rem", marginBottom: "1rem", width: "250px", display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
                 {faculty.image ? (
