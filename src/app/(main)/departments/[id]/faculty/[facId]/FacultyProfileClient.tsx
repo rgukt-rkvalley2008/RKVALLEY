@@ -151,16 +151,55 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
 
       {/* Legacy or custom HTML */}
       {profile.extendedBioHtml && (
-        <div 
-          className="faculty-extended-bio"
-          style={{ 
-            marginTop: "2rem",
-            color: "#334155",
-            lineHeight: 1.6,
-            fontSize: "0.95rem"
-          }}
-          dangerouslySetInnerHTML={{ __html: sanitizeHtml(profile.extendedBioHtml) }} 
-        />
+        <>
+          <style>{`
+            .faculty-extended-bio h4 {
+              margin: 0;
+              padding: 0.75rem 1.25rem;
+              color: var(--primary-maroon);
+              font-size: 1.05rem;
+              font-weight: 700;
+              background: #ffffff;
+              border: 1px solid #e2e8f0;
+              border-bottom: none;
+              border-radius: 8px 8px 0 0;
+              letter-spacing: -0.01em;
+            }
+            .faculty-extended-bio h4 + ul,
+            .faculty-extended-bio h4 + p,
+            .faculty-extended-bio h4 + div {
+              margin: 0 0 1.5rem 0;
+              padding: 1rem 1.25rem 1rem 2.25rem;
+              background: #ffffff;
+              border: 1px solid #e2e8f0;
+              border-radius: 0 0 8px 8px;
+              color: #334155;
+              font-size: 0.95rem;
+              line-height: 1.65;
+            }
+            .faculty-extended-bio h4 + p,
+            .faculty-extended-bio h4 + div {
+              padding-left: 1.25rem;
+            }
+            .faculty-extended-bio ul li {
+              margin-bottom: 0.5rem;
+            }
+            .faculty-extended-bio ul li:last-child {
+              margin-bottom: 0;
+            }
+          `}</style>
+          <div 
+            className="faculty-extended-bio"
+            style={{ 
+              marginTop: "0.5rem",
+              marginBottom: "1.5rem",
+              color: "#334155",
+              lineHeight: 1.65,
+              fontSize: "0.95rem"
+            }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(profile.extendedBioHtml) }} 
+          />
+        </>
       )}
       
       {/* Publications */}
