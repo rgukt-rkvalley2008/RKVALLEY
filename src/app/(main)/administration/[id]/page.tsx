@@ -57,37 +57,32 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                 >
                   <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "1.25rem" }}>
                     <div style={{ flex: "1 1 360px", minWidth: 0 }}>
-                      <span
+                      <div
                         style={{
-                          display: "inline-block",
                           fontSize: "0.75rem",
                           fontWeight: 700,
                           letterSpacing: "0.06em",
                           textTransform: "uppercase",
                           color: "var(--primary-maroon)",
-                          background: "#fdf2f4",
-                          border: "1px solid #fecdd3",
-                          padding: "0.28rem 0.75rem",
-                          borderRadius: "9999px",
-                          marginBottom: "0.75rem",
+                          marginBottom: "0.4rem",
                         }}
                       >
                         Administration &bull; RGUKT RK Valley
-                      </span>
+                      </div>
                       <h2
                         style={{
                           fontFamily: "var(--font-heading)",
-                          color: "var(--primary-dark)",
-                          fontSize: "clamp(1.65rem, 2.8vw, 2.15rem)",
+                          color: "#0f172a",
+                          fontSize: "clamp(1.5rem, 2.5vw, 1.85rem)",
                           fontWeight: 800,
                           lineHeight: 1.2,
                           letterSpacing: "-0.02em",
-                          margin: "0 0 0.65rem 0",
+                          margin: "0 0 0.5rem 0",
                         }}
                       >
                         Students&apos; Welfare Office
                       </h2>
-                      <p style={{ color: "#475569", fontSize: "0.98rem", lineHeight: 1.65, margin: 0, maxWidth: "62ch" }}>
+                      <p style={{ color: "#475569", fontSize: "0.94rem", lineHeight: 1.6, margin: 0, maxWidth: "62ch" }}>
                         Office of the Deans of Students&apos; Welfare, Associate Deans, and Hostel Wardens overseeing student residential life across Girls&apos; and Boys&apos; hostels at IIIT-RK Valley.
                       </p>
                     </div>
@@ -95,8 +90,8 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                     <div
                       style={{
                         display: "grid",
-                        gridTemplateColumns: "repeat(3, minmax(76px, 1fr))",
-                        gap: "0.75rem",
+                        gridTemplateColumns: "repeat(3, minmax(72px, 1fr))",
+                        gap: "0.65rem",
                         alignSelf: "center",
                       }}
                     >
@@ -110,8 +105,8 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                           style={{
                             background: "#f8fafc",
                             border: "1px solid #e2e8f0",
-                            borderRadius: "12px",
-                            padding: "0.75rem 0.9rem",
+                            borderRadius: "8px",
+                            padding: "0.55rem 0.75rem",
                             textAlign: "center",
                           }}
                         >
