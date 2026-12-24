@@ -277,13 +277,13 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             display: "flex",
                             flexWrap: "wrap",
                             gap: "1.25rem",
-                            alignItems: "flex-start",
+                            alignItems: "center",
                           }}
                         >
                           <div
                             style={{
-                              width: "110px",
-                              height: "136px",
+                              width: "100px",
+                              height: "124px",
                               borderRadius: "8px",
                               overflow: "hidden",
                               border: "1px solid #e2e8f0",
@@ -300,25 +300,18 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                             />
                           </div>
 
-                          <div style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-                            <span
+                          <div style={{ flex: "1 1 220px", minWidth: 0, display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+                            <div
                               style={{
-                                display: "inline-block",
-                                alignSelf: "flex-start",
-                                fontSize: "0.72rem",
-                                fontWeight: 600,
-                                letterSpacing: "0.04em",
+                                fontSize: "0.78rem",
+                                fontWeight: 700,
+                                letterSpacing: "0.03em",
                                 textTransform: "uppercase",
-                                color: "#334155",
-                                background: "#f1f5f9",
-                                border: "1px solid #e2e8f0",
-                                padding: "0.2rem 0.6rem",
-                                borderRadius: "6px",
-                                marginBottom: "0.15rem",
+                                color: "var(--primary-maroon)",
                               }}
                             >
                               {member.roleTitle}
-                            </span>
+                            </div>
 
                             <h4
                               style={{
