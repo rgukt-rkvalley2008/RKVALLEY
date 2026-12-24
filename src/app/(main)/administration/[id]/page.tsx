@@ -598,38 +598,48 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                   </div>
                 </section>
 
-                {/* Office Address & Contact Card */}
-                <section
+                {/* Office Address & Contact Cards */}
+                <div
                   style={{
-                    background: "#ffffff",
-                    borderRadius: "10px",
-                    border: "1px solid #e2e8f0",
-                    padding: "1.5rem",
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))",
-                    gap: "1.5rem",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+                    gap: "1.25rem",
                   }}
                 >
-                  <div>
-                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, margin: "0 0 0.65rem 0", paddingBottom: "0.45rem", borderBottom: "1px solid #e2e8f0", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <section
+                    style={{
+                      background: "#ffffff",
+                      borderRadius: "10px",
+                      border: "1px solid #e2e8f0",
+                      padding: "1.25rem 1.5rem",
+                    }}
+                  >
+                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.02rem", fontWeight: 700, margin: "0 0 0.75rem 0", paddingBottom: "0.5rem", borderBottom: "1px solid #f1f5f9", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                       <MapPin size={16} style={{ color: "var(--primary-maroon)" }} />
                       Office Address
                     </h3>
-                    <address style={{ fontStyle: "normal", color: "#475569", fontSize: "0.9rem", lineHeight: 1.65 }}>
+                    <address style={{ fontStyle: "normal", color: "#475569", fontSize: "0.9rem", lineHeight: 1.7 }}>
                       The Dean Students&apos; Welfare,<br />
                       First Floor, Academic Block - 2, Room No : 12<br />
                       IIIT-RK Valley, RGUKT-AP,<br />
                       Idupulapaya (Vill), Vempally (Mdl),<br />
                       YSR Kadapa District, Andhra Pradesh - 516 330
                     </address>
-                  </div>
+                  </section>
 
-                  <div>
-                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.05rem", fontWeight: 700, margin: "0 0 0.65rem 0", paddingBottom: "0.45rem", borderBottom: "1px solid #e2e8f0", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                  <section
+                    style={{
+                      background: "#ffffff",
+                      borderRadius: "10px",
+                      border: "1px solid #e2e8f0",
+                      padding: "1.25rem 1.5rem",
+                    }}
+                  >
+                    <h3 style={{ fontFamily: "var(--font-heading)", color: "var(--primary-dark)", fontSize: "1.02rem", fontWeight: 700, margin: "0 0 0.75rem 0", paddingBottom: "0.5rem", borderBottom: "1px solid #f1f5f9", display: "flex", alignItems: "center", gap: "0.5rem" }}>
                       <Phone size={16} style={{ color: "var(--primary-maroon)" }} />
                       Direct Contact
                     </h3>
-                    <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem", fontSize: "0.9rem" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem", fontSize: "0.9rem" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                         <Mail size={16} style={{ color: "var(--primary-maroon)", flexShrink: 0 }} />
                         <a href="mailto:dsw@rguktrkv.ac.in" style={{ color: "var(--primary-maroon)", fontWeight: 600, textDecoration: "none" }}>
@@ -647,8 +657,8 @@ export default async function AdministrationSectionPage({ params }: { params: Pr
                         <span>Dean Students Welfare Office, Academic Block-2, First Floor, Room No : F-12</span>
                       </div>
                     </div>
-                  </div>
-                </section>
+                  </section>
+                </div>
               </div>
             ) : id === 'cao' ? (
               <div style={{ marginBottom: "3rem", marginTop: "1rem" }}>
