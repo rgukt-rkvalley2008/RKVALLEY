@@ -121,13 +121,14 @@ export default async function FacultyProfilePage({ params }: FacultyProfilePageP
                 )}
                 {(() => {
                   const pdfMatch = faculty.extendedBioHtml?.match(/href=["']([^"']+\.pdf[^"']*)["']/i);
-                  const pdfUrl = (faculty as any).pdfLink || (pdfMatch ? pdfMatch[1] : null);
-                  if (!pdfUrl) return null;
+                  const rawPdfUrl = (faculty as any).pdfLink || (pdfMatch ? pdfMatch[1] : null);
+                  if (!rawPdfUrl) return null;
+                  const pdfUrl = rawPdfUrl.startsWith("http") && !rawPdfUrl.includes("?") ? `${rawPdfUrl}?open=1` : rawPdfUrl;
                   return (
                     <a
                       href={pdfUrl}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       style={{ color: "var(--accent-royal)", fontWeight: 700, fontSize: "0.9rem", textDecoration: "none", marginTop: "0.25rem" }}
                     >
                       Click here for full PDF profile ↗
