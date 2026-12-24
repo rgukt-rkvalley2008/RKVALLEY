@@ -18,42 +18,13 @@ function sanitizeHtml(html: string): string {
 export default function FacultyProfileClient({ initialFaculty }: FacultyProfileClientProps) {
   const profile = initialFaculty;
 
-  // Parse "Course — College/University (Year)" into table rows
-  const parseEducationRows = (text: string) => {
-    const lines = text.split('\n').map(l => l.trim()).filter(Boolean);
-    return lines.map((line) => {
-      const yearMatch = line.match(/\(([^)]+)\)\s*$/);
-      const year = yearMatch ? yearMatch[1].trim() : "";
-      const withoutYear = yearMatch ? line.slice(0, yearMatch.index).trim() : line;
-      const parts = withoutYear.split(/\s*[—–-]{1,2}\s+/);
-      const course = parts[0]?.trim() || withoutYear;
-      const college = parts.slice(1).join(" — ").trim();
-      return { course, college, year };
-    });
-  };
-
-  const sectionBoxStyle: React.CSSProperties = {
-    border: "1px solid #cbd5e1",
-    background: "#ffffff",
-    marginBottom: "1.5rem"
-  };
-
-  const sectionHeaderStyle: React.CSSProperties = {
-    padding: "0.75rem 1.25rem",
-    borderBottom: "1px solid #cbd5e1",
-    color: "var(--primary-maroon)",
-    fontSize: "1.05rem",
-    fontWeight: 700,
-    background: "#ffffff"
-  };
-
   // Helper function to render a list from text area data
   const renderList = (text: string) => {
     if (!text) return null;
     const lines = text.split('\n').filter(line => line.trim() !== '');
     if (lines.length === 0) return null;
     return (
-      <ul style={{ paddingLeft: "1.25rem", margin: 0, fontSize: "0.95rem", color: "#1e293b", lineHeight: 1.65, display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+      <ul style={{ paddingLeft: "1.25rem", margin: 0, fontSize: "0.95rem", color: "#334155", lineHeight: 1.65, display: "flex", flexDirection: "column", gap: "0.6rem" }}>
         {lines.map((line, idx) => (
           <li key={idx} style={{ paddingLeft: "0.25rem" }}>{line.trim().replace(/^\d+\.\s*/, '')}</li>
         ))}
@@ -61,44 +32,64 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
     );
   };
 
-  const renderSection = (title: string, data: string) => {
-    if (!data) return null;
+  // Parse educational details into a 3-column table (Course | College/University | Year of Passing)
+  const renderEducationTable = (text: string) => {
+    if (!text) return null;
+    const lines = text.split('\n').filter(line => line.trim() !== '');
+    if (lines.length === 0) return null;
+
+    const parsedRows = lines.map((line) => {
+      const cleaned = line.trim().replace(/^\d+\.\s*/, '');
+      const match = cleaned.match(/^(.+?)\s*[—–-]\s*(.+?)\s*\(([^)]+)\)\s*$/);
+      if (match) {
+        return { course: match[1].trim(), institution: match[2].trim(), year: match[3].trim() };
+      }
+      const dashParts = cleaned.split(/\s*[—–-]\s*/);
+      if (dashParts.length >= 2) {
+        return { course: dashParts[0].trim(), institution: dashParts.slice(1).join(' — ').trim(), year: '—' };
+      }
+      return null;
+    });
+
+    if (parsedRows.some((r) => r === null)) {
+      return renderList(text);
+    }
+
     return (
-      <section style={sectionBoxStyle}>
-        <div style={sectionHeaderStyle}>{title}</div>
-        <div style={{ padding: "1rem 1.25rem" }}>
-          {renderList(data)}
-        </div>
-      </section>
+      <div style={{ overflowX: "auto" }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", textAlign: "left" }}>
+          <thead>
+            <tr style={{ background: "#f8fafc", borderBottom: "1px solid #e2e8f0" }}>
+              <th style={{ padding: "0.75rem 1rem", fontWeight: 700, color: "#0f172a", borderRight: "1px solid #e2e8f0" }}>Course</th>
+              <th style={{ padding: "0.75rem 1rem", fontWeight: 700, color: "#0f172a", borderRight: "1px solid #e2e8f0" }}>College/University</th>
+              <th style={{ padding: "0.75rem 1rem", fontWeight: 700, color: "#0f172a", whiteSpace: "nowrap" }}>Year of Passing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {parsedRows.map((row, idx) => row && (
+              <tr key={idx} style={{ borderTop: "1px solid #e2e8f0" }}>
+                <td style={{ padding: "0.75rem 1rem", color: "#334155", borderRight: "1px solid #e2e8f0", verticalAlign: "top" }}>{row.course}</td>
+                <td style={{ padding: "0.75rem 1rem", color: "#334155", borderRight: "1px solid #e2e8f0", verticalAlign: "top" }}>{row.institution}</td>
+                <td style={{ padding: "0.75rem 1rem", color: "#334155", whiteSpace: "nowrap", verticalAlign: "top" }}>{row.year}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   };
 
-  const renderEducationSection = (data: string) => {
+  const renderSection = (title: string, data: string, isEducation = false) => {
     if (!data) return null;
-    const rows = parseEducationRows(data);
-    if (rows.length === 0) return null;
     return (
-      <section style={sectionBoxStyle}>
-        <div style={sectionHeaderStyle}>Education</div>
-        <div style={{ padding: "1rem 1.25rem", overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.92rem", border: "1px solid #cbd5e1" }}>
-            <thead>
-              <tr style={{ background: "#ffffff", borderBottom: "1px solid #cbd5e1" }}>
-                <th style={{ padding: "0.7rem 0.9rem", fontWeight: 700, color: "#0f172a", textAlign: "center", borderRight: "1px solid #cbd5e1" }}>Course</th>
-                <th style={{ padding: "0.7rem 0.9rem", fontWeight: 700, color: "#0f172a", textAlign: "center", borderRight: "1px solid #cbd5e1" }}>College/University</th>
-                <th style={{ padding: "0.7rem 0.9rem", fontWeight: 700, color: "#0f172a", textAlign: "center", whiteSpace: "nowrap" }}>Year of Passing</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, idx) => (
-                <tr key={idx} style={{ borderTop: "1px solid #cbd5e1" }}>
-                  <td style={{ padding: "0.65rem 0.9rem", color: "#1e293b", borderRight: "1px solid #cbd5e1" }}>{row.course}</td>
-                  <td style={{ padding: "0.65rem 0.9rem", color: "#1e293b", borderRight: "1px solid #cbd5e1" }}>{row.college || "-"}</td>
-                  <td style={{ padding: "0.65rem 0.9rem", color: "#1e293b", whiteSpace: "nowrap" }}>{row.year || "-"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+      <section style={{ marginBottom: "1.5rem", background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", overflow: "hidden" }}>
+        <div style={{ padding: "0.75rem 1.25rem", borderBottom: "1px solid #e2e8f0", background: "#ffffff" }}>
+          <h4 style={{ margin: 0, color: "var(--primary-maroon)", fontSize: "1.05rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
+            {title}
+          </h4>
+        </div>
+        <div style={{ padding: isEducation ? "0" : "1rem 1.25rem" }}>
+          {isEducation ? renderEducationTable(data) : renderList(data)}
         </div>
       </section>
     );
@@ -108,10 +99,14 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
     <>
       {/* Bio */}
       {profile.bio && (
-        <section style={sectionBoxStyle}>
-          <div style={sectionHeaderStyle}>Academic Biography</div>
+        <section style={{ marginBottom: "1.5rem", background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", overflow: "hidden" }}>
+          <div style={{ padding: "0.75rem 1.25rem", borderBottom: "1px solid #e2e8f0", background: "#ffffff" }}>
+            <h4 style={{ margin: 0, color: "var(--primary-maroon)", fontSize: "1.05rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
+              Academic Biography
+            </h4>
+          </div>
           <div style={{ padding: "1rem 1.25rem" }}>
-            <p style={{ fontSize: "0.95rem", color: "#1e293b", lineHeight: 1.7, margin: 0, textAlign: "justify" }}>
+            <p style={{ fontSize: "0.95rem", color: "#334155", lineHeight: 1.7, margin: 0, textAlign: "justify" }}>
               {profile.bio}
             </p>
           </div>
@@ -120,20 +115,24 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
 
       {/* Research Areas */}
       {profile.specialization && (
-        <section style={sectionBoxStyle}>
-          <div style={sectionHeaderStyle}>Specialization &amp; Research Domains</div>
+        <section style={{ marginBottom: "1.5rem", background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "8px", overflow: "hidden" }}>
+          <div style={{ padding: "0.75rem 1.25rem", borderBottom: "1px solid #e2e8f0", background: "#ffffff" }}>
+            <h4 style={{ margin: 0, color: "var(--primary-maroon)", fontSize: "1.05rem", fontWeight: 700, letterSpacing: "-0.01em" }}>
+              Specialization & Research Domains
+            </h4>
+          </div>
           <div style={{ padding: "1rem 1.25rem", display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
             {profile.specialization.split(',').map((area: string, idx: number) => (
               <span
                 key={idx}
                 style={{
                   background: "#f8fafc",
-                  color: "#1e293b",
+                  color: "#334155",
                   fontSize: "0.85rem",
                   padding: "0.35rem 0.75rem",
-                  borderRadius: "4px",
+                  borderRadius: "6px",
                   fontWeight: 600,
-                  border: "1px solid #cbd5e1"
+                  border: "1px solid #e2e8f0"
                 }}
               >
                 {area.trim()}
@@ -144,7 +143,7 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
       )}
 
       {/* Structured Fields */}
-      {renderEducationSection(profile.educationDetails)}
+      {renderSection("Education", profile.educationDetails, true)}
       {renderSection("Teaching Experience", profile.teachingExperience)}
       {renderSection("Research Experience & Areas", profile.researchExperience)}
 
