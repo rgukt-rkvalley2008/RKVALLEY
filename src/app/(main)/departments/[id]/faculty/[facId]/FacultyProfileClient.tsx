@@ -168,8 +168,8 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
             .faculty-extended-bio h4 + ul,
             .faculty-extended-bio h4 + p,
             .faculty-extended-bio h4 + div {
-              margin: 0 0 1.5rem 0;
-              padding: 1rem 1.25rem 1rem 2.25rem;
+              margin: 0 0 1.5rem 0 !important;
+              padding: 1rem 1.25rem 1rem 2.25rem !important;
               background: #ffffff;
               border: 1px solid #e2e8f0;
               border-radius: 0 0 8px 8px;
