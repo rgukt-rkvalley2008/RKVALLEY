@@ -8,7 +8,7 @@ import { useApp } from "@/context/AppContext";
 import { DEPARTMENT_SECTIONS } from "@/data/departmentSections";
 
 import { FacultyProfile, getDepartmentFaculty } from "@/data/facultyData";
-import { ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, BookOpen, Palette, Music } from "lucide-react";
 
 
 interface DepartmentDetailViewProps {
@@ -23,6 +23,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [staffSearchQuery, setStaffSearchQuery] = useState<string>("");
   const [selectedFaculty, setSelectedFaculty] = useState<FacultyProfile | null>(null);
+  const [selectedHumanitiesDiscipline, setSelectedHumanitiesDiscipline] = useState<string | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
   useEffect(() => {
@@ -522,6 +523,199 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
 
           {/* Section 1: Faculty */}
           {(activeSection === "faculty" || !activeSection) && (
+            dept.id === "humanities" ? (
+              <section style={{ marginBottom: "2rem" }}>
+                {(() => {
+                  const humanitiesDisciplines = [
+                    {
+                      name: "Management",
+                      code: "MGMT",
+                      overview: "Management studies, organizational leadership, economics, and business fundamentals.",
+                      icon: <Briefcase size={22} />,
+                    },
+                    {
+                      name: "Telugu",
+                      code: "TEL",
+                      overview: "Telugu language, classical & modern literature, and cultural heritage studies.",
+                      icon: <BookOpen size={22} />,
+                    },
+                    {
+                      name: "Fine Arts",
+                      code: "FA",
+                      overview: "Visual arts, drawing, painting, and creative design expression.",
+                      icon: <Palette size={22} />,
+                    },
+                    {
+                      name: "Music",
+                      code: "MUS",
+                      overview: "Vocal & instrumental music training, theory, and performing arts.",
+                      icon: <Music size={22} />,
+                    },
+                  ];
+                  const activeDiscipline = humanitiesDisciplines.find((d) => d.name === selectedHumanitiesDiscipline);
+
+                  if (activeDiscipline) {
+                    return (
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedHumanitiesDiscipline(null)}
+                          className="btn btn-secondary"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "0.4rem",
+                            fontSize: "0.85rem",
+                            padding: "0.45rem 0.9rem",
+                            marginBottom: "1.5rem",
+                          }}
+                        >
+                          <ArrowLeft size={15} />
+                          Back to Departments
+                        </button>
+
+                        <div
+                          style={{
+                            background: "#ffffff",
+                            border: "1px solid #e2e8f0",
+                            borderLeft: "4px solid var(--accent-royal)",
+                            borderRadius: "12px",
+                            padding: "2rem",
+                            boxShadow: "0 4px 14px rgba(15, 23, 42, 0.05)",
+                          }}
+                        >
+                          <div className="dept-header" style={{ marginBottom: "1rem" }}>
+                            <div
+                              className="dept-icon-box"
+                              style={{ background: "#fee2e2", color: "var(--accent-royal)" }}
+                            >
+                              {activeDiscipline.icon}
+                            </div>
+                            <span
+                              className="dept-code-badge"
+                              style={{
+                                color: "var(--accent-royal)",
+                                background: "#fdf2f4",
+                                borderColor: "#fecdd3",
+                              }}
+                            >
+                              {activeDiscipline.code}
+                            </span>
+                          </div>
+
+                          <h3 style={{ color: "var(--accent-royal)", fontSize: "1.5rem", fontWeight: 800, margin: "0 0 0.6rem 0" }}>
+                            {activeDiscipline.name}
+                          </h3>
+                          <p style={{ color: "#475569", fontSize: "1rem", lineHeight: 1.7, margin: "0 0 1.5rem 0" }}>
+                            {activeDiscipline.overview}
+                          </p>
+
+                          <div
+                            style={{
+                              background: "#f8fafc",
+                              border: "1px dashed #cbd5e1",
+                              borderRadius: "8px",
+                              padding: "1.25rem",
+                              marginBottom: "1.5rem",
+                              color: "#64748b",
+                              fontSize: "0.95rem",
+                            }}
+                          >
+                            Detailed faculty profiles and course information for <strong>{activeDiscipline.name}</strong> will be updated soon.
+                          </div>
+
+                          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+                            <Link href="/departments/humanities/staff" className="btn btn-secondary" style={{ fontSize: "0.85rem", textDecoration: "none" }}>
+                              View Staff
+                            </Link>
+                            <Link href="/departments/humanities/curricula" className="btn btn-secondary" style={{ fontSize: "0.85rem", textDecoration: "none" }}>
+                              View Curricula
+                            </Link>
+                            <Link href="/departments/humanities/bos" className="btn btn-secondary" style={{ fontSize: "0.85rem", textDecoration: "none" }}>
+                              Board of Studies
+                            </Link>
+                            <Link href="/departments/humanities/contact" className="btn btn-primary" style={{ fontSize: "0.85rem", textDecoration: "none" }}>
+                              Contact Department
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  }
+
+                  return (
+                    <>
+                      <div style={{ marginBottom: "1.5rem" }}>
+                        <h3 style={{ color: "var(--primary-dark)", fontSize: "1.35rem", margin: "0 0 0.35rem 0", fontWeight: 800 }}>
+                          Departments
+                        </h3>
+                        <p style={{ fontSize: "0.92rem", color: "#64748b", margin: 0 }}>
+                          Disciplines under the Department of {dept.name}.
+                        </p>
+                      </div>
+
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem" }}>
+                        {humanitiesDisciplines.map((item) => (
+                          <div
+                            key={item.name}
+                            className="department-card dept-card-red"
+                            role="button"
+                            tabIndex={0}
+                            onClick={() => setSelectedHumanitiesDiscipline(item.name)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                setSelectedHumanitiesDiscipline(item.name);
+                              }
+                            }}
+                            style={{ cursor: "pointer" }}
+                          >
+                            <div className="dept-header">
+                              <div
+                                className="dept-icon-box"
+                                style={{
+                                  background: "#fee2e2",
+                                  color: "var(--accent-royal)",
+                                }}
+                              >
+                                {item.icon}
+                              </div>
+                              <span
+                                className="dept-code-badge"
+                                style={{
+                                  color: "var(--accent-royal)",
+                                  background: "#fdf2f4",
+                                  borderColor: "#fecdd3",
+                                }}
+                              >
+                                {item.code}
+                              </span>
+                            </div>
+                            <h4 className="dept-title" style={{ color: "var(--accent-royal)" }}>
+                              {item.name}
+                            </h4>
+                            <p className="dept-overview">{item.overview}</p>
+                            <div className="dept-action-row" style={{ justifyContent: "flex-end" }}>
+                              <button
+                                type="button"
+                                className="btn-dept-explore"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSelectedHumanitiesDiscipline(item.name);
+                                }}
+                                style={{ cursor: "pointer" }}
+                              >
+                                Explore <ArrowRight size={13} style={{ display: "inline-block", marginLeft: "2px", verticalAlign: "middle" }} />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </>
+                  );
+                })()}
+              </section>
+            ) : (
             <section style={{ marginBottom: "2rem" }}>
             <div>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1rem", marginBottom: "1.5rem" }}>
@@ -850,6 +1044,7 @@ export default function DepartmentDetailView({ dept, activeSection = "faculty", 
               )}
             </div>
             </section>
+            )
           )}
 
           {/* Section 2: Staff */}
