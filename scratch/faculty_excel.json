@@ -1,0 +1,2292 @@
+[
+  {
+    "employeeId": "1162602",
+    "name": "Dr. Ramesh G",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "MME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "rameshg@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2125902",
+    "name": "Vijay Prakash Choudary",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "MME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vijaypc.iith@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2091102",
+    "name": "Dr. Umamaheswari C",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Biology RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "cumamaheswari@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2091103",
+    "name": "Dr. Tirupati Reddy Gourigari",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Biology RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gtirupatireddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2091104",
+    "name": "Dr. Job Roger Binny Avula",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Biology RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rogerbinny@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2091105",
+    "name": "Sobha Perusomula",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Biology RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "p.sobha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2091106",
+    "name": "Dr. Suvarna Thanda",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Biology RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "t.suvarna@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2105101",
+    "name": "Srinivasulu Munugala",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "Biology RKV",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "m.srinivasulu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2137601",
+    "name": "Sundarasrinivasulu Gangaiah Shanmugam",
+    "gender": "m",
+    "designation": "Placements Officer",
+    "rawDept": "CDPC",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "sundar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1161501",
+    "name": "Daundkar Ramesh Kailas",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "ramesh2016@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1161503",
+    "name": "Dr. Amarendra Kumar Sandra",
+    "gender": "m",
+    "designation": "Professor",
+    "rawDept": "CE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "aksandra@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1161504",
+    "name": "Ram Bhupal Reddy Anna Reddy",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "bhupal.structures@gmail.com"
+  },
+  {
+    "employeeId": "1161505",
+    "name": "Venkatesh Guddeti",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "venky07.131@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2105401",
+    "name": "Ganga Raju Aguduru",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "CE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "a.gangaraju@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115402",
+    "name": "Nadeesh Reddy Dasireddy",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "CE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "nadeshreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115403",
+    "name": "Venkateswarlu Maddagiri",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "CE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "mvenkateswarlu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115404",
+    "name": "Seshaiah Yekasi",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "CE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "SESHAIAH790@GMAIL.COM"
+  },
+  {
+    "employeeId": "2115405",
+    "name": "Anand Kumar Reddy Peddamavi",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "CE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "panandkumarreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2121503",
+    "name": "Saravana Kumar J",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "jsaravanakumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2125406",
+    "name": "Siva Ram Prasad Gorlamudiveeti",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "CE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "gsivaramprasad@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2171503",
+    "name": "Dhanunjaya Eturi",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "dhanunjaya@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1161301",
+    "name": "D S V J P Koteswari M",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CHE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "koteswarimandavalli@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2121303",
+    "name": "Dr. Vivek Kumar",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CHE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vivekkumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181302",
+    "name": "Dr. Suresh Kumar Mudunuri",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CHE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "sureshkumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181304",
+    "name": "Sowjanya Garikapati",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CHE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "sowjanya@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "8191301",
+    "name": "Dr. Chandrasekhar Bandi",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "CHE",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "drbandi841@gmail.com"
+  },
+  {
+    "employeeId": "2182602",
+    "name": "Venkatesh Thakkadi",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "MME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "venkatesh@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2107801",
+    "name": "Venkata Ramana Reddy Pulli",
+    "gender": "m",
+    "designation": "Physical Director",
+    "rawDept": "Physical Education",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "venkataramanareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2107802",
+    "name": "Bala Obaiah Vaddarapu",
+    "gender": "m",
+    "designation": "Physical Director",
+    "rawDept": "Physical Education",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "obaiah@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2107803",
+    "name": "Dr. Shamshad Begum Shaik",
+    "gender": "f",
+    "designation": "Physical Director",
+    "rawDept": "Physical Education",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "shamshadbegam@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "8182701",
+    "name": "Girija Parise",
+    "gender": "f",
+    "designation": "Guest Faculty",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "pgirija@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2173007",
+    "name": "Dr. Hanumantharao Kukatla",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Telugu RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "hanudaya@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2192802",
+    "name": "Dr. Ankamma Suda",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "Telugu RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "suda2maruthi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "8182801",
+    "name": "Lokanadham Dalavayee",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "Telugu RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "lokanadham@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081401",
+    "name": "Dr. Sreekanth Reddy Lakkireddy",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "lakkireddy2008@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081402",
+    "name": "Dr. Ramu Bolisetty",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "bolisettyramu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081403",
+    "name": "Dr. Viswanatha Reddy Guddety",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "viswanathareddy75@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081404",
+    "name": "A V Durga Kishor Reddy",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "avdkr@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081406",
+    "name": "Venkateswarlu Annavarapu",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "annavarapuvenki@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2091407",
+    "name": "Dr. Eswar Naik Bukke",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "beswar2009@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2101409",
+    "name": "Dr. Justin Ponniah",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "p.justin@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2103304",
+    "name": "Anjali Devi Saribala",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "anjalidevi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2105201",
+    "name": "Anil Kumar Reddy Yeddula",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "Chemistry RKV",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "y.anilkumarreddy@rgurkv.ac.in"
+  },
+  {
+    "employeeId": "2105301",
+    "name": "Vijaya Bharathi Palempalli",
+    "gender": "f",
+    "designation": "Lab Assistant",
+    "rawDept": "Chemistry RKV",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "p.vijayabharathi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2131411",
+    "name": "Dr. Nagaraja Pernapati",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pnagaraja@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181415",
+    "name": "Priyanka Gurram",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "priyankagurram@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181418",
+    "name": "Badugu Emmanuel",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "bemmanuel@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181419",
+    "name": "Nagesh Reddy Gorantla",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gnageshreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2241421",
+    "name": "Dr. Raghavendra Reddy Gajjala",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "raghavendra@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2241422",
+    "name": "Dr. Lakshmi Devi Jangam",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "devi703244@gmail.com"
+  },
+  {
+    "employeeId": "2241423",
+    "name": "Dr. Maheswara Reddy Devi Reddy",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "mahesh.reddy788@gmail.com"
+  },
+  {
+    "employeeId": "2241424",
+    "name": "Dr. Venkateswararao Velpuri",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "velpurivenky@gmail.com"
+  },
+  {
+    "employeeId": "8181402",
+    "name": "Anjayya Ganga Subbigandla",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "Chemistry RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "anjayyapalagiri@gmail.com"
+  },
+  {
+    "employeeId": "1161604",
+    "name": "Dr. Ratna Kumari Challa",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "ratnamala3784@gmail.com"
+  },
+  {
+    "employeeId": "1171605",
+    "name": "Dr. Ravi Kumar Penugonda",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "raviua138@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081607",
+    "name": "Satyanandaram Nandigam",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "satyanandaram@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2171504",
+    "name": "Suneetha Chilumuru",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "suneetha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2171602",
+    "name": "Dr. Nagaraja Naik Bukke",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "drbnncse@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181606",
+    "name": "Mahendra Arava",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "amahendra@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181607",
+    "name": "Susmitha Eduru",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "esusmitha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181610",
+    "name": "Udayasree Pulikanti",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pudayasree@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2211601",
+    "name": "Santosh Kumar Pallapati",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "psantoshkumar223@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2241613",
+    "name": "Sreenivasulu Reddicherla",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "sreenivasreddicherla@gmail.com"
+  },
+  {
+    "employeeId": "2241617",
+    "name": "Swapna Pedakota",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gswapna51@gmail.com"
+  },
+  {
+    "employeeId": "8181601",
+    "name": "Rajeswari Sana",
+    "gender": "f",
+    "designation": "Guest Faculty",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "srajeswari@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "8181603",
+    "name": "Sravani Vempalli",
+    "gender": "f",
+    "designation": "Guest Faculty",
+    "rawDept": "CSE",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "vempallisravani@gmail.com"
+  },
+  {
+    "employeeId": "1161903",
+    "name": "Dr. Y. Arun Kumar Reddy",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "yarunkumarreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1161904",
+    "name": "Dr. B. V. Sudhakar Reddy",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "sudhakar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1171803",
+    "name": "Dr. Sreekanth Reddy Arava",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "asreekanthreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115702",
+    "name": "Damodar Reddy Karnati",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "ECE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "k.damodarreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115704",
+    "name": "N Koundinya Kumar Koratamaddi",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "ECE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "knkoundinyakumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115705",
+    "name": "Venkateswarlu Kuruva",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "ECE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "kvenkateswarlu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2135707",
+    "name": "Subba Rayudu Rangamgandla",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "ECE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "rsubbarayudu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181901",
+    "name": "Abdul Munaf Kapula",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kabdulmunaf@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181902",
+    "name": "Mohan Raju Nese",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "nmohanraju@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181903",
+    "name": "Anitha Mandhapalli",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "manitha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2181914",
+    "name": "Siva Krishna Polepalli",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "psivakrishna@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2211901",
+    "name": "Lakshmi Prasanna Velpula",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vella.prasu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2211902",
+    "name": "Naresh Talari",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "talarinaresh777@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2211903",
+    "name": "Madhan Mohan Betharaju",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "madhan.betharaju@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2241915",
+    "name": "Pavan Kumar Rachaveeti",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pavan4a8@gmail.com"
+  },
+  {
+    "employeeId": "2241916",
+    "name": "Riazum Shaik",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "riazunshaik@gamail.com"
+  },
+  {
+    "employeeId": "2241917",
+    "name": "Harinatha Reddy Krishnam",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "harinathreddy108@gmail.com"
+  },
+  {
+    "employeeId": "2241919",
+    "name": "Bhaskar Rao Safari",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "sfrsonu6@gmail.com"
+  },
+  {
+    "employeeId": "2241921",
+    "name": "Dr. Priyanka Sahu",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "priyankasahu303@gmail.com"
+  },
+  {
+    "employeeId": "2241922",
+    "name": "Dr. Venkatesulu Sugali",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "v.sugali7@gmail.com"
+  },
+  {
+    "employeeId": "2241923",
+    "name": "Alekya Bolleddu",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "balekya@gmail.com"
+  },
+  {
+    "employeeId": "2243205",
+    "name": "Ravali Chelluboina",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "chelluboinaravali1998@gmail.com"
+  },
+  {
+    "employeeId": "8181914",
+    "name": "Prabhu Kiran Vesapogu",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vpk@rguktong.ac.in"
+  },
+  {
+    "employeeId": "8181915",
+    "name": "Devika Deerangula",
+    "gender": "f",
+    "designation": "Guest Faculty",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "deranguladevika24@gmail.com"
+  },
+  {
+    "employeeId": "72181902",
+    "name": "Janardhana Reddy Pandillapalli",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ECE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "janardhanreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115601",
+    "name": "Veerabhadra Reddy Gajjala",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "EEE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "g.veerabhadrareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115602",
+    "name": "Sreenatha Reddy Pathakunta",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "EEE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "psreenathareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115603",
+    "name": "Pavan Prasad Gonavaram",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "EEE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "g.pavanprasad@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115604",
+    "name": "V.Anand Kumar Reddy Kondreddy",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "EEE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "k.v.anandkumarreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2115605",
+    "name": "Satish Kiran Kumar Vangimalla",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "EEE",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "vsatishkirankumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2121907",
+    "name": "Chandra Reddy Jangam",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "jchandrareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2211801",
+    "name": "Gurumuthy Gandikota",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gurumurthy.g@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2211802",
+    "name": "Venkata Anjali Prasanna Vajjala",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "2k14.prasanna@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2213202",
+    "name": "Dr. Jayan Raju GADDALA",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gjayaraju@rguktong.ac.in"
+  },
+  {
+    "employeeId": "2213204",
+    "name": "Veeresh Mandula",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "veeresh@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2241803",
+    "name": "Krishnakanth Peruri",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "PKrishnakanth@rguktong.ac.in"
+  },
+  {
+    "employeeId": "2243207",
+    "name": "Khaja Hussain Kottapeta Shaik",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "khajahussain.k.s@gmail.com"
+  },
+  {
+    "employeeId": "2243208",
+    "name": "Suchitra Guntuku",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "guntuku.suchitra@gmail.com"
+  },
+  {
+    "employeeId": "2243209",
+    "name": "Ganga Maheswari Guvvala",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "maheswari5436@gmail.com"
+  },
+  {
+    "employeeId": "2243210",
+    "name": "Dr. Peddanna Gundugallu",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gpeddanna239@gmail.com"
+  },
+  {
+    "employeeId": "2243211",
+    "name": "Naga Divya Koneru",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "EEE",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "divya.koneru27@gmail.com"
+  },
+  {
+    "employeeId": "2110901",
+    "name": "Dr. Vimala Perisis Thyagaraj",
+    "gender": "f",
+    "designation": "Warden",
+    "rawDept": "Warden Office",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "vimalperisis@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2247205",
+    "name": "Lakshmi Bharathi Vennapusa",
+    "gender": "f",
+    "designation": "Yoga Instructor",
+    "rawDept": "Yoga and Wellness",
+    "category": "Academic (Other)",
+    "employmentType": "Contract",
+    "email": "lakshmibharathi1199@gmail.com"
+  },
+  {
+    "employeeId": "2092802",
+    "name": "Dr. Prabhavathi Dakka",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Telugu RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "d.prabhavathi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2092803",
+    "name": "Dr. Ramu Kunchapollu",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Telugu RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "k.ramu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082702",
+    "name": "Samba Siva Reddy Savitipalli",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "s.sambasivareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082703",
+    "name": "Veera Raghava Reddy P",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pveeraraghavareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082704",
+    "name": "Aparna Gajjala",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "g.aparna@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2092707",
+    "name": "Brahmaiah Boilla",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "boillabrahmaiah@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082001",
+    "name": "Anjili Appannagari",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "a.anjili@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082002",
+    "name": "Usha Sree Jalakam",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "ushasree.jalakam@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2092006",
+    "name": "Saritha Rani",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "saritarani@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2182011",
+    "name": "Anitha Dampetla",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "danitha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212001",
+    "name": "Sasikala Alagiri",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "sasikala.alagiri@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212002",
+    "name": "Sreekanth Reddy Ballarapu",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "srered@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212003",
+    "name": "Dhana Raju P. Dhana Raju",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "ma.dhanaraju@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212004",
+    "name": "Nawaz Hussain Shaik",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "nawaz9959@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2242012",
+    "name": "Raghunath Netrapalli",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "shushanth254@gmail.com"
+  },
+  {
+    "employeeId": "2242014",
+    "name": "Vemaiah Meka",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "mekavemaih@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "8182005",
+    "name": "Mani Kiran Peeka",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "manikiranpeeka@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "8182006",
+    "name": "Mary Madhavi Mula",
+    "gender": "f",
+    "designation": "Guest Faculty",
+    "rawDept": "English RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "mmarymadhavi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2117204",
+    "name": "Mohideenkhan Patan",
+    "gender": "m",
+    "designation": "Trainer Kuchipudi",
+    "rawDept": "Fine Arts RKV",
+    "category": "Academic (Other)",
+    "employmentType": "Contract",
+    "email": "pmohideenkhan@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2081001",
+    "name": "Yeshwanth Rao Sundharam",
+    "gender": "m",
+    "designation": "Chef",
+    "rawDept": "Guest House",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "yeshwanth.iiit@gmail.com"
+  },
+  {
+    "employeeId": "2107402",
+    "name": "Shoba Thota",
+    "gender": "f",
+    "designation": "ANM",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "tshoba.rkv@gmail.com"
+  },
+  {
+    "employeeId": "2107403",
+    "name": "Suresh Babu Numburu",
+    "gender": "m",
+    "designation": "Pharmacist",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "nsureshbabu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2117404",
+    "name": "Venkata Lokesh Pallapothula",
+    "gender": "m",
+    "designation": "Medical Lab Technician",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "pvenkatalokesh@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2217101",
+    "name": "Dr. Sujatha Bandakadi",
+    "gender": "f",
+    "designation": "Resident Medical Officer",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "dr_bsujatha@yahoo.com"
+  },
+  {
+    "employeeId": "2217102",
+    "name": "Dr. Prabhakar Reddy Bhuchupalli",
+    "gender": "m",
+    "designation": "Resident Medical Officer",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "buchupalliprabhakarareddy@gmail.com"
+  },
+  {
+    "employeeId": "2217103",
+    "name": "Dr. Santhoshkumar Gounivaripalli",
+    "gender": "m",
+    "designation": "Resident Medical Officer",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "drgskreddy1@gmail.com"
+  },
+  {
+    "employeeId": "2217104",
+    "name": "Dr. Annapurnamma Korasapati",
+    "gender": "f",
+    "designation": "Resident Medical Officer",
+    "rawDept": "Hospital",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "kstannapurna@gmail.com"
+  },
+  {
+    "employeeId": "2137701",
+    "name": "Lingamurthy Bandi",
+    "gender": "m",
+    "designation": "Software Engineer",
+    "rawDept": "IT Infra RKV",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "blmurthy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2102709",
+    "name": "Dr. Bhaskaraiah Melumai",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "bhaskar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2102710",
+    "name": "Dr. Balgovind Tiwari",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "balgovindtiwari@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2106101",
+    "name": "Guru Prasad Reddy Mekala",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "Physics RKV",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "m.guruprasadreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2122712",
+    "name": "Deepika Bala",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "bdeepika@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2172703",
+    "name": "Dr. Surendra Prasad Seethi Bayyannagari",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "surendraprasad@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2182701",
+    "name": "Dr. Karthick Kumar Reddy Guddeti",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "karthick@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2182704",
+    "name": "Ramachandra Kiran Raghammudi",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rramachandrakiran@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2182716",
+    "name": "Dr. Venkataiah Godugunuru",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "venkataiah@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212701",
+    "name": "Raghuram Neelam",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "raghhuram9@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082201",
+    "name": "Nagamani Akula",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "anagamani@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082202",
+    "name": "Vijay Kumar Jonnagurukula",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vijaykumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082203",
+    "name": "Ramesh Bandameeda",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "ramesh@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082205",
+    "name": "Indumathi Gona",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "indumathi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082208",
+    "name": "Gnanavenkat Kumar Dakkipuram",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "dg@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2088001",
+    "name": "Ganga Maheswaramma Peddamallu",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pgangamaheswaramma@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2088002",
+    "name": "Ravindra Reddy Kalluri",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kravindrareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2088005",
+    "name": "Ramesh M",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "madhuramesh@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2088006",
+    "name": "Mahaboob Basha P",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pmbasha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098008",
+    "name": "Anjali Moodi",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "anjali@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098012",
+    "name": "Ravi Babu Gandam",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "g.ravibabu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098014",
+    "name": "Ravi Kalagiri",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kalagiriravi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098016",
+    "name": "Ramanjaneyulu Reddy Kana",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "ramanjaneyulureddy.k@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098017",
+    "name": "Subba Rayudu Tunga",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "t.subbarayudu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098020",
+    "name": "Radhakrishnaiah Pujari",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "radhakrishnaiahp@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098022",
+    "name": "Govardhan Thammisetti",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "t.govardhan@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098024",
+    "name": "Venkatesulu Eragadindla",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "e.venkatesulu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098025",
+    "name": "Nabi Rasool Puletipalli",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "nabi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098027",
+    "name": "Prathiba Bharathi Devi Yeddulaiah Gari",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "prathiba@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098030",
+    "name": "Prathap Chakali",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "c.pratap@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098031",
+    "name": "Sridevi Sallapalli",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "s.sridevi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098035",
+    "name": "Imran Mitai",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "mimran@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098036",
+    "name": "Prasad Naik Mude",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "m.prasadnaik@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098038",
+    "name": "Subhadra Devi Perugu",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "p.subhadradevi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098039",
+    "name": "Sravanthi Kasiraju",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "k.sravanthi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098040",
+    "name": "Ramalakshmi Kommu",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "k.ramalakshmi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098041",
+    "name": "Subba Narasaiah Vaddi",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "narsivaddi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098042",
+    "name": "Parvathi Gattamma Vari",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "g.parvathi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098044",
+    "name": "Jayalakshmi Kanike",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "k.jayalakshmi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098046",
+    "name": "Ramakrishna Sake",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "ramakrishna@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2098047",
+    "name": "Ramadevi Singatala",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "IT RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "s.ramadevi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212703",
+    "name": "Venkata Raju Thalasiri",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vrajuphy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2107301",
+    "name": "Dr. Dastagiri Dudekula",
+    "gender": "m",
+    "designation": "Library Assistant",
+    "rawDept": "Library RKV",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "dastagiri@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2137302",
+    "name": "Dr. Konappa Devara",
+    "gender": "m",
+    "designation": "Assistant Librarian",
+    "rawDept": "Library RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "drkonappa@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212301",
+    "name": "Dr. Kalyan Kanaparthy",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Management RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "varthychakri@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212302",
+    "name": "Dr. Kishore Kumar Kampa",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Management RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kampakishoree@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2242301",
+    "name": "Dr. Dadakalandar Uppaluru",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Management RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "udadakalandar@rguktong.ac.in"
+  },
+  {
+    "employeeId": "2242304",
+    "name": "Dr. Abraham Konda",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Management RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kondaabraham@gmail.com"
+  },
+  {
+    "employeeId": "8192303",
+    "name": "Vijay Bitty",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "Management RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "vijaybitty@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212704",
+    "name": "Kavitha Manthri",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "Kavithasvit21@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212708",
+    "name": "Venkatesu Muddisetty",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "vasuphysics.svu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2242709",
+    "name": "Dr. Mastanaiah Rayani",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rayanimastanaiah@gmail.com"
+  },
+  {
+    "employeeId": "2242710",
+    "name": "Mehafooz Neelapuram",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "neelapurammehafooz341@gmail.com"
+  },
+  {
+    "employeeId": "2242711",
+    "name": "Dr. Naresh Uppara",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "nareshkkm@gmail.com"
+  },
+  {
+    "employeeId": "2242713",
+    "name": "Dr. Rajesh Sarvepalli",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rajeshsvpalli@gmail.com"
+  },
+  {
+    "employeeId": "2242714",
+    "name": "Dr. Kiran N",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rajkiran.svu@gmail.com"
+  },
+  {
+    "employeeId": "2242715",
+    "name": "Dr. Lokeswara Reddy Thotli",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Physics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "loku5658@gmail.com"
+  },
+  {
+    "employeeId": "2082401",
+    "name": "Raja Gopal Reddy Narravula",
+    "gender": "m",
+    "designation": "Jr Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rajagopal.n@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082402",
+    "name": "Swarajya Lakshmi Pitta",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "p.swarajyalakshmi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082404",
+    "name": "Dr. Madhu Sudhana Kothakota",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kamimadhu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082405",
+    "name": "Pavan Kumar Reddy K",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "pavankamireddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082406",
+    "name": "Kavitha Golla",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "g.kavitha@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082407",
+    "name": "Dr. Rudra Ravi Kumar Palegari",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "prudraravikumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082408",
+    "name": "Dr. Deepthi Janke",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "j.deepthi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082409",
+    "name": "Jyothi Sareddy",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "s.jyothi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082410",
+    "name": "BHANUMURTHY JETTI",
+    "gender": "m",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "bhanujetty@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082411",
+    "name": "Sandhya Rani Nichenametla",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "n.sandhyarani@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2082412",
+    "name": "Kalpana K",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "kalpananruthya@gmail.com"
+  },
+  {
+    "employeeId": "2082413",
+    "name": "Rajeshwari Devarasetty",
+    "gender": "f",
+    "designation": "Mentor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "d.rajeshwari@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2122417",
+    "name": "Dr. Muni Rathnam Meram",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "munirathnam@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212402",
+    "name": "Gangireddy Chavva",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "chavva.gangireddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2242418",
+    "name": "Dr. Bhagyamma Chalavadi",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "c.bhagyamani@gmail.com"
+  },
+  {
+    "employeeId": "2242419",
+    "name": "Dr. Nagalakshumma Tippaluri",
+    "gender": "f",
+    "designation": "Lecturer",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "tlakshmiyvu@gmail.com"
+  },
+  {
+    "employeeId": "2242420",
+    "name": "V S Sivakumar Ramachandruni",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "rvsaisiva@gmail.com"
+  },
+  {
+    "employeeId": "2242422",
+    "name": "Mohan Chenchula",
+    "gender": "m",
+    "designation": "Lecturer",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "chenchulamohan@gmail.com"
+  },
+  {
+    "employeeId": "2242423",
+    "name": "Bharghavi Baratam",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "baratambhargavi97@gmail.com"
+  },
+  {
+    "employeeId": "8182401",
+    "name": "Venkata Narayana Thudumula",
+    "gender": "m",
+    "designation": "Guest Faculty",
+    "rawDept": "Mathematics RKV",
+    "category": "Teaching",
+    "employmentType": "Guest",
+    "email": "tvenkatanarayana24@gmail.com"
+  },
+  {
+    "employeeId": "1162501",
+    "name": "Dr. Konda Reddy Bogala",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "bogala.kondareddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1162502",
+    "name": "Meenakshi Devi Parre",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "pmeenakshidevi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1162503",
+    "name": "Venkatesh Udayagiri",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "venkatesu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1162504",
+    "name": "Dinesh Reddy Koppula",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "kdineshreddy@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "1162505",
+    "name": "Imran Shareef Buddan Saheb",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "imranshareef@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2106001",
+    "name": "Sudarsana Birusu",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "ME",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "b.sudarsana@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2116002",
+    "name": "Anand Kumar Muddala",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "ME",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "m.anandkumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2116003",
+    "name": "Srinivasulu Chilamakuru",
+    "gender": "m",
+    "designation": "Lab Technician",
+    "rawDept": "ME",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "ch.srinivasulu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2116005",
+    "name": "Mahammad Rafi Shaik",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "ME",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "s.mahammadrafi@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2116006",
+    "name": "Kesavulu Kandukuri",
+    "gender": "m",
+    "designation": "Lab Assistant",
+    "rawDept": "ME",
+    "category": "Non-Teaching",
+    "employmentType": "Contract",
+    "email": "k.kesavulu@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2182501",
+    "name": "Naveen Kumar Gunisetty",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "gnaveenkumar@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2182506",
+    "name": "Shahazad Shaik",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "shahazad@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2212502",
+    "name": "Dr. Hussain Mahamed Sahed Mostafa Mazarbhuiya",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "mazarbhuiya@rguktrkv.ac.in"
+  },
+  {
+    "employeeId": "2242503",
+    "name": "Anand CHEERLA",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "CAnand@rguktong.ac.in"
+  },
+  {
+    "employeeId": "2242505",
+    "name": "Aruna Santhi Kaki",
+    "gender": "f",
+    "designation": "Assistant Professor",
+    "rawDept": "ME",
+    "category": "Teaching",
+    "employmentType": "Contract",
+    "email": "karunasanthi@rguktong.ac.in"
+  },
+  {
+    "employeeId": "1162601",
+    "name": "Dr. Mahaboob Jilani Shaik",
+    "gender": "m",
+    "designation": "Assistant Professor",
+    "rawDept": "MME",
+    "category": "Teaching",
+    "employmentType": "Permanent",
+    "email": "smjilani@rguktrkv.ac.in"
+  }
+]

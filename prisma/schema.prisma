@@ -1,0 +1,42 @@
+// use prisma-8
+
+model Notice {
+  id       String   @id @default(uuid())
+  title    String
+  category String
+  date     String   // Using String for easy migration from Firebase
+  urgent   Boolean
+  tag      String
+  summary  String
+  pdfName  String
+  size     String
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+}
+
+model Tender {
+  id          String   @id @default(uuid())
+  refNo       String
+  title       String
+  category    String
+  publishDate String
+  closingDate String
+  emd         String
+  status      String   // "Active" | "Under Evaluation" | "Awarded"
+  docUrl      String
+  
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now())
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  role      String   @default("ADMIN")
+  name      String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now())
+}
