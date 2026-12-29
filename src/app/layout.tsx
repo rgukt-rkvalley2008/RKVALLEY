@@ -18,17 +18,44 @@ export const viewport: Viewport = {
   userScalable: false,
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.rguktrkv.ac.in";
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.rguktrkv.ac.in'),
-  title: "Rajiv Gandhi University of Knowledge Technologies - RK Valley | Official Portal",
-  description: "Official website of Rajiv Gandhi University of Knowledge Technologies (RGUKT) RK Valley campus, Idupulapaya, Andhra Pradesh. Premier 6-Year Integrated B.Tech technological university.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Rajiv Gandhi University of Knowledge Technologies - RK Valley | Official Portal",
+    template: "%s | RGUKT RK Valley",
+  },
+  description:
+    "Official website of Rajiv Gandhi University of Knowledge Technologies (RGUKT) RK Valley campus, Idupulapaya, Andhra Pradesh. Premier 6-Year Integrated B.Tech technological university.",
   keywords: ["RGUKT", "RK Valley", "Idupulapaya", "RGUKT RKV", "6 Year BTech", "AP Admissions", "IIIT RKV", "Engineering Andhra Pradesh"],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    title: "Rajiv Gandhi University of Knowledge Technologies - RK Valley | Official Portal",
+    description:
+      "Official website of Rajiv Gandhi University of Knowledge Technologies (RGUKT) RK Valley campus, Idupulapaya, Andhra Pradesh. Premier 6-Year Integrated B.Tech technological university.",
     type: 'website',
     locale: 'en_IN',
-    url: 'https://www.rguktrkv.ac.in',
+    url: siteUrl,
     siteName: 'RGUKT RK Valley',
-    images: [{ url: '/images/campus_hero.jpg', width: 1200, height: 630, alt: 'RGUKT RK Valley Campus' }],
+    images: [
+      {
+        url: `${siteUrl}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'RGUKT RK Valley — Rajiv Gandhi University of Knowledge Technologies',
+        type: 'image/png',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: "Rajiv Gandhi University of Knowledge Technologies - RK Valley | Official Portal",
+    description:
+      "Official website of Rajiv Gandhi University of Knowledge Technologies (RGUKT) RK Valley campus, Idupulapaya, Andhra Pradesh.",
+    images: [`${siteUrl}/og-image.png`],
   },
   robots: {
     index: true,
