@@ -91,6 +91,10 @@ export default function StickyNavbar() {
         }
       >
       <div className="container navbar">
+        <Link href="/home" className="mobile-nav-brand" aria-label="RGUKT RK Valley Home">
+          <img src="/images/logo.png" alt="RGUKT Logo" width={28} height={28} />
+          <span>RGUKT RK Valley</span>
+        </Link>
         <nav aria-label="Main Navigation">
           <ul className={`nav-links-desktop ${forceClosed ? "force-closed" : ""}`} ref={navRef} onMouseLeave={() => setForceClosed(false)}>
             {/* Dynamic Logo that appears only when scrolled */}

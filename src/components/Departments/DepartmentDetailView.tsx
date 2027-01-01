@@ -62,17 +62,34 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
 
   const facultyList = initialFacultyList && initialFacultyList.length > 0 ? initialFacultyList : getDepartmentFaculty(dept);
   const [liveFacultyList, setLiveFacultyList] = useState<FacultyProfile[]>(facultyList);
+  const [isLoadingFaculty, setIsLoadingFaculty] = useState<boolean>(facultyList.length === 0);
 
   useEffect(() => {
     let isMounted = true;
+    try {
+      const cached = sessionStorage.getItem(`faculty_${dept.id}`);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          setLiveFacultyList(parsed);
+          setIsLoadingFaculty(false);
+        }
+      }
+    } catch {}
     fetch(`/api/faculty?dept=${dept.id}&_t=${Date.now()}`, { cache: "no-store" })
       .then((res) => res.json())
       .then((data) => {
         if (isMounted && Array.isArray(data) && data.length > 0) {
           setLiveFacultyList(data);
+          try {
+            sessionStorage.setItem(`faculty_${dept.id}`, JSON.stringify(data));
+          } catch {}
         }
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        if (isMounted) setIsLoadingFaculty(false);
+      });
 
     return () => {
       isMounted = false;
@@ -80,9 +97,15 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
   }, [dept.id]);
 
   const activeFacultyPool = liveFacultyList.length > 0 ? liveFacultyList : facultyList;
-  const hodFaculty = activeFacultyPool.find((f) => f.isHod) || activeFacultyPool[0];
+  const isNonTeaching = (f: any) => {
+    const cat = String(f.category || "").toLowerCase();
+    const des = String(f.designation || "").toLowerCase();
+    return cat === "non-teaching" || des.includes("lab assistant") || des.includes("lab technician");
+  };
+  const hodFaculty = activeFacultyPool.find((f) => f.isHod) || activeFacultyPool.find((f) => !isNonTeaching(f)) || activeFacultyPool[0];
+
   const filteredFaculty = activeFacultyPool
-    .filter((f) => !f.isHod)
+    .filter((f) => !f.isHod && !isNonTeaching(f))
     .filter((f) => {
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase();
@@ -92,66 +115,62 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
         f.specialization.toLowerCase().includes(q) ||
         f.qualification.toLowerCase().includes(q)
       );
+    })
+    .sort((a, b) => {
+      const getSortKey = (item: any) => {
+        const raw = String(item.employeeId || (item.id && item.id.includes("-") ? item.id.split("-").pop() : "") || "").trim();
+        const digits = raw.replace(/\D/g, "");
+        if (digits.length >= 3) {
+          const year = parseInt(digits.slice(1, 3), 10);
+          const full = parseInt(digits, 10);
+          return { year, full };
+        }
+        return { year: 999, full: Number.MAX_SAFE_INTEGER };
+      };
+      const ka = getSortKey(a);
+      const kb = getSortKey(b);
+      if (ka.year !== kb.year) return ka.year - kb.year;
+      if (ka.full !== kb.full) return ka.full - kb.full;
+      return (a.name || "").localeCompare(b.name || "");
     });
 
 
-  const staffMembers = [
-    {
-      id: "staff-1",
-      name: "Sri C. H. Venkata Ramana",
-      role: "Senior System Administrator & Technical Officer",
-      qualification: "B.Tech, CCNA, RedHat Certified",
-      responsibilities: "Network infrastructure, GPU server cluster & lab computing administration",
-      email: "sysadmin." + dept.id + "@rguktrkv.ac.in",
-      location: "Central Computing & Server Facility, Academic Block-I",
-      experience: "14+ Years",
-      gender: "m" as const
-    },
-    {
-      id: "staff-2",
-      name: "Sri G. Suresh Babu",
-      role: "Senior Technical Lab Assistant",
-      qualification: "Diploma in Engg, B.Sc",
-      responsibilities: "Hardware testing setups, equipment calibration & student lab maintenance",
-      email: "techassist." + dept.id + "@rguktrkv.ac.in",
-      location: "Department Engineering Laboratories, Academic Block-I",
-      experience: "11+ Years",
-      gender: "m" as const
-    },
-    {
-      id: "staff-3",
-      name: "Smt. K. Anitha",
-      role: "Junior Technical Assistant",
-      qualification: "B.Sc (Comp Science)",
-      responsibilities: "Software licenses, terminal setups & test bench provisioning",
-      email: "anitha.k@rguktrkv.ac.in",
-      location: "Academic Computing Lab, Academic Block-I",
-      experience: "7+ Years",
-      gender: "f" as const
-    },
-    {
-      id: "staff-4",
-      name: "Sri D. Narasimhulu",
-      role: "Department Superintendent & Record Officer",
-      qualification: "M.A., PGDCA",
-      responsibilities: "Departmental academic records, circulars, student attendance & official files",
-      email: "deptoffice." + dept.id + "@rguktrkv.ac.in",
-      location: "Department Secretariat Office, Academic Block-I",
-      experience: "16+ Years",
-      gender: "m" as const
-    }
-  ];
+  const staffMembers: Array<{
+    id: string;
+    name: string;
+    role: string;
+    qualification: string;
+    responsibilities: string;
+    email: string;
+    location: string;
+    experience: string;
+    gender: "m" | "f";
+  }> = [];
 
-  const filteredStaff = staffMembers.filter((staff) => {
-    if (!staffSearchQuery.trim()) return true;
-    const q = staffSearchQuery.toLowerCase();
-    return (
-      staff.name.toLowerCase().includes(q) ||
-      staff.role.toLowerCase().includes(q) ||
-      staff.qualification.toLowerCase().includes(q) ||
-      staff.responsibilities.toLowerCase().includes(q)
-    );
-  });
+  const filteredStaff = activeFacultyPool
+    .filter((f) => isNonTeaching(f))
+    .map((f: any) => ({
+      id: f.id,
+      name: f.name,
+      role: f.designation || "Supporting Staff",
+      qualification: f.qualification || "",
+      responsibilities: f.specialization || "",
+      email: f.email || "",
+      location: f.department || dept.name,
+      experience: f.experience || "",
+      image: f.image || "",
+      gender: (String(f.gender || "").toLowerCase().startsWith("f") ? "f" : "m") as "m" | "f"
+    }))
+    .filter((staff) => {
+      if (!staffSearchQuery.trim()) return true;
+      const q = staffSearchQuery.toLowerCase();
+      return (
+        staff.name.toLowerCase().includes(q) ||
+        staff.role.toLowerCase().includes(q) ||
+        staff.qualification.toLowerCase().includes(q) ||
+        staff.responsibilities.toLowerCase().includes(q)
+      );
+    });
 
   const getDeptSubSections = (sectionId: string) => {
     switch (sectionId) {
@@ -334,12 +353,53 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                 <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.75rem", textTransform: "uppercase", letterSpacing: "0.03em" }}>
                   Our Vision &amp; Mission
                 </h3>
-                <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
-                  To be among the nation&apos;s premier research and teaching institutions in Computer Science and Engineering.
-                </p>
-                <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
-                  To create, share, and apply knowledge in the field of Computer Science, including in interdisciplinary areas that extend the scope of Computer Science and benefit humanity; to educate students to be successful, ethical and effective problem-solvers and life-long learners who will contribute positively to the economic well-being of the nation and who are prepared to tackle complex challenges facing the world.
-                </p>
+                {dept.id === "che" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Empowering future leaders in chemical engineering through cutting-edge education and research, driving sustainable solutions and global impact
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Providing high quality teaching and research facilities.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Design and deliver curricula to meet the national and global changing needs through student- centric learning methodologies.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      To enrich the overall personality of the students to anticipate the technological and industrial needs of the nation, and plan and prepare to cater them.
+                    </p>
+                  </>
+                ) : dept.id === "ce" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The civil Engineering Department, RGUKT-RKValley strives to become a leader in imparting quality education rooted in engineering basics and performing cutting edge interdisciplinary research in infrastructure and Built Environment, to improve and maintain the quality of life in safe and sustainable manner.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      The mission of the civil engineering program is to provide a comprehensive and methodical education that equips students with the knowledge, skills, and attitude needed to excel in the field of civil engineering, emphasizing innovation, productivity, and a strong foundation in problem-solving and critical thinking.
+                    </p>
+                  </>
+                ) : dept.id === "ece" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Our vision embraces becoming a leading technical resource for Industries while also prioritizing the well-being of humanity and contributing to societal development in the field of Electronics and Communication technology. Through our commitment to innovative technology education, we aim to foster positive impacts on both individuals and communities.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      Integrating Electronic and Communication technologies as enablers for achieving Sustainable Development Goals (SDGs), focusing on key areas such as healthcare, education, and agricultural productivity in rural communities. Fostering Innovation and Entrepreneurship in establishing sustainable and cost-effective technology solutions that cater to the unique challenges faced by rural areas, promoting accessibility and inclusivity in technology adoption. Facilitating research and development projects that address specific challenges faced by rural populations to ensure sustained progress and meaningful transformation in the lives of those in rural communities. Establishing partnerships with governmental bodies and non-profit organizations to garner support and resources for comprehensive community development initiatives in the electronics and communications sector.
+                    </p>
+                  </>
+                ) : dept.id === "me" ? (
+                  <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                    Empowering future leaders in Mechanical Engineering through cutting-edge education and research, driving sustainable solutions and global impact
+                  </p>
+                ) : (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      To be among the nation&apos;s premier research and teaching institutions in Computer Science and Engineering.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      To create, share, and apply knowledge in the field of Computer Science, including in interdisciplinary areas that extend the scope of Computer Science and benefit humanity; to educate students to be successful, ethical and effective problem-solvers and life-long learners who will contribute positively to the economic well-being of the nation and who are prepared to tackle complex challenges facing the world.
+                    </p>
+                  </>
+                )}
               </div>
 
               {/* About Department */}
@@ -347,12 +407,58 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                 <h3 style={{ color: "var(--primary-maroon)", fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.75rem" }}>
                   About Department
                 </h3>
-                <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
-                  The Department of Computer Science and Engineering, RGUKT RK Valley campus was established in the year 2010. Since inception, the Department has maintained top standards in academics.
-                </p>
-                <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
-                  The Department of Computer Science and Engineering at RGUKT RKValley is committed to excellence in Computer Science and Engineering in the context of the evolving discipline. The Department has a strong core curriculum complemented by electives in the important emerging areas. It is provided with very good experimental facilities for research and a strong technical staff.
-                </p>
+                {dept.id === "che" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The Department of Chemical Engineering in RGUKT-RKValley campus was established in the year 2010. Identifying its significance that Chemical engineering is indispensable to modern society, influencing diverse sectors such as chemicals, pharmaceuticals, energy, and materials. It drives innovation by designing sustainable processes, contributing to cleaner industries and environmental conservation. From developing life-saving pharmaceuticals to optimizing energy production, chemical engineers play a pivotal role in creating efficient processes and materials that impact our daily lives. Their expertise extends to water treatment, biotechnology, and addressing global challenges, showcasing the field&apos;s vital contribution to economic growth, technological advancement, and the well-being of our planet.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The graduated chemical engineers have many career options to choose – like placement in MNCs, industry, teaching, research or an admission into PG courses like M.Tech, M.S or MBA in India or countries like USA, U.K, Germany and Australia. A few of our graduates turn into entrepreneurs. The department continues to upgrade chemical engineering syllabus structure, experiments and infrastructure to keep abreast with latest developments in chemical engineering and allied fields.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The department has instituted Chemical Engineering Departmental Club of Innovative cell and Hobby cell to hone the skills of the students. Apart from regular class work, the students regularly update and develop through various co-curricular activities organized in the department like seminars, conferences, workshops, industrial visits, summer internship training and invited talks by eminent personalities like successful alumni, scientists and industrialists. The department has Indian Institute of Chemical Engineers (IIChE) students&apos; chapter, a professional body that was adjudged as Best Students&apos; Chapter in the country during the year 2001.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      The department has highly energetic and enthusiastic staff with academic and research pursuit. They are involved in the institute level activities like Higher education cell, Competitive cell, Student Development Campus Activity cell and Student Mitra (Student body)
+                    </p>
+                  </>
+                ) : dept.id === "ce" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Rajiv Gandhi University of Knowledge Technologies (RGUKT) serves as a beacon of education in India, standing as a public university system with a distinctive focus on delivering high-quality education across various disciplines, notably emphasizing technology and innovation. Established with the purpose of addressing the educational needs of rural youth and fostering advancements in technology and research, RGUKT has become a cornerstone in shaping the intellectual landscape of the region. The Department of Civil Engineering at RGUKT RK Valley was established in 2010. Since then Civil Engineering Department has contributed not only in academic excellence but also in research and consultancy development from past 9 Years.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The evolutionary journey of civil engineering, spanning millennia from the grand constructions of ancient civilizations to the contemporary era&apos;s cutting-edge technologies and sustainability practices, finds resonance in RGUKT&apos;s educational philosophy. This institution is committed to aligning its curriculum with the ever-changing trends in civil engineering. It integrates advanced materials, sophisticated structural analysis software, and modern technologies into its programs, ensuring that students are well-equipped with the technical prowess needed to thrive in today&apos;s dynamic engineering landscape.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Furthermore, RGUKT recognizes the imperative for sustainability and resilience in civil engineering. The university places a strong emphasis on fostering a holistic approach to infrastructure development. This involves instilling in students an understanding of the importance of community engagement, social impact, and global connectivity in the planning and execution of engineering projects. RGUKT envisions its graduates not only as technically proficient engineers but also as environmentally conscious and socially responsible contributors to the field.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      In this dynamic and ever-evolving educational landscape, RGUKT endeavors to prepare a cadre of civil engineering professionals who can navigate the complexities of the modern world. To obtain the most accurate and up-to-date information about RGUKT&apos;s programs, including civil engineering, interested individuals are encouraged to explore the official university website or directly contact the institution. This ensures access to comprehensive details about academic offerings, admission requirements, faculty expertise, and other pertinent information crucial for prospective students and stakeholders.
+                    </p>
+                  </>
+                ) : dept.id === "me" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The Department of Mechanical Engineering established in the year 2010 and offers both B.Tech courses.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The department&apos;s laboratories are equipped with advanced tools, including Wire EDM, 3D printers, CMM, CNC machines, Universal Milling, Robotic Arm, and IC engines. These facilities enable students to gain practical experience with both basic and sophisticated equipment. Additionally, the Design and Simulation Laboratory, equipped with 10 high-end systems, facilitates the use of software packages such as AutoCAD, CATIA, SOLIDWORKS, ANSYS, and MATLAB, enhancing students&apos; design skills.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      Graduates from the Mechanical Engineering program have secured positions in reputable companies like Mahindra &amp; Mahindra, BOSCH India, Hyundai, and others. The department&apos;s students actively participate in state and national-level competitions, consistently winning prizes and awards for their accomplishments.
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      The Department of Computer Science and Engineering, RGUKT RK Valley campus was established in the year 2010. Since inception, the Department has maintained top standards in academics.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      The Department of Computer Science and Engineering at RGUKT RKValley is committed to excellence in Computer Science and Engineering in the context of the evolving discipline. The Department has a strong core curriculum complemented by electives in the important emerging areas. It is provided with very good experimental facilities for research and a strong technical staff.
+                    </p>
+                  </>
+                )}
               </div>
 
               {/* Head of the Department */}
@@ -369,7 +475,16 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                           alt={hodFaculty.name}
                           style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "top center" }}
                         />
-                      ) : (
+                      ) : dept.id === "ece" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Our vision embraces becoming a leading technical resource for Industries while also prioritizing the well-being of humanity and contributing to societal development in the field of Electronics and Communication technology. Through our commitment to innovative technology education, we aim to foster positive impacts on both individuals and communities.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      Integrating Electronic and Communication technologies as enablers for achieving Sustainable Development Goals (SDGs), focusing on key areas such as healthcare, education, and agricultural productivity in rural communities. Fostering Innovation and Entrepreneurship in establishing sustainable and cost-effective technology solutions that cater to the unique challenges faced by rural areas, promoting accessibility and inclusivity in technology adoption. Facilitating research and development projects that address specific challenges faced by rural populations to ensure sustained progress and meaningful transformation in the lives of those in rural communities. Establishing partnerships with governmental bodies and non-profit organizations to garner support and resources for comprehensive community development initiatives in the electronics and communications sector.
+                    </p>
+                  </>
+                ) : (
                         <span style={{ fontSize: "2rem", fontWeight: 800, color: "var(--primary-maroon)" }}>
                           {hodFaculty.name.split(" ").filter(Boolean).slice(-2).map((n) => n[0]).join("")}
                         </span>
@@ -408,18 +523,13 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                 <p style={{ color: "#334155", lineHeight: 1.7, marginBottom: "0.75rem" }}>
                   The department has following well equipped laboratories which provide practical instruction to undergraduate students and facilities for post-graduate training, research work and consultancy.
                 </p>
-                <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "0.4rem", color: "#334155", fontSize: "0.94rem" }}>
-                  <li>Problem Solving and Programming Through C Lab</li>
-                  <li>Object Oriented Programming Through JAVA Lab</li>
-                  <li>Data Structures Lab</li>
-                  <li>Design &amp; Analysis of Algorithms Lab</li>
-                  <li>Database Management Systems Lab</li>
-                  <li>Computer Organization and Architecture Lab</li>
-                  <li>Data Science using Python Lab</li>
-                  <li>Web Technologies Lab</li>
-                  <li>Operating Systems Lab</li>
-                  <li>Computer Networks Lab</li>
-                  <li>Software Engineering Lab</li>
+                <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "0.65rem 1.75rem", color: "#334155", fontSize: "0.94rem" }}>
+                  {dept.labs.map((lab, lIdx) => (
+                    <li key={lIdx} style={{ display: "flex", alignItems: "flex-start", gap: "0.5rem", lineHeight: 1.45 }}>
+                      <span style={{ color: "var(--primary-maroon)", fontWeight: 700, flexShrink: 0 }}>•</span>
+                      <span>{lab}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
 
@@ -430,7 +540,7 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                 </h3>
                 <p style={{ color: "#334155", lineHeight: 1.7, margin: 0 }}>
                   The Head of the Department<br />
-                  Department Building of CSE,<br />
+                  Department Building of {dept.id === "che" ? "Chemical" : dept.id === "ce" ? "Civil" : dept.id === "me" ? "Mechanical" : dept.code || dept.name},<br />
                   RGUKT RKValley (Idupulapaya),<br />
                   Vempalli Mandalam,<br />
                   Kadapa District,<br />
@@ -697,8 +807,9 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                   <div
                     style={{
                       width: "80px",
-                      height: "96px",
-                      borderRadius: "10px",
+                      width: "120px",
+                      height: "145px",
+                      borderRadius: "12px",
                       border: "1px solid #e2e8f0",
                       background: hodFaculty.image ? `url(${hodFaculty.image}) center top / cover no-repeat` : "#7a0019",
                       color: "#ffffff",
@@ -763,133 +874,132 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                 </div>
               </div>
 
-              {/* Horizontal Cards */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
-                {filteredFaculty.map((fac, idx) => {
-                  const isYellow = idx % 2 === 1;
-                  const theme = isYellow
-                    ? {
-                        cardBg: "linear-gradient(135deg, #ffffff 0%, #fffdf0 100%)",
-                        borderTop: "1px solid #fde68a",
-                        borderRight: "1px solid #fde68a",
-                        borderBottom: "1px solid #fde68a",
-                        borderLeft: "5px solid #d97706",
-                        shadow: "0 2px 8px rgba(217, 119, 6, 0.06)",
-                        hoverShadow: "0 5px 14px rgba(217, 119, 6, 0.15)",
-                        avatarBg: "linear-gradient(135deg, #d97706 0%, #92400e 100%)",
-                        avatarBorder: "2px solid #fbbf24",
-                        avatarShadow: "0 4px 10px rgba(180, 83, 9, 0.2)",
-                        badgeBg: "#fef3c7",
-                        badgeBorder: "1px solid #fde68a",
-                        badgeColor: "#b45309",
-                        textColor: "#b45309",
-                        btnBg: "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
-                        btnShadow: "0 2px 5px rgba(217, 119, 6, 0.3)"
-                      }
-                    : {
-                        cardBg: "linear-gradient(135deg, #ffffff 0%, #fdf6f7 100%)",
-                        borderTop: "1px solid #f2cfd5",
-                        borderRight: "1px solid #f2cfd5",
-                        borderBottom: "1px solid #f2cfd5",
-                        borderLeft: "5px solid var(--primary-maroon)",
-                        shadow: "0 2px 8px rgba(122, 0, 25, 0.04)",
-                        hoverShadow: "0 5px 14px rgba(122, 0, 25, 0.1)",
-                        avatarBg: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
-                        avatarBorder: "2px solid var(--accent-gold)",
-                        avatarShadow: "0 4px 10px rgba(0,0,0,0.16)",
-                        badgeBg: fac.isHod ? "var(--primary-maroon)" : "#fdf2f4",
-                        badgeBorder: "1px solid #f9d5dc",
-                        badgeColor: fac.isHod ? "#ffffff" : "var(--primary-maroon)",
-                        textColor: "var(--primary-maroon)",
-                        btnBg: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
-                        btnShadow: "0 2px 5px rgba(122, 0, 25, 0.25)"
-                      };
+              {/* Faculty List View */}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "0.85rem"
+                }}
+              >
+                {filteredFaculty.map((fac) => {
+                  const expText = fac.experience?.trim();
+                  const qualText = fac.qualification?.trim();
+                  const specText = fac.specialization?.trim();
+                  const desigText = fac.designation?.split("&")[0].trim().toUpperCase();
 
                   return (
                     <div
                       key={fac.id}
                       style={{
-                        background: theme.cardBg,
-                        borderTop: theme.borderTop,
-                        borderRight: theme.borderRight,
-                        borderBottom: theme.borderBottom,
-                        borderLeft: theme.borderLeft,
-                        borderRadius: "8px",
-                        padding: "0.45rem 1.15rem",
-                        boxShadow: theme.shadow,
+                        background: "#ffffff",
+                        border: "1px solid #e2e8f0",
+                        borderLeft: "4px solid var(--primary-maroon)",
+                        borderRadius: "10px",
+                        padding: "0.85rem 1.15rem",
+                        boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        gap: "1.15rem",
+                        gap: "1rem",
                         flexWrap: "wrap",
-                        transition: "all 0.18s ease"
+                        transition: "all 0.2s ease"
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.boxShadow = theme.hoverShadow;
+                        e.currentTarget.style.boxShadow = "0 8px 20px -6px rgba(122, 0, 25, 0.12)";
                         e.currentTarget.style.transform = "translateY(-1px)";
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.boxShadow = theme.shadow;
+                        e.currentTarget.style.boxShadow = "0 2px 8px rgba(15, 23, 42, 0.04)";
                         e.currentTarget.style.transform = "translateY(0)";
                       }}
                     >
-                      {/* Left Side: Avatar + Details */}
-                      <div style={{ display: "flex", alignItems: "center", gap: "1.15rem", flex: "1 1 460px", flexWrap: "wrap" }}>
-                        {/* Portrait Avatar (Enlarged to fit card height) */}
+                      <div style={{ display: "flex", alignItems: "center", gap: "1rem", flex: "1 1 320px", minWidth: 0 }}>
+                        {/* Portrait Avatar with graceful fallback */}
                         <div
                           style={{
-                            width: "98px",
-                            height: "125px",
-                            borderRadius: "14px",
-                            border: theme.avatarBorder,
-                            background: fac.image ? `url(${fac.image}) center top / cover no-repeat` : theme.avatarBg,
+                            width: "92px",
+                            height: "112px",
+                            borderRadius: "10px",
+                            border: "1.5px solid #e2e8f0",
+                            background: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
                             color: "#ffffff",
                             display: "flex",
-                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
                             flexShrink: 0,
-                            boxShadow: theme.avatarShadow
+                            overflow: "hidden",
+                            position: "relative"
                           }}
                         >
-                          {!fac.image && (
-                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                          {fac.image ? (
+                            <img
+                              src={fac.image}
+                              alt={fac.name}
+                              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
+                            />
+                          ) : dept.id === "ece" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Our vision embraces becoming a leading technical resource for Industries while also prioritizing the well-being of humanity and contributing to societal development in the field of Electronics and Communication technology. Through our commitment to innovative technology education, we aim to foster positive impacts on both individuals and communities.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      Integrating Electronic and Communication technologies as enablers for achieving Sustainable Development Goals (SDGs), focusing on key areas such as healthcare, education, and agricultural productivity in rural communities. Fostering Innovation and Entrepreneurship in establishing sustainable and cost-effective technology solutions that cater to the unique challenges faced by rural areas, promoting accessibility and inclusivity in technology adoption. Facilitating research and development projects that address specific challenges faced by rural populations to ensure sustained progress and meaningful transformation in the lives of those in rural communities. Establishing partnerships with governmental bodies and non-profit organizations to garner support and resources for comprehensive community development initiatives in the electronics and communications sector.
+                    </p>
+                  </>
+                ) : (
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                               <circle cx="12" cy="7" r="4"></circle>
                             </svg>
                           )}
                         </div>
 
-                        <div style={{ flex: 1, minWidth: "240px" }}>
-                          <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "1.15rem", color: "var(--primary-dark)", fontWeight: 800 }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "1.05rem", color: "var(--primary-dark)", fontWeight: 700, lineHeight: 1.3 }}>
                             {fac.name}
                           </h4>
 
-                          <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginBottom: "0.35rem", flexWrap: "wrap" }}>
-                            <span
-                              style={{
-                                fontSize: "0.68rem",
-                                fontWeight: 800,
-                                background: theme.badgeBg,
-                                color: theme.badgeColor,
-                                border: theme.badgeBorder,
-                                padding: "0.15rem 0.5rem",
-                                borderRadius: "4px",
-                                letterSpacing: "0.4px"
-                              }}
-                            >
-                              {fac.designation.split("&")[0].trim().toUpperCase()}
-                            </span>
-                            <span style={{ fontSize: "0.74rem", color: "#64748b" }}>• {fac.experience.split(" ")[0]} Years Exp</span>
-                          </div>
+                          {(desigText || expText) && (
+                            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginBottom: "0.35rem", flexWrap: "wrap" }}>
+                              {desigText && (
+                                <span
+                                  style={{
+                                    fontSize: "0.66rem",
+                                    fontWeight: 700,
+                                    background: fac.isHod ? "var(--primary-maroon)" : "#fdf2f4",
+                                    color: fac.isHod ? "#ffffff" : "var(--primary-maroon)",
+                                    border: "1px solid #f9d5dc",
+                                    padding: "0.14rem 0.45rem",
+                                    borderRadius: "4px",
+                                    letterSpacing: "0.3px"
+                                  }}
+                                >
+                                  {desigText}
+                                </span>
+                              )}
+                              {expText && (
+                                <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 500 }}>
+                                  • {expText.split(" ")[0]} Years Exp
+                                </span>
+                              )}
+                            </div>
+                          )}
 
-                          <div style={{ fontSize: "0.85rem", color: "#475569", marginBottom: "0.25rem", lineHeight: 1.35 }}>
-                            <strong style={{ color: "#334155" }}>Qualification:</strong> {fac.qualification}
-                          </div>
+                          {qualText && (
+                            <div style={{ fontSize: "0.82rem", color: "#475569", marginBottom: "0.18rem", lineHeight: 1.35 }}>
+                              <strong style={{ color: "#334155" }}>Qualification:</strong> {qualText}
+                            </div>
+                          )}
 
-                          <div style={{ fontSize: "0.85rem", color: "#475569", lineHeight: 1.35 }}>
-                            <strong style={{ color: "#334155" }}>Specialization:</strong> {fac.specialization}
-                          </div>
+                          {specText && (
+                            <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.35 }}>
+                              <strong style={{ color: "#334155" }}>Specialization:</strong> {specText}
+                            </div>
+                          )}
                         </div>
                       </div>
 
@@ -900,22 +1010,22 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                           onClick={() => router.push(`/departments/${dept.id}/faculty/${fac.id}`)}
                           className="btn"
                           style={{
-                            background: theme.btnBg,
+                            background: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
                             color: "#ffffff",
                             border: "none",
-                            padding: "0.32rem 0.8rem",
-                            fontSize: "0.76rem",
+                            padding: "0.4rem 0.9rem",
+                            fontSize: "0.78rem",
                             fontWeight: 600,
-                            borderRadius: "5px",
+                            borderRadius: "6px",
                             display: "inline-flex",
                             alignItems: "center",
-                            gap: "0.25rem",
+                            gap: "0.3rem",
                             whiteSpace: "nowrap",
-                            boxShadow: theme.btnShadow,
+                            boxShadow: "0 2px 5px rgba(122, 0, 25, 0.2)",
                             cursor: "pointer"
                           }}
                         >
-                          View Profile <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
+                          View Profile <ArrowRight size={15} />
                         </button>
                       </div>
                     </div>
@@ -924,14 +1034,21 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
               </div>
 
 
-              {filteredFaculty.length === 0 && (!searchQuery || !hodFaculty.name.toLowerCase().includes(searchQuery.toLowerCase())) && (
-                <div style={{ textAlign: "center", padding: "3rem 1rem", background: "#f8fafc", borderRadius: "8px", color: "#64748b" }}>
-                  <p>No faculty members found matching &quot;{searchQuery}&quot;.</p>
-                  <button type="button" onClick={() => setSearchQuery("")} className="btn btn-secondary" style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>
-                    Clear Search Filter
-                  </button>
+              {isLoadingFaculty && filteredFaculty.length === 0 ? (
+                <div className="spinning-loader-wrap" style={{ padding: "2.5rem 1rem" }}>
+                  <div className="spinning-loader" />
+                  <p style={{ margin: 0, fontSize: "0.9rem", fontWeight: 500 }}>Loading faculty profiles...</p>
                 </div>
-              )}
+              ) : filteredFaculty.length === 0 && (!searchQuery || !hodFaculty?.name?.toLowerCase().includes(searchQuery.toLowerCase())) ? (
+                <div style={{ textAlign: "center", padding: "3rem 1rem", background: "#f8fafc", borderRadius: "8px", color: "#64748b" }}>
+                  <p>No faculty members found{searchQuery ? ` matching "${searchQuery}"` : ""}.</p>
+                  {searchQuery && (
+                    <button type="button" onClick={() => setSearchQuery("")} className="btn btn-secondary" style={{ fontSize: "0.85rem", marginTop: "0.5rem" }}>
+                      Clear Search Filter
+                    </button>
+                  )}
+                </div>
+              ) : null}
             </div>
             </section>
             )
@@ -988,157 +1105,150 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                 </div>
               </div>
 
-              {/* Horizontal Staff Cards (Identical style to faculty cards) */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "0.95rem" }}>
-                {filteredStaff.map((staff, idx) => {
-                  const isYellow = idx % 2 === 1;
-                  const theme = isYellow
-                    ? {
-                        cardBg: "linear-gradient(135deg, #ffffff 0%, #fffdf0 100%)",
-                        borderTop: "1px solid #fde68a",
-                        borderRight: "1px solid #fde68a",
-                        borderBottom: "1px solid #fde68a",
-                        borderLeft: "5px solid #d97706",
-                        shadow: "0 2px 8px rgba(217, 119, 6, 0.06)",
-                        hoverShadow: "0 5px 14px rgba(217, 119, 6, 0.15)",
-                        avatarBg: "linear-gradient(135deg, #d97706 0%, #92400e 100%)",
-                        avatarBorder: "2px solid #fbbf24",
-                        avatarShadow: "0 4px 10px rgba(180, 83, 9, 0.2)",
-                        badgeBg: "#fef3c7",
-                        badgeBorder: "1px solid #fde68a",
-                        badgeColor: "#b45309",
-                        textColor: "#b45309",
-                        btnBg: "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
-                        btnShadow: "0 2px 5px rgba(217, 119, 6, 0.3)"
-                      }
-                    : {
-                        cardBg: "linear-gradient(135deg, #ffffff 0%, #fdf6f7 100%)",
-                        borderTop: "1px solid #f2cfd5",
-                        borderRight: "1px solid #f2cfd5",
-                        borderBottom: "1px solid #f2cfd5",
-                        borderLeft: "5px solid var(--primary-maroon)",
-                        shadow: "0 2px 8px rgba(122, 0, 25, 0.04)",
-                        hoverShadow: "0 5px 14px rgba(122, 0, 25, 0.1)",
-                        avatarBg: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
-                        avatarBorder: "2px solid var(--accent-gold)",
-                        avatarShadow: "0 4px 10px rgba(0,0,0,0.16)",
-                        badgeBg: "#fdf2f4",
-                        badgeBorder: "1px solid #f9d5dc",
-                        badgeColor: "var(--primary-maroon)",
-                        textColor: "var(--primary-maroon)",
-                        btnBg: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
-                        btnShadow: "0 2px 5px rgba(122, 0, 25, 0.25)"
-                      };
+              {/* Staff List View (Identical to Faculty Profiles) */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
+                {filteredStaff.map((staff) => {
+                  const expText = staff.experience?.trim();
+                  const qualText = staff.qualification?.trim();
+                  const respText = staff.responsibilities?.trim();
+                  const roleText = staff.role?.trim().toUpperCase();
 
                   return (
                     <div
                       key={staff.id}
                       style={{
-                        background: theme.cardBg,
-                        borderTop: theme.borderTop,
-                        borderRight: theme.borderRight,
-                        borderBottom: theme.borderBottom,
-                        borderLeft: theme.borderLeft,
-                        borderRadius: "8px",
-                        padding: "0.45rem 1.15rem",
-                        boxShadow: theme.shadow,
+                        background: "#ffffff",
+                        border: "1px solid #e2e8f0",
+                        borderLeft: "4px solid var(--primary-maroon)",
+                        borderRadius: "10px",
+                        padding: "0.85rem 1.15rem",
+                        boxShadow: "0 2px 8px rgba(15, 23, 42, 0.04)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
-                        gap: "1.15rem",
+                        gap: "1rem",
                         flexWrap: "wrap",
-                        transition: "all 0.18s ease"
+                        transition: "all 0.2s ease"
                       }}
                       onMouseEnter={(e) => {
-                        e.currentTarget.style.boxShadow = theme.hoverShadow;
+                        e.currentTarget.style.boxShadow = "0 8px 20px -6px rgba(122, 0, 25, 0.12)";
                         e.currentTarget.style.transform = "translateY(-1px)";
                       }}
                       onMouseLeave={(e) => {
-                        e.currentTarget.style.boxShadow = theme.shadow;
+                        e.currentTarget.style.boxShadow = "0 2px 8px rgba(15, 23, 42, 0.04)";
                         e.currentTarget.style.transform = "translateY(0)";
                       }}
                     >
-                      {/* Left Side: Avatar + Details */}
-                      <div style={{ display: "flex", alignItems: "center", gap: "1.15rem", flex: "1 1 460px", flexWrap: "wrap" }}>
-                        {/* Portrait Avatar (Enlarged to fit card height) */}
+                      <div style={{ display: "flex", alignItems: "center", gap: "1rem", flex: "1 1 320px", minWidth: 0 }}>
                         <div
                           style={{
-                            width: "98px",
-                            height: "98px",
-                            borderRadius: "14px",
-                            border: theme.avatarBorder,
-                            background: theme.avatarBg,
+                            width: "92px",
+                            height: "112px",
+                            borderRadius: "10px",
+                            border: "1.5px solid #e2e8f0",
+                            background: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
                             color: "#ffffff",
                             display: "flex",
-                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
                             flexShrink: 0,
-                            boxShadow: theme.avatarShadow
+                            overflow: "hidden",
+                            position: "relative"
                           }}
                         >
-                          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="12" cy="7" r="4"></circle>
-                          </svg>
+                          {staff.image ? (
+                            <img
+                              src={staff.image}
+                              alt={staff.name}
+                              style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center top" }}
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
+                            />
+                          ) : dept.id === "ece" ? (
+                  <>
+                    <p style={{ color: "#334155", lineHeight: 1.75, marginBottom: "0.75rem" }}>
+                      Our vision embraces becoming a leading technical resource for Industries while also prioritizing the well-being of humanity and contributing to societal development in the field of Electronics and Communication technology. Through our commitment to innovative technology education, we aim to foster positive impacts on both individuals and communities.
+                    </p>
+                    <p style={{ color: "#334155", lineHeight: 1.75, margin: 0 }}>
+                      Integrating Electronic and Communication technologies as enablers for achieving Sustainable Development Goals (SDGs), focusing on key areas such as healthcare, education, and agricultural productivity in rural communities. Fostering Innovation and Entrepreneurship in establishing sustainable and cost-effective technology solutions that cater to the unique challenges faced by rural areas, promoting accessibility and inclusivity in technology adoption. Facilitating research and development projects that address specific challenges faced by rural populations to ensure sustained progress and meaningful transformation in the lives of those in rural communities. Establishing partnerships with governmental bodies and non-profit organizations to garner support and resources for comprehensive community development initiatives in the electronics and communications sector.
+                    </p>
+                  </>
+                ) : (
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+                              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                              <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                          )}
                         </div>
 
-                        <div style={{ flex: 1, minWidth: "240px" }}>
-                          <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "1.15rem", color: "var(--primary-dark)", fontWeight: 800 }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <h4 style={{ margin: "0 0 0.25rem 0", fontSize: "1.05rem", color: "var(--primary-dark)", fontWeight: 700, lineHeight: 1.3 }}>
                             {staff.name}
                           </h4>
 
-                          <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginBottom: "0.35rem", flexWrap: "wrap" }}>
-                            <span
-                              style={{
-                                fontSize: "0.68rem",
-                                fontWeight: 800,
-                                background: theme.badgeBg,
-                                color: theme.badgeColor,
-                                border: theme.badgeBorder,
-                                padding: "0.15rem 0.5rem",
-                                borderRadius: "4px",
-                                letterSpacing: "0.4px"
-                              }}
-                            >
-                              {staff.role.toUpperCase()}
-                            </span>
-                            <span style={{ fontSize: "0.74rem", color: "#64748b" }}>• {staff.experience} Experience</span>
-                          </div>
+                          {(roleText || expText) && (
+                            <div style={{ display: "flex", alignItems: "center", gap: "0.45rem", marginBottom: "0.35rem", flexWrap: "wrap" }}>
+                              {roleText && (
+                                <span
+                                  style={{
+                                    fontSize: "0.66rem",
+                                    fontWeight: 700,
+                                    background: "#fdf2f4",
+                                    color: "var(--primary-maroon)",
+                                    border: "1px solid #f9d5dc",
+                                    padding: "0.14rem 0.45rem",
+                                    borderRadius: "4px",
+                                    letterSpacing: "0.3px"
+                                  }}
+                                >
+                                  {roleText}
+                                </span>
+                              )}
+                              {expText && (
+                                <span style={{ fontSize: "0.74rem", color: "#64748b", fontWeight: 500 }}>
+                                  • {expText}
+                                </span>
+                              )}
+                            </div>
+                          )}
 
-                          <div style={{ fontSize: "0.85rem", color: "#475569", marginBottom: "0.25rem", lineHeight: 1.35 }}>
-                            <strong style={{ color: "#334155" }}>Qualification:</strong> {staff.qualification}
-                          </div>
+                          {qualText && (
+                            <div style={{ fontSize: "0.82rem", color: "#475569", marginBottom: "0.18rem", lineHeight: 1.35 }}>
+                              <strong style={{ color: "#334155" }}>Qualification:</strong> {qualText}
+                            </div>
+                          )}
 
-                          <div style={{ fontSize: "0.85rem", color: "#475569", lineHeight: 1.35 }}>
-                            <strong style={{ color: "#334155" }}>Key Responsibilities:</strong> {staff.responsibilities}
-                          </div>
+                          {respText && (
+                            <div style={{ fontSize: "0.82rem", color: "#475569", lineHeight: 1.35 }}>
+                              <strong style={{ color: "#334155" }}>Key Responsibilities:</strong> {respText}
+                            </div>
+                          )}
                         </div>
                       </div>
 
-                      {/* Right Side: Send Email Button */}
                       <div style={{ flexShrink: 0 }}>
                         <button
                           type="button"
-                          onClick={() => router.push(`/departments/${dept.id}/staff/${staff.id}`)}
+                          onClick={() => router.push(`/departments/${dept.id}/faculty/${staff.id}`)}
                           className="btn"
                           style={{
-                            background: theme.btnBg,
+                            background: "linear-gradient(135deg, #7a0019 0%, #4a000e 100%)",
                             color: "#ffffff",
                             border: "none",
-                            padding: "0.32rem 0.8rem",
-                            fontSize: "0.76rem",
+                            padding: "0.4rem 0.9rem",
+                            fontSize: "0.78rem",
                             fontWeight: 600,
-                            borderRadius: "5px",
+                            borderRadius: "6px",
                             display: "inline-flex",
                             alignItems: "center",
-                            gap: "0.25rem",
+                            gap: "0.3rem",
                             whiteSpace: "nowrap",
-                            boxShadow: theme.btnShadow,
+                            boxShadow: "0 2px 5px rgba(122, 0, 25, 0.2)",
                             cursor: "pointer"
                           }}
                         >
-                          View Profile <ArrowRight size={16} style={{ display: "inline-block", marginLeft: "4px", verticalAlign: "middle" }} />
+                          View Profile <ArrowRight size={15} />
                         </button>
                       </div>
                     </div>

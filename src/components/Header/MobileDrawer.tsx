@@ -46,9 +46,6 @@ export default function MobileDrawer() {
               <span style={{ fontWeight: 600, color: "var(--primary-dark)" }}>Translate Site:</span>
               <LanguageDropdown variant="drawer" onSelectComplete={closeMobileDrawer} />
             </li>
-            <li className="drawer-item">
-              <Link href="/home" className="drawer-link" onClick={closeMobileDrawer}>Home</Link>
-            </li>
 
             <li className="drawer-item">
               <button onClick={() => toggleAccordion("inst")} className="drawer-link" style={{ width: "100%" }}>
@@ -57,8 +54,35 @@ export default function MobileDrawer() {
               </button>
               <ul className={`drawer-submenu ${openAccordions["inst"] ? "open" : ""}`}>
                 <li><Link href="/about" className="drawer-sublink" onClick={closeMobileDrawer}>About RGUKT</Link></li>
-                <li><Link href="/about" className="drawer-sublink" onClick={closeMobileDrawer}>Vision & Mission</Link></li>
+                <li><Link href="/about" className="drawer-sublink" onClick={closeMobileDrawer}>Vision &amp; Mission</Link></li>
                 <li><Link href="/administration" className="drawer-sublink" onClick={closeMobileDrawer}>Governing Leadership</Link></li>
+              </ul>
+            </li>
+
+            <li className="drawer-item">
+              <button onClick={() => toggleAccordion("admin")} className="drawer-link" style={{ width: "100%" }}>
+                <span>Administration</span>
+                <span>{openAccordions["admin"] ? "−" : "+"}</span>
+              </button>
+              <ul className={`drawer-submenu ${openAccordions["admin"] ? "open" : ""}`}>
+                <li><Link href="/institute/governing-council" className="drawer-sublink" onClick={closeMobileDrawer}>Governing Council</Link></li>
+                <li><Link href="/administration/academic-council" className="drawer-sublink" onClick={closeMobileDrawer}>Academic Council</Link></li>
+                <li><Link href="/administration/chancellor" className="drawer-sublink" onClick={closeMobileDrawer}>Chancellor</Link></li>
+                <li><Link href="/administration/vice-chancellor" className="drawer-sublink" onClick={closeMobileDrawer}>Vice Chancellor</Link></li>
+                <li><Link href="/administration/registrar" className="drawer-sublink" onClick={closeMobileDrawer}>Registrar</Link></li>
+                <li><Link href="/administration/directors" className="drawer-sublink" onClick={closeMobileDrawer}>Director(s)</Link></li>
+                <li><Link href="/administration/cao" className="drawer-sublink" onClick={closeMobileDrawer}>Chief Administrative Officer</Link></li>
+                <li><Link href="/administration/dean-academics" className="drawer-sublink" onClick={closeMobileDrawer}>Dean Academics</Link></li>
+                <li><Link href="/administration/dean-iqac" className="drawer-sublink" onClick={closeMobileDrawer}>Dean IQAC</Link></li>
+                <li><Link href="/administration/dean-evaluation" className="drawer-sublink" onClick={closeMobileDrawer}>Dean Evaluation</Link></li>
+                <li><Link href="/administration/dean-eitp" className="drawer-sublink" onClick={closeMobileDrawer}>Dean EITP</Link></li>
+                <li><Link href="/administration/director" className="drawer-sublink" onClick={closeMobileDrawer}>Campus Director</Link></li>
+                <li><Link href="/administration/ao" className="drawer-sublink" onClick={closeMobileDrawer}>Administrative Officer</Link></li>
+                <li><Link href="/administration/fo" className="drawer-sublink" onClick={closeMobileDrawer}>Finance Officer</Link></li>
+                <li><Link href="/administration/establishment" className="drawer-sublink" onClick={closeMobileDrawer}>Establishment Section</Link></li>
+                <li><Link href="/administration/dosw" className="drawer-sublink" onClick={closeMobileDrawer}>Dean of Students Welfare</Link></li>
+                <li><Link href="/administration/coe" className="drawer-sublink" onClick={closeMobileDrawer}>Controller of Examinations</Link></li>
+                <li><Link href="/administration/communication-directory" className="drawer-sublink" onClick={closeMobileDrawer}>Communication Directory</Link></li>
               </ul>
             </li>
 
@@ -82,12 +106,6 @@ export default function MobileDrawer() {
             </li>
 
             <li className="drawer-item">
-              <Link href="/departments" className="drawer-link" onClick={closeMobileDrawer}>Departments</Link>
-            </li>
-            <li className="drawer-item">
-              <Link href="/admissions" className="drawer-link" onClick={closeMobileDrawer}>Admissions 2026</Link>
-            </li>
-            <li className="drawer-item">
               <button onClick={() => toggleAccordion("students")} className="drawer-link" style={{ width: "100%" }}>
                 <span>Students</span>
                 <span>{openAccordions["students"] ? "−" : "+"}</span>
@@ -104,9 +122,6 @@ export default function MobileDrawer() {
                 <li><Link href="/students#alumni-association" className="drawer-sublink" onClick={closeMobileDrawer}>Alumni Association</Link></li>
                 <li><a href="http://alumni.rguktrkv.ac.in/" target="_blank" rel="noopener noreferrer" className="drawer-sublink" onClick={closeMobileDrawer}>Alumni Portal</a></li>
               </ul>
-            </li>
-            <li className="drawer-item">
-              <Link href="/examinations" className="drawer-link" onClick={closeMobileDrawer}>Examinations</Link>
             </li>
             <li className="drawer-item">
               <Link href="/placements" className="drawer-link" onClick={closeMobileDrawer}>EITP &amp; CDPC</Link>
@@ -132,13 +147,13 @@ export default function MobileDrawer() {
               </ul>
             </li>
             <li className="drawer-item">
-              <Link href="/tenders" className="drawer-link" onClick={closeMobileDrawer}>Tenders & Procurement</Link>
+              <Link href="/tenders" className="drawer-link" onClick={closeMobileDrawer}>Tenders</Link>
             </li>
             <li className="drawer-item">
-              <Link href="/careers" className="drawer-link" onClick={closeMobileDrawer}>Careers & Jobs</Link>
+              <Link href="/careers" className="drawer-link" onClick={closeMobileDrawer}>Career</Link>
             </li>
             <li className="drawer-item">
-              <Link href="/contact" className="drawer-link" onClick={closeMobileDrawer}>Contact & Location</Link>
+              <Link href="/contact" className="drawer-link" onClick={closeMobileDrawer}>Contact Us</Link>
             </li>
           </ul>
         </div>

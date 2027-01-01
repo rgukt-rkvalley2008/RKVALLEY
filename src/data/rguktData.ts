@@ -650,18 +650,19 @@ export const RGUKT_DATA = {
       name: "Chemical Engineering",
       category: "Engineering",
       icon: "flask",
-      hod: "Dr. N. Chandra Sekhar, Ph.D.",
-      hodEmail: "hod.che@rguktrkv.ac.in",
+      hod: "Dr. B. Chandrasekhar",
+      hodEmail: "hodchem@rguktrkv.ac.in",
       facultyCount: 16,
       studentCount: 380,
-      labsCount: 5,
-      overview: "Specializing in Process Engineering, Nanotechnology, Reaction Kinetics, and Industrial Separation.",
+      labsCount: 6,
+      overview: "Established in 2010, the Department of Chemical Engineering drives innovation in sustainable processes, pharmaceuticals, energy, materials, water treatment, and biotechnology.",
       labs: [
-        "Chemical Reaction Engineering (CRE) Lab",
-        "Mass Transfer Operations (MTO) Lab",
-        "Heat Transfer Operations & Furnace Lab",
-        "Process Dynamics & Instrumentation Control Lab",
-        "Effluent Treatment & Membrane Technology Lab"
+        "Fluid Mechanics",
+        "Heat Transfer",
+        "Mechanical Unit Operations",
+        "Chemical Reaction Engineering",
+        "Chemical Process Dynamics and Control",
+        "Mass Transfer Operations"
       ],
       highlights: ["Campus pilot plant for bio-diesel extraction", "Placements in Pharma, Petrochem, and Process industries", "IIChE Student Chapter active activities"]
     },
@@ -671,19 +672,21 @@ export const RGUKT_DATA = {
       name: "Civil Engineering",
       category: "Engineering",
       icon: "home",
-      hod: "Dr. S. K. Mahaboob Basha, Ph.D.",
-      hodEmail: "hod.ce@rguktrkv.ac.in",
+      hod: "Mr. Daundkar Ramesh Kailas",
+      hodEmail: "ramesh2016@rguktrkv.ac.in",
       facultyCount: 22,
       studentCount: 600,
-      labsCount: 6,
+      labsCount: 8,
       overview: "Focusing on Structural Design, Geotechnical Engineering, GIS Surveying, and Smart Infrastructure.",
       labs: [
-        "Structural Engineering & Concrete Technology Lab",
-        "Geotechnical & Soil Mechanics Testing Center",
-        "Geographic Information Systems (GIS) & Total Station Lab",
-        "Environmental Engineering & Water Quality Lab",
-        "Transportation Engineering & Highway Materials Lab",
-        "Hydraulics & Water Resources Engineering Lab"
+        "Computer Aided Drafting CAD Lab",
+        "Surveying Lab",
+        "Mechanics of Materials Lab",
+        "Hydraulics Engineering Laboratory",
+        "GeoTechnical Engineering Lab",
+        "Concrete Technology Laboratory",
+        "Environmental Engineering Lab",
+        "Transportation Engineering Lab"
       ],
       highlights: ["State Government Infrastructure Consultancy Partner", "Hands-on Total Station & Drone Surveying Modules", "Green Building Design Specialization"]
     },
@@ -718,8 +721,8 @@ export const RGUKT_DATA = {
       name: "Electrical and Electronics Engineering",
       category: "Engineering",
       icon: "zap",
-      hod: "Dr. M. Veera Reddy, Ph.D.",
-      hodEmail: "hod.eee@rguktrkv.ac.in",
+      hod: "Mr. J. Chandra Reddy",
+      hodEmail: "hodeee@rguktrkv.ac.in",
       facultyCount: 24,
       studentCount: 640,
       labsCount: 6,
@@ -740,20 +743,27 @@ export const RGUKT_DATA = {
       name: "Electronics and Communications Engineering",
       category: "Engineering",
       icon: "cpu",
-      hod: "Dr. K. Srinivasulu, Ph.D.",
-      hodEmail: "hod.ece@rguktrkv.ac.in",
+      hod: "Dr. B. V. Sudhakar Reddy",
+      hodEmail: "hodece@rguktrkv.ac.in",
       facultyCount: 34,
       studentCount: 920,
-      labsCount: 7,
+      labsCount: 14,
       overview: "Specializing in VLSI Design, Embedded Systems, 5G/6G Networks, and Digital Signal Processing.",
       labs: [
-        "Cadence & Synopsys VLSI Design Center",
-        "Embedded Systems & Robotics Studio",
-        "Digital Signal & Image Processing Lab",
-        "Microwave & RF Communication Laboratory",
-        "Analog & Digital Integrated Circuits Lab",
-        "Optical Communications & Fiber Optics Lab",
-        "Industrial Automation & Sensor Network Lab"
+        "Computational Lab",
+        "Electronic Devices and Circuits Laboratory",
+        "Internet of Things (IoT) Lab",
+        "Analog Electronic Circuits (AEC) Lab",
+        "Digital Logic Design (DLD) Lab",
+        "Digital Signal Processing (DSP) Lab",
+        "Robotics Laboratory",
+        "Communication systems-1 Lab",
+        "Digital Systems Design (DSD) Lab",
+        "Linear Integrated Circuits (LIC) Lab",
+        "Communication systems-2 Lab",
+        "Microprocessors Lab",
+        "Radio Frequency and Microwave Engineering Lab",
+        "Product Design and Innovation Lab"
       ],
       highlights: ["TI Innovation Lab & ARM University Program Center", "Multiple Student Patents in Smart Agriculture Sensors", "Extensive Core Semiconductor Placements"]
     },
@@ -767,17 +777,14 @@ export const RGUKT_DATA = {
       hodEmail: "hod.me@rguktrkv.ac.in",
       facultyCount: 26,
       studentCount: 720,
-      labsCount: 8,
+      labsCount: 5,
       overview: "Covering Thermal Systems, CAD/CAM Design, Robotics, and Advanced CNC Manufacturing.",
       labs: [
-        "Advanced CAD/CAM & 3D Additive Printing Studio",
-        "CNC Machining & Precision Metrology Lab",
-        "Thermal Engineering & IC Engines Research Lab",
-        "Fluid Mechanics & Hydraulic Machinery Lab",
-        "Strength of Materials & Metallurgy Testing Lab",
-        "Robotics, Mechatronics & Kinematics Lab",
-        "Heat Transfer & Refrigeration Lab",
-        "Central Mechanical Fabrication & Foundry Workshop"
+        "Workshop Practical",
+        "Computer Aided Machine Drawing",
+        "Metal Cutting And Machine Tools Lab",
+        "Applied Thermodynamics Laboratory",
+        "METROLOGY AND MECHANICAL MEASUREMENTS LABORATORY"
       ],
       highlights: ["Annual participation in SAE BAJA & E-Baja Racing", "Collaborative MOUs with L&T and Bosch", "Fully automated CNC machining center"]
     },
@@ -879,154 +886,9 @@ export const RGUKT_DATA = {
     }
   ] as Department[],
 
-  notices: [
-    {
-      id: "not-2026-001",
-      title: "Notification for 6-Year Integrated B.Tech Admissions 2026-27 (RGUKT AP)",
-      category: "Admissions",
-      date: "08 Sep 2026",
-      urgent: true,
-      tag: "Admissions",
-      summary: "Official notification inviting online applications from AP & TS SSC passed candidates for admission into 6-Year Integrated B.Tech program across RGUKT campuses.",
-      pdfName: "RGUKT_Admissions_Detailed_Notification_2026.pdf",
-      size: "1.4 MB"
-    },
-    {
-      id: "not-2026-002",
-      title: "End Semester Examinations (AY 2025-26 Sem-II) Final Timetable & Hall Ticket Release",
-      category: "Examinations",
-      date: "06 Sep 2026",
-      urgent: true,
-      tag: "Exams",
-      summary: "End Semester Examination timetables for PUC-I, PUC-II, E1, E2, E3, and E4 regular & remedial examinations starting from September 22, 2026.",
-      pdfName: "End_Sem_Exam_Schedule_Sep_2026.pdf",
-      size: "820 KB"
-    },
-    {
-      id: "not-2026-003",
-      title: "Invitation of E-Tender for Supply & Commissioning of High-End GPU AI Workstations",
-      category: "Tenders",
-      date: "04 Sep 2026",
-      urgent: false,
-      tag: "Tenders",
-      summary: "E-tenders are invited from OEM/authorized dealers for supply and installation of 40 GPU AI workstations for Department of CSE. Tender Ref: RGUKT/RKV/E-Tender/CSE/GPU/2026/08.",
-      pdfName: "Tender_Notice_GPU_AI_Lab_2026.pdf",
-      size: "2.1 MB"
-    },
-    {
-      id: "not-2026-004",
-      title: "Recruitment Notification for Guest Faculty Positions in Engineering & Sciences (AY 2026-27)",
-      category: "Recruitment",
-      date: "01 Sep 2026",
-      urgent: false,
-      tag: "Careers",
-      summary: "Applications are invited from eligible candidates for walk-in/online interviews for Guest Faculty in CSE, ECE, Mechanical, Civil, Mathematics, and Physics.",
-      pdfName: "Guest_Faculty_Recruitment_Notification_2026.pdf",
-      size: "950 KB"
-    },
-    {
-      id: "not-2026-005",
-      title: "Academic Calendar for 6-Year Integrated B.Tech for the Academic Year 2026-27",
-      category: "Academic",
-      date: "28 Aug 2026",
-      urgent: false,
-      tag: "Academic",
-      summary: "Approved academic calendar for PUC & B.Tech programs detailing semester commencement, mid-term examinations, festivals, and project submission deadlines.",
-      pdfName: "Academic_Calendar_RGUKT_2026_27.pdf",
-      size: "640 KB"
-    },
-    {
-      id: "not-2026-006",
-      title: "Campus Placement Drive 2026-27: Registration Schedule for Tier-1 Product Companies",
-      category: "Events",
-      date: "25 Aug 2026",
-      urgent: false,
-      tag: "Placements",
-      summary: "CDPC announces upcoming placement drives by Amazon, Cisco, Qualcomm, TCS Digital, and Analog Devices for final year E4 students.",
-      pdfName: "Placement_Drive_Schedule_Phase1_2026.pdf",
-      size: "480 KB"
-    },
-    {
-      id: "not-2026-007",
-      title: "Circular regarding Anti-Ragging Guidelines and Constitution of Campus Flying Squads",
-      category: "Academic",
-      date: "20 Aug 2026",
-      urgent: false,
-      tag: "Student Welfare",
-      summary: "Strict zero-tolerance policy against ragging in hostels and classrooms. 24x7 emergency helpline contacts and flying squad member details.",
-      pdfName: "Anti_Ragging_Policy_Squad_2026.pdf",
-      size: "380 KB"
-    },
-    {
-      id: "not-2026-008",
-      title: "Call for Research Proposals under RGUKT Internal Seed Grant Scheme (ISGS-2026)",
-      category: "Academic",
-      date: "15 Aug 2026",
-      urgent: false,
-      tag: "R&D",
-      summary: "Dean R&D invites innovative research proposals from regular and contractual faculty for financial seed grants up to ₹5.00 Lakhs per project.",
-      pdfName: "RGUKT_Seed_Grant_ISGS_Guidelines_2026.pdf",
-      size: "1.1 MB"
-    }
-  ] as Notice[],
+  notices: [] as Notice[],
 
-  tenders: [
-    {
-      id: "TND-2026-01",
-      refNo: "RGUKT/RKV/ENQ/2026/08/01",
-      title: "Supply, Installation & Maintenance of 40 High-End Deep Learning GPU Workstations for CSE Dept",
-      category: "Equipment & Hardware",
-      publishDate: "04 Sep 2026",
-      closingDate: "25 Sep 2026 (03:00 PM)",
-      emd: "₹ 1,50,000/-",
-      status: "Active",
-      docUrl: "Tender_GPU_Workstations_2026.pdf"
-    },
-    {
-      id: "TND-2026-02",
-      refNo: "RGUKT/RKV/CATERING/2026/07/04",
-      title: "Tender for Providing Hygienic Catering & Student Mess Services for Dining Halls (Boys & Girls)",
-      category: "Catering & Services",
-      publishDate: "28 Aug 2026",
-      closingDate: "18 Sep 2026 (05:00 PM)",
-      emd: "₹ 5,00,000/-",
-      status: "Active",
-      docUrl: "Tender_Student_Mess_Services_2026.pdf"
-    },
-    {
-      id: "TND-2026-03",
-      refNo: "RGUKT/RKV/CIVIL/2026/08/09",
-      title: "Comprehensive Annual Maintenance Contract (CAMC) for 1000 KLD Sewage Treatment Plant (STP)",
-      category: "Works & Maintenance",
-      publishDate: "20 Aug 2026",
-      closingDate: "12 Sep 2026 (04:00 PM)",
-      emd: "₹ 75,000/-",
-      status: "Active",
-      docUrl: "Tender_STP_Maintenance_2026.pdf"
-    },
-    {
-      id: "TND-2026-04",
-      refNo: "RGUKT/RKV/LIB/2026/07/02",
-      title: "Subscription to International E-Journals (IEEE Xplore, ScienceDirect, SpringerLink) for Central Library",
-      category: "Library & E-Resources",
-      publishDate: "10 Aug 2026",
-      closingDate: "31 Aug 2026",
-      emd: "₹ 2,00,000/-",
-      status: "Under Evaluation",
-      docUrl: "Tender_EJournals_Library_2026.pdf"
-    },
-    {
-      id: "TND-2026-05",
-      refNo: "RGUKT/RKV/SOLAR/2026/06/11",
-      title: "Turnkey Installation of 500 kWp Grid-Connected Rooftop Solar PV System on Academic Block-1",
-      category: "Renewable Energy",
-      publishDate: "15 Jul 2026",
-      closingDate: "10 Aug 2026",
-      emd: "₹ 3,50,000/-",
-      status: "Awarded",
-      docUrl: "Tender_Solar_PV_System_2026.pdf"
-    }
-  ] as Tender[],
+  tenders: [] as Tender[],
 
   careers: [
     {

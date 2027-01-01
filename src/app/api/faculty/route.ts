@@ -8,11 +8,18 @@ async function getFreshRecords(): Promise<FacultyProfile[]> {
   const snap = await getDocs(collection(db, "faculty"));
   const list = snap.docs.map((doc) => ({ id: doc.id, ...doc.data() } as FacultyProfile & { employeeId?: string }));
   return list.sort((a, b) => {
-    const aNum = parseInt(String(a.employeeId || ""), 10);
-    const bNum = parseInt(String(b.employeeId || ""), 10);
-    if (!isNaN(aNum) && !isNaN(bNum)) return aNum - bNum;
-    if (!isNaN(aNum)) return -1;
-    if (!isNaN(bNum)) return 1;
+    const getSortKey = (item: any) => {
+      const raw = String(item.employeeId || (item.id && item.id.includes("-") ? item.id.split("-").pop() : "") || "").trim();
+      const digits = raw.replace(/\D/g, "");
+      if (digits.length >= 3) {
+        return { year: parseInt(digits.slice(1, 3), 10), full: parseInt(digits, 10) };
+      }
+      return { year: 999, full: Number.MAX_SAFE_INTEGER };
+    };
+    const ka = getSortKey(a);
+    const kb = getSortKey(b);
+    if (ka.year !== kb.year) return ka.year - kb.year;
+    if (ka.full !== kb.full) return ka.full - kb.full;
     return (a.name || "").localeCompare(b.name || "");
   });
 }
@@ -36,6 +43,7 @@ export async function GET(request: Request) {
           const fDeptName = (f.department || "").toLowerCase();
           return (
             fDeptId === targetId ||
+            (targetId === "aiml" && fDeptId === "cse") ||
             (targetId === "ce" && (fDeptId === "civil" || fDeptId === "ce")) ||
             (targetId === "civil" && (fDeptId === "civil" || fDeptId === "ce")) ||
             fDeptName === dept.name.toLowerCase()
