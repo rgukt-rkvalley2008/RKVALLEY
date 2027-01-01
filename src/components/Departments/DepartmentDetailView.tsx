@@ -806,7 +806,6 @@ export default function DepartmentDetailView({ dept, activeSection = "home", ini
                   {/* Portrait Avatar */}
                   <div
                     style={{
-                      width: "80px",
                       width: "120px",
                       height: "145px",
                       borderRadius: "12px",

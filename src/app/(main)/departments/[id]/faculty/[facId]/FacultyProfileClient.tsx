@@ -308,42 +308,7 @@ export default function FacultyProfileClient({ initialFaculty }: FacultyProfileC
             const cols: string[] = section.columns || [];
             const rows: string[][] = section.rows || [];
             if (cols.length === 0 && rows.length === 0) return null;
-            if (pipeLines.length >= 2 && pipeLines.every((l: string) => l.includes("→") || l.includes("-->"))) {
-            const roleRows = pipeLines.map((l: string) => {
-              const parts = l.split(/\s*(?:→|-->)\s*/);
-              return { role: parts[0]?.trim() || "", period: parts.slice(1).join(" — ").trim() };
-            });
             return (
-              <div key={section.id || section.title || "section"} style={{ marginBottom: "1.5rem", background: "#ffffff", border: "1px solid #e2e8f0", borderRadius: "10px", overflow: "hidden" }}>
-                <div style={{ padding: "0.75rem 1.25rem", borderBottom: "1px solid #e2e8f0", fontWeight: 700, color: "var(--primary-maroon)", fontSize: "1.05rem" }}>
-                  {section.title || "Additional Information"}
-                </div>
-                <div style={{ padding: "0.5rem 1.25rem" }}>
-                  {roleRows.map((item: { role: string; period: string }, rIdx: number) => (
-                    <div
-                      key={rIdx}
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "0.5rem 1rem",
-                        padding: "0.7rem 0",
-                        borderTop: rIdx > 0 ? "1px solid #f1f5f9" : "none"
-                      }}
-                    >
-                      <span style={{ fontWeight: 600, color: "#0f172a", fontSize: "0.94rem" }}>{item.role}</span>
-                      <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--primary-maroon)", background: "#fdf2f4", border: "1px solid #f9d5dc", padding: "0.2rem 0.65rem", borderRadius: "999px", whiteSpace: "nowrap" }}>
-                        {item.period}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          }
-
-          return (
               <div key={section.id} style={{ marginTop: "2rem" }}>
                 {section.title?.trim() && (
                   <h3 style={{ color: "var(--primary-dark)", fontSize: "1.15rem", marginBottom: "0.75rem", fontWeight: 700 }}>
